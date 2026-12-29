@@ -791,8 +791,14 @@
     }
     .cg-usedcar-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      align-items: end;
       gap: 8px;
+    }
+    .cg-usedcar .cg-field select {
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 14px;
     }
     .cg-usedcar .cg-field label {
       font-size: 12px;
@@ -3609,8 +3615,22 @@
                       <input id="cgUsedCarPlate" type="text" maxlength="20" placeholder="예: 123가 4567" autocomplete="off" />
                     </div>
                     <div class="cg-field">
-                      <label for="cgUsedCarMemo">연식·주행거리 메모 <small>(선택)</small></label>
-                      <input id="cgUsedCarMemo" type="text" maxlength="60" placeholder="예: 2020년식 · 8만km · 무사고" autocomplete="off" />
+                      <label for="cgUsedCarMileage">주행거리 <small>(선택 · km)</small></label>
+                      <input id="cgUsedCarMileage" type="text" maxlength="12" placeholder="예: 65,000km" autocomplete="off" />
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgUsedCarAccident">사고 여부 <small>(선택)</small></label>
+                      <select id="cgUsedCarAccident">
+                        <option value="">선택 안 함</option>
+                        <option value="무사고">무사고</option>
+                        <option value="단순교환 있음">단순교환 있음</option>
+                        <option value="사고이력 있음">사고이력 있음</option>
+                        <option value="잘 모름">잘 모름</option>
+                      </select>
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgUsedCarMemo">연식·기타 메모 <small>(선택)</small></label>
+                      <input id="cgUsedCarMemo" type="text" maxlength="60" placeholder="예: 2020년식 · 검은색" autocomplete="off" />
                     </div>
                   </div>
                   <div class="cg-usedcar-note">※ 공개 시세·기본 정보 참고용이며, 입력하신 정보는 상담 외 용도로 사용하지 않습니다.</div>
@@ -4880,6 +4900,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     const cgInsConsultEl = document.getElementById("cgInsConsult");
     const cgUsedCarBoxEl = document.getElementById("cgUsedCarBox");
     const cgUsedCarPlateEl = document.getElementById("cgUsedCarPlate");
+    const cgUsedCarMileageEl = document.getElementById("cgUsedCarMileage");
+    const cgUsedCarAccidentEl = document.getElementById("cgUsedCarAccident");
     const cgUsedCarMemoEl = document.getElementById("cgUsedCarMemo");
     const cgInsLinkBoxEl = document.getElementById("cgInsLinkBox");
     const cgOptionalFoldEl = document.getElementById("cgOptionalFold");
@@ -5478,8 +5500,23 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       }
       const usedCarPlateVal = cgUsedCarPlateEl ? (cgUsedCarPlateEl.value || "").trim() : "";
       const usedCarMemoVal = cgUsedCarMemoEl ? (cgUsedCarMemoEl.value || "").trim() : "";
-      const usedCarDetail = (usedCarPlateVal || usedCarMemoVal)
-        ? (usedCarPlateVal || "차량번호 미입력") + (usedCarMemoVal ? " (" + usedCarMemoVal + ")" : "")
+      const usedCarMileageRaw = cgUsedCarMileageEl ? (cgUsedCarMileageEl.value || "").trim() : "";
+      let usedCarMileageVal = "";
+      if (usedCarMileageRaw) {
+        const mm = usedCarMileageRaw.replace(/\s+/g, "").match(/^([0-9][0-9,]*)(km)?$/i);
+        const mn = mm ? Number(mm[1].replace(/,/g, "")) : NaN;
+        usedCarMileageVal = (mm && isFinite(mn) && mn > 0) ? mn.toLocaleString("ko-KR") + "km" : usedCarMileageRaw;
+      }
+      const usedCarAccidentVal = cgUsedCarAccidentEl ? (cgUsedCarAccidentEl.value || "") : "";
+      const usedCarHasAny = !!(usedCarPlateVal || usedCarMileageVal || usedCarAccidentVal || usedCarMemoVal);
+      const usedCarParts = [];
+      if (usedCarHasAny) {
+        usedCarParts.push(usedCarPlateVal || "차량번호 미입력");
+        if (usedCarMileageVal) usedCarParts.push("주행거리 " + usedCarMileageVal);
+        if (usedCarAccidentVal) usedCarParts.push(usedCarAccidentVal);
+      }
+      const usedCarDetail = usedCarHasAny
+        ? usedCarParts.join(" · ") + (usedCarMemoVal ? " (" + usedCarMemoVal + ")" : "")
         : "미입력 (상담 시 확인)";
 
       const usedConsultText = usedConsultOn ? "희망 (절차·시세 참고)" : "미희망";
@@ -5730,7 +5767,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
     [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl].forEach((el) => el.addEventListener("input", renderCg));
     [cgTyTrimEl, cgTyOptionEl, cgTyWhenEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
-    [cgUsedCarPlateEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
     [cgOldCarEl, cgWeekendFreqEl, cgWeekendDistEl].forEach((el) => el.addEventListener("change", renderCg));
     [cgUsedConsultEl, cgInsConsultEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
     CG_TAX_GROUPS.forEach((g) => { const el = document.getElementById(g.id); if (el) el.addEventListener("change", renderCg); });
