@@ -2943,6 +2943,33 @@
     .cg-type-give-list li::before { content: "✓"; position: absolute; left: 0; top: 0; font-size: 10.5px; font-weight: 800; color: #2563EB; }
     .cg-type-give-list li strong { color: #1D4ED8; font-weight: 800; }
 
+    /* ── 카고수 v8: 차종 상세 하부 카테고리 (차량·명의·세금계산서·감면·탁송지, 2026-12-29) ── */
+    .cg-sub { display: grid; gap: 8px; }
+    .cg-sub-card { padding: 10px 10px 11px; border-radius: 12px; border: 1px solid #BFDBFE; background: #FFFFFF; box-shadow: 0 2px 6px rgba(37,99,235,0.05); }
+    .cg-sub-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; color: #1D4ED8; letter-spacing: -0.02em; margin-bottom: 8px; word-break: keep-all; }
+    .cg-sub-head small { font-size: 10.5px; font-weight: 600; color: #94A3B8; }
+    .cg-sub-no { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #DBEAFE; color: #1D4ED8; font-size: 10.5px; font-weight: 900; line-height: 1; }
+    .cg-sub-label { font-size: 11.5px; font-weight: 700; color: #475569; margin: 8px 0 5px; }
+    .cg-sub-label small { font-weight: 600; color: #94A3B8; }
+    .cg-sub .cg-field { margin-top: 8px; }
+    .cg-sub .cg-field input, .cg-sub .cg-field select { min-height: 42px; font-size: 13.5px; border-radius: 10px; padding: 0 10px; }
+    .cg-sub .cg-field input:disabled { background: #F1F5F9; color: #94A3B8; }
+    .cg-sub [hidden] { display: none !important; }
+    .cg-sub-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cg-sub-chips .cg-type-chip { flex: 0 1 auto; min-height: 36px; padding: 6px 11px; font-size: 12.5px; text-align: center; line-height: 1.25; }
+    .cg-sub-chips .cg-type-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; }
+    .cg-sub-note { margin-top: 7px; font-size: 10.8px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+    .cg-sub-inline { display: flex; gap: 6px; align-items: stretch; }
+    .cg-sub-inline input { flex: 1 1 auto; min-width: 0; }
+    .cg-sub-inline .cg-type-chip { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; min-height: 42px; font-size: 12px; }
+    .cg-sub-check { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; font-weight: 700; color: #334155; line-height: 1.4; cursor: pointer; word-break: keep-all; }
+    .cg-sub-check input { width: 18px; height: 18px; margin-top: 1px; accent-color: #2563EB; flex: 0 0 auto; }
+    .cg-sub-sub { margin-top: 7px; padding: 8px 9px; border-radius: 10px; border: 1px dashed #93C5FD; background: #EFF6FF; }
+    .cg-sub-more { margin-top: 2px; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 8px 10px; background: #F8FAFC; }
+    .cg-sub-more summary { font-size: 11.5px; font-weight: 700; color: #64748B; cursor: pointer; list-style: none; }
+    .cg-sub-more summary::-webkit-details-marker { display: none; }
+    .cg-sub-more[open] summary { margin-bottom: 6px; color: #1D4ED8; }
+
     /* ── 카고수 v3: Q3 다이렉트 vs 오프라인 자동차보험료 평균 비교 (2026-12-29) ── */
     .cg-ins-card { margin-top: 10px; padding: 14px 13px 13px; border: 1px solid #DBEAFE; border-radius: 16px; background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 55%); box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
     .cg-ins-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.01em; color: #1D4ED8; background: #FFFFFF; border: 1px solid #BFDBFE; border-radius: 999px; padding: 3px 9px; margin-bottom: 7px; }
@@ -3830,19 +3857,181 @@
             <div class="cg-type-qs" id="cgTypeQs" aria-live="polite">
               <div class="cg-type-qbox" data-qbox="decided">
                 <div class="cg-type-qbox-title">🚗 정하신 차종의 조건을 알려 주세요</div>
-                <div class="cg-inputs">
-                  <div class="cg-field">
-                    <label for="cgTyTrim">희망 차종 / 트림 <small>(필수 권장)</small></label>
-                    <input id="cgTyTrim" type="text" maxlength="60" placeholder="예: 기아 카니발 9인승 시그니처" autocomplete="off" />
+                <div class="cg-sub" id="cgSub">
+                  <div class="cg-sub-card">
+                    <div class="cg-sub-head"><span class="cg-sub-no">1</span>차량 선택</div>
+                    <div class="cg-sub-label">차량 구분</div>
+                    <div class="cg-sub-chips" id="cgVehClass" role="radiogroup" aria-label="차량 구분"></div>
+                    <div class="cg-field">
+                      <label for="cgVehMaker">제조사</label>
+                      <select id="cgVehMaker" aria-label="제조사 선택"></select>
+                    </div>
+                    <div class="cg-field" id="cgVehMakerCustomWrap" hidden>
+                      <label for="cgVehMakerCustom">제조사 직접 입력</label>
+                      <input id="cgVehMakerCustom" type="text" maxlength="30" placeholder="예: 현대" autocomplete="off" />
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgVehModel">차종 <small>(모델)</small></label>
+                      <select id="cgVehModel" aria-label="차종 선택"></select>
+                    </div>
+                    <div class="cg-field" id="cgVehModelCustomWrap" hidden>
+                      <label for="cgVehModelCustom">차종 직접 입력 <small>(목록에 없는 신차·최신 모델)</small></label>
+                      <input id="cgVehModelCustom" type="text" maxlength="40" placeholder="예: 아이오닉 7 / 신형 팰리세이드" autocomplete="off" />
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgVehTrim">트림 <small>(선택)</small></label>
+                      <div class="cg-sub-inline">
+                        <input id="cgVehTrim" type="text" maxlength="40" placeholder="캘리그래피 / 인스퍼레이션 / 프레스티지" autocomplete="off" />
+                        <button type="button" class="cg-type-chip" id="cgVehTrimTbd" aria-pressed="false">아직 미정</button>
+                      </div>
+                    </div>
+                    <div class="cg-sub-label">옵션 <small>(여러 개 선택 · 선택)</small></div>
+                    <div class="cg-sub-chips" id="cgVehOpts" role="group" aria-label="옵션 선택"></div>
+                    <div class="cg-field">
+                      <label for="cgVehOptCustom">기타 옵션 직접 입력 <small>(선택)</small></label>
+                      <input id="cgVehOptCustom" type="text" maxlength="60" placeholder="예: 2열 다이렉트 패키지 / 스노우 화이트 펄" autocomplete="off" />
+                    </div>
                   </div>
-                  <div class="cg-field">
-                    <label for="cgTyOption">고민 중인 옵션 · 색상 <small>(선택)</small></label>
-                    <input id="cgTyOption" type="text" maxlength="60" placeholder="예: 2열 다이렉트 패키지 / 스노우 화이트 펄" autocomplete="off" />
+
+                  <div class="cg-sub-card">
+                    <div class="cg-sub-head"><span class="cg-sub-no">2</span>차량 명의 (소유자)</div>
+                    <div class="cg-sub-label">명의 구분</div>
+                    <div class="cg-sub-chips" id="cgOwnerChips" role="radiogroup" aria-label="명의 구분"></div>
+                    <label class="cg-sub-check" for="cgJointOwner" style="margin-top:9px;">
+                      <input type="checkbox" id="cgJointOwner" />
+                      <span>공동명의 진행</span>
+                    </label>
+                    <div class="cg-sub-sub" id="cgJointMemoWrap" hidden>
+                      <div class="cg-field" style="margin-top:0;">
+                        <label for="cgJointMemo">공동명의 비율 메모 <small>(선택)</small></label>
+                        <input id="cgJointMemo" type="text" maxlength="40" placeholder="예: 부부 50:50 · 본인 99:가족 1" autocomplete="off" />
+                      </div>
+                    </div>
                   </div>
-                  <div class="cg-field">
+
+                  <div class="cg-sub-card">
+                    <div class="cg-sub-head"><span class="cg-sub-no">3</span>세금계산서 · 현금영수증</div>
+                    <div class="cg-sub-chips" id="cgTaxDocChips" role="radiogroup" aria-label="세금계산서·현금영수증"></div>
+                    <div class="cg-sub-sub" id="cgCashReceiptWrap" hidden>
+                      <div class="cg-field" style="margin-top:0;">
+                        <label for="cgCashReceiptNo">휴대전화 번호 또는 사업자번호 <small>(선택)</small></label>
+                        <input id="cgCashReceiptNo" type="text" maxlength="30" placeholder="예: 010-0000-0000 / 000-00-00000" autocomplete="off" />
+                      </div>
+                    </div>
+                    <div class="cg-sub-sub" id="cgTaxInvoiceWrap" hidden>
+                      <div class="cg-field" style="margin-top:0;">
+                        <label for="cgBizNo">사업자등록번호 <small>(선택)</small></label>
+                        <input id="cgBizNo" type="text" inputmode="numeric" maxlength="20" placeholder="예: 000-00-00000" autocomplete="off" />
+                      </div>
+                      <div class="cg-field">
+                        <label for="cgTaxEmail">세금계산서 수신 이메일 <small>(선택)</small></label>
+                        <input id="cgTaxEmail" type="text" inputmode="email" maxlength="60" placeholder="예: tax@company.co.kr" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                      </div>
+                      <div class="cg-sub-note" style="margin-top:6px;">※ 입금 확인 후 국세청 홈택스로 발행해 드립니다 · 부가세 별도 아님, 결제 금액에 VAT 포함</div>
+                    </div>
+                    <div class="cg-sub-note">※ 카드·간편결제는 매출전표로 증빙되며 세금계산서와 중복 발행되지 않습니다.</div>
+                  </div>
+
+                  <div class="cg-sub-card">
+                    <div class="cg-sub-head"><span class="cg-sub-no">4</span>취득세 감면 대상 <small>(복수 선택 가능)</small></div>
+                    <div class="cg-sub-chips" id="cgTaxChips" role="group" aria-label="취득세 감면 대상"></div>
+                    <div class="cg-sub-sub" id="cgTaxDisabledWrap" hidden>
+                      <div class="cg-sub-label" style="margin-top:0;">장애등급별 — 해당 기준 <small>(선택)</small></div>
+                      <div class="cg-sub-chips" id="cgTaxDisabilityChips" role="radiogroup" aria-label="장애등급 기준"></div>
+                      <div class="cg-field" id="cgTaxDisabilityCustomWrap" hidden>
+                        <label for="cgTaxDisabilityCustom">장애등급 직접 입력</label>
+                        <input id="cgTaxDisabilityCustom" type="text" maxlength="40" placeholder="예: 중증 · 1급" autocomplete="off" />
+                      </div>
+                    </div>
+                    <div class="cg-sub-sub" id="cgTaxVeteranWrap" hidden>
+                      <div class="cg-sub-label" style="margin-top:0;">국가유공자 — 해당 기준 <small>(선택)</small></div>
+                      <div class="cg-sub-chips" id="cgTaxVeteranChips" role="radiogroup" aria-label="국가유공자 기준"></div>
+                      <div class="cg-field" id="cgTaxVeteranCustomWrap" hidden>
+                        <label for="cgTaxVeteranCustom">국가유공자 기준 직접 입력</label>
+                        <input id="cgTaxVeteranCustom" type="text" maxlength="40" placeholder="예: 참전유공자 · 보훈 가족" autocomplete="off" />
+                      </div>
+                    </div>
+                    <div class="cg-sub-note">※ 감면 적용 여부는 차종·배기량·등록 시점·지자체 기준에 따라 최종 확인해 드립니다.</div>
+                  </div>
+
+                  <div class="cg-sub-card">
+                    <div class="cg-sub-head"><span class="cg-sub-no">5</span>탁송지 · 등록지</div>
+                    <div class="cg-field" style="margin-top:0;">
+                      <label for="cgDeliverRegion">탁송지 (차량 받는 곳) — 시·도</label>
+                      <select id="cgDeliverRegion">
+                        <option value="">선택</option>
+                        <option value="서울">서울</option>
+                        <option value="경기">경기</option>
+                        <option value="인천">인천</option>
+                        <option value="부산">부산</option>
+                        <option value="대구">대구</option>
+                        <option value="광주">광주</option>
+                        <option value="대전">대전</option>
+                        <option value="울산">울산</option>
+                        <option value="세종">세종</option>
+                        <option value="강원">강원</option>
+                        <option value="충북">충북</option>
+                        <option value="충남">충남</option>
+                        <option value="전북">전북</option>
+                        <option value="전남">전남</option>
+                        <option value="경북">경북</option>
+                        <option value="경남">경남</option>
+                        <option value="제주">제주</option>
+                      </select>
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgDeliverDetail">탁송지 시·군·구 <small>(선택)</small></label>
+                      <input id="cgDeliverDetail" type="text" maxlength="40" placeholder="예: 부천시 원미구" autocomplete="off" />
+                    </div>
+                    <div class="cg-sub-label">등록지 (차량 등록 지역)</div>
+                    <label class="cg-sub-check" for="cgRegSame">
+                      <input type="checkbox" id="cgRegSame" checked />
+                      <span>탁송지와 동일</span>
+                    </label>
+                    <div class="cg-sub-sub" id="cgRegWrap" hidden>
+                      <div class="cg-field" style="margin-top:0;">
+                        <label for="cgRegRegionSub">등록지 시·도</label>
+                        <select id="cgRegRegionSub">
+                          <option value="">선택</option>
+                          <option value="서울">서울</option>
+                          <option value="경기">경기</option>
+                          <option value="인천">인천</option>
+                          <option value="부산">부산</option>
+                          <option value="대구">대구</option>
+                          <option value="광주">광주</option>
+                          <option value="대전">대전</option>
+                          <option value="울산">울산</option>
+                          <option value="세종">세종</option>
+                          <option value="강원">강원</option>
+                          <option value="충북">충북</option>
+                          <option value="충남">충남</option>
+                          <option value="전북">전북</option>
+                          <option value="전남">전남</option>
+                          <option value="경북">경북</option>
+                          <option value="경남">경남</option>
+                          <option value="제주">제주</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="cg-sub-note">※ 지역별 공채할인율·탁송료 계산에 반영됩니다.</div>
+                  </div>
+
+                  <div class="cg-field" style="margin-top:2px;">
                     <label for="cgTyWhen">희망 출고 시기 <small>(선택)</small></label>
                     <input id="cgTyWhen" type="text" maxlength="40" placeholder="예: 2027년 2월 / 가능하면 빨리" autocomplete="off" />
                   </div>
+
+                  <details class="cg-sub-more">
+                    <summary>✏️ 추가 메모 (직접 입력 · 선택)</summary>
+                    <div class="cg-field" style="margin-top:0;">
+                      <label for="cgTyTrim">차종 / 트림 추가 메모</label>
+                      <input id="cgTyTrim" type="text" maxlength="60" placeholder="예: 기아 카니발 9인승 시그니처" autocomplete="off" />
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgTyOption">옵션 · 색상 추가 메모</label>
+                      <input id="cgTyOption" type="text" maxlength="60" placeholder="예: 2열 다이렉트 패키지 / 스노우 화이트 펄" autocomplete="off" />
+                    </div>
+                  </details>
                 </div>
               </div>
 
@@ -4538,6 +4727,87 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       { id: "expert", label: "잘 알고 있어요", give: "기초 설명 생략 → 핵심 금리·총납입액·잔존가치 조건 비교표 바로 제공" }
     ];
 
+    // ── 카고수 v8: 차종 상세 하부 카테고리 데이터 (2026-12-29) ──
+    const CG_SUB_VCLASSES = [
+      { id: "kr", label: "국산" },
+      { id: "imp", label: "수입" },
+      { id: "ev", label: "전기차" }
+    ];
+    const CG_SUB_MAKERS = {
+      kr: [
+        { name: "현대", models: ["캐스퍼", "아반떼", "쏘나타", "그랜저", "코나", "투싼", "싼타페", "팰리세이드", "스타리아", "포터 II"] },
+        { name: "제네시스", models: ["G70", "G80", "G90", "GV60", "GV70", "GV80", "GV80 쿠페"] },
+        { name: "기아", models: ["모닝", "레이", "K5", "K8", "K9", "셀토스", "스포티지", "쏘렌토", "카니발", "EV3", "EV4", "EV5", "EV6", "EV9", "PV5", "봉고 III"] },
+        { name: "KGM", models: ["티볼리", "토레스", "토레스 EVX", "액티언", "렉스턴", "렉스턴 스포츠", "무쏘 EV"] },
+        { name: "르노코리아", models: ["그랑 콜레오스", "아르카나", "QM6", "세닉 E-Tech"] },
+        { name: "쉐보레", models: ["트랙스 크로스오버", "트레일블레이저", "콜로라도", "타호"] }
+      ],
+      imp: [
+        { name: "벤츠", models: ["C클래스", "E클래스", "S클래스", "GLC", "GLE", "GLS", "EQA", "EQB", "EQE", "EQS"] },
+        { name: "BMW", models: ["3시리즈", "5시리즈", "7시리즈", "X3", "X5", "X7", "i4", "i5", "i7", "iX", "iX3"] },
+        { name: "아우디", models: ["A4", "A6", "A8", "Q5", "Q7", "Q4 e-tron", "Q6 e-tron", "Q8 e-tron"] },
+        { name: "폭스바겐", models: ["골프", "티구안", "투아렉", "ID.4", "ID.5"] },
+        { name: "볼보", models: ["S90", "XC40", "XC60", "XC90", "EX30", "EX40"] },
+        { name: "렉서스", models: ["ES", "NX", "RX", "LM", "RZ"] },
+        { name: "토요타", models: ["캠리", "프리우스", "RAV4", "하이랜더", "시에나", "알파드"] },
+        { name: "포르쉐", models: ["타이칸", "마칸", "카이엔", "파나메라", "911"] },
+        { name: "미니", models: ["쿠퍼", "컨트리맨", "에이스맨"] },
+        { name: "테슬라", models: ["Model 3", "Model Y", "Model S", "Model X"] },
+        { name: "폴스타", models: ["2", "4"] },
+        { name: "BYD", models: ["아토3", "씰", "돌핀", "씨라이언 7"] }
+      ],
+      ev: [
+        { name: "현대", models: ["아이오닉5", "아이오닉6", "아이오닉9", "캐스퍼EV", "코나EV"] },
+        { name: "제네시스", models: ["GV60", "G80 EV", "GV70 EV"] },
+        { name: "기아", models: ["EV3", "EV4", "EV5", "EV6", "EV9", "레이EV"] },
+        { name: "테슬라", models: ["Model 3", "Model Y", "Model S", "Model X"] },
+        { name: "BMW", models: ["i4", "i5", "i7", "iX"] },
+        { name: "벤츠", models: ["EQE", "EQS", "EQA", "EQB"] },
+        { name: "아우디", models: ["Q4 e-tron", "Q6 e-tron", "Q8 e-tron"] },
+        { name: "볼보", models: ["EX30", "EX40"] },
+        { name: "폴스타", models: ["2", "4"] },
+        { name: "BYD", models: ["아토3", "씰"] },
+        { name: "르노", models: ["세닉"] }
+      ]
+    };
+    const CG_SUB_OPTIONS = ["파노라마 선루프", "드라이빙 어시스트/첨단 안전", "HUD·빌트인캠", "통풍·컴포트", "4WD/AWD", "해당 없음/미정"];
+    const CG_SUB_OWNERS = ["개인", "개인사업자", "법인"];
+    const CG_SUB_TAX = [
+      { id: "none", label: "해당 없음" },
+      { id: "disability", label: "장애등급별" },
+      { id: "veteran", label: "국가유공자" },
+      { id: "multi3", label: "다자녀(3자녀 이상)" },
+      { id: "multi2", label: "2자녀" }
+    ];
+    const CG_SUB_DISABILITY = [
+      { id: "severe", label: "중증(기존 1~3급)" },
+      { id: "mild", label: "경증(기존 4~6급)" },
+      { id: "__custom__", label: "직접 입력" }
+    ];
+    const CG_SUB_VETERAN = [
+      { id: "grade1to7", label: "상이 1~7급" },
+      { id: "__custom__", label: "직접 입력" }
+    ];
+    const CG_SUB_TAXDOC = [
+      { id: "none", label: "해당 없음(카드결제 등)" },
+      { id: "cash", label: "현금영수증(소득공제·지출증빙)" },
+      { id: "invoice", label: "전자세금계산서 발행" }
+    ];
+    const cgSub = {
+      vclass: "",
+      maker: "",
+      model: "",
+      trimTbd: false,
+      opts: [],
+      owner: "",
+      joint: false,
+      tax: [],
+      taxDisability: "",
+      taxVeteran: "",
+      taxDoc: "",
+      regSame: true
+    };
+
     const CG_TAX_GROUPS = [
       { id: "cgTaxMany", short: "다자녀" },
       { id: "cgTaxDisabled", short: "장애인" },
@@ -4659,6 +4929,179 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     const cgTyBudgetEl = document.getElementById("cgTyBudget");
     const cgTyCashEl = document.getElementById("cgTyCash");
     const cgTyYearKmEl = document.getElementById("cgTyYearKm");
+
+    // ── 카고수 v8: 차종 상세 하부 카테고리 (차량·명의·세금계산서·감면·탁송지) ──
+    const cgSubEl = document.getElementById("cgSub");
+    const cgVehClassEl = document.getElementById("cgVehClass");
+    const cgVehMakerSel = document.getElementById("cgVehMaker");
+    const cgVehMakerCustomEl = document.getElementById("cgVehMakerCustom");
+    const cgVehModelSel = document.getElementById("cgVehModel");
+    const cgVehModelCustomEl = document.getElementById("cgVehModelCustom");
+    const cgVehTrimEl = document.getElementById("cgVehTrim");
+    const cgVehTrimTbdEl = document.getElementById("cgVehTrimTbd");
+    const cgVehOptsEl = document.getElementById("cgVehOpts");
+    const cgVehOptCustomEl = document.getElementById("cgVehOptCustom");
+    const cgOwnerChipsEl = document.getElementById("cgOwnerChips");
+    const cgJointOwnerEl = document.getElementById("cgJointOwner");
+    const cgJointMemoEl = document.getElementById("cgJointMemo");
+    const cgTaxDocChipsEl = document.getElementById("cgTaxDocChips");
+    const cgCashReceiptNoEl = document.getElementById("cgCashReceiptNo");
+    const cgBizNoEl = document.getElementById("cgBizNo");
+    const cgTaxEmailEl = document.getElementById("cgTaxEmail");
+    const cgTaxChipsEl = document.getElementById("cgTaxChips");
+    const cgTaxDisabilityChipsEl = document.getElementById("cgTaxDisabilityChips");
+    const cgTaxDisabilityCustomEl = document.getElementById("cgTaxDisabilityCustom");
+    const cgTaxVeteranChipsEl = document.getElementById("cgTaxVeteranChips");
+    const cgTaxVeteranCustomEl = document.getElementById("cgTaxVeteranCustom");
+    const cgDeliverRegionEl = document.getElementById("cgDeliverRegion");
+    const cgDeliverDetailEl = document.getElementById("cgDeliverDetail");
+    const cgRegSameEl = document.getElementById("cgRegSame");
+    const cgRegRegionSubEl = document.getElementById("cgRegRegionSub");
+
+    const cgSubVal = (id) => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+
+    function cgSubSetChips(el, active) {
+      if (!el) return;
+      el.querySelectorAll("button[data-val]").forEach((b) => {
+        const on = active.indexOf(b.getAttribute("data-val")) >= 0;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function cgSubBuildChips(el, list, onPick) {
+      if (!el) return;
+      el.innerHTML = "";
+      list.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cg-type-chip";
+        b.setAttribute("data-val", o.id);
+        b.textContent = o.label;
+        b.addEventListener("click", () => { onPick(o.id); renderCg(); });
+        el.appendChild(b);
+      });
+    }
+    function cgSubFillMakers() {
+      if (!cgVehMakerSel) return;
+      const list = CG_SUB_MAKERS[cgSub.vclass] || [];
+      const prev = cgSub.maker;
+      cgVehMakerSel.innerHTML = '<option value="">' + (list.length ? "제조사 선택" : "차량 구분 먼저 선택") + '</option>' +
+        list.map((m) => '<option value="' + m.name + '">' + m.name + '</option>').join("") +
+        '<option value="__custom__">직접 입력</option>';
+      if (list.some((m) => m.name === prev) || prev === "__custom__") cgVehMakerSel.value = prev;
+      else { cgVehMakerSel.value = ""; cgSub.maker = ""; }
+      cgSubFillModels();
+    }
+    function cgSubFillModels() {
+      if (!cgVehModelSel) return;
+      const list = CG_SUB_MAKERS[cgSub.vclass] || [];
+      const m = list.find((x) => x.name === cgSub.maker);
+      const models = m ? m.models : [];
+      const prev = cgSub.model;
+      cgVehModelSel.innerHTML = '<option value="">' + (m ? "차종 선택" : "차종 선택 (제조사 먼저)") + '</option>' +
+        models.map((n) => '<option value="' + n + '">' + n + '</option>').join("") +
+        '<option value="__custom__">직접 입력</option>';
+      if (models.indexOf(prev) >= 0 || prev === "__custom__") cgVehModelSel.value = prev;
+      else { cgVehModelSel.value = ""; cgSub.model = ""; }
+    }
+    function renderCgSub() {
+      if (!cgSubEl) return;
+      cgSubSetChips(cgVehClassEl, cgSub.vclass ? [cgSub.vclass] : []);
+      cgSubSetChips(cgVehOptsEl, cgSub.opts);
+      cgSubSetChips(cgOwnerChipsEl, cgSub.owner ? [cgSub.owner] : []);
+      cgSubSetChips(cgTaxChipsEl, cgSub.tax);
+      cgSubSetChips(cgTaxDisabilityChipsEl, cgSub.taxDisability ? [cgSub.taxDisability] : []);
+      cgSubSetChips(cgTaxVeteranChipsEl, cgSub.taxVeteran ? [cgSub.taxVeteran] : []);
+      cgSubSetChips(cgTaxDocChipsEl, cgSub.taxDoc ? [cgSub.taxDoc] : []);
+      const mmc = document.getElementById("cgVehMakerCustomWrap");
+      if (mmc) mmc.hidden = cgSub.maker !== "__custom__";
+      const moc = document.getElementById("cgVehModelCustomWrap");
+      if (moc) moc.hidden = cgSub.model !== "__custom__";
+      if (cgVehTrimTbdEl) {
+        cgVehTrimTbdEl.classList.toggle("active", cgSub.trimTbd);
+        cgVehTrimTbdEl.setAttribute("aria-pressed", cgSub.trimTbd ? "true" : "false");
+      }
+      if (cgVehTrimEl) cgVehTrimEl.disabled = cgSub.trimTbd;
+      const jw = document.getElementById("cgJointMemoWrap");
+      if (jw) jw.hidden = !cgSub.joint;
+      const tdw = document.getElementById("cgTaxDisabledWrap");
+      if (tdw) tdw.hidden = cgSub.tax.indexOf("disability") < 0;
+      const tvw = document.getElementById("cgTaxVeteranWrap");
+      if (tvw) tvw.hidden = cgSub.tax.indexOf("veteran") < 0;
+      const tdc = document.getElementById("cgTaxDisabilityCustomWrap");
+      if (tdc) tdc.hidden = cgSub.taxDisability !== "__custom__";
+      const tvc = document.getElementById("cgTaxVeteranCustomWrap");
+      if (tvc) tvc.hidden = cgSub.taxVeteran !== "__custom__";
+      const crw = document.getElementById("cgCashReceiptWrap");
+      if (crw) crw.hidden = cgSub.taxDoc !== "cash";
+      const tiw = document.getElementById("cgTaxInvoiceWrap");
+      if (tiw) tiw.hidden = cgSub.taxDoc !== "invoice";
+      const rw = document.getElementById("cgRegWrap");
+      if (rw) rw.hidden = cgSub.regSame;
+    }
+    function initCgSub() {
+      if (!cgSubEl) return;
+      cgSubBuildChips(cgVehClassEl, CG_SUB_VCLASSES, (v) => {
+        cgSub.vclass = v;
+        cgSub.maker = ""; cgSub.model = "";
+        if (cgVehMakerCustomEl) cgVehMakerCustomEl.value = "";
+        if (cgVehModelCustomEl) cgVehModelCustomEl.value = "";
+        cgSubFillMakers();
+      });
+      cgSubBuildChips(cgVehOptsEl, CG_SUB_OPTIONS.map((x) => ({ id: x, label: x })), (v) => {
+        if (v === "해당 없음/미정") {
+          cgSub.opts = cgSub.opts.indexOf(v) >= 0 ? [] : [v];
+        } else {
+          cgSub.opts = cgSub.opts.filter((x) => x !== "해당 없음/미정");
+          const i = cgSub.opts.indexOf(v);
+          if (i >= 0) cgSub.opts.splice(i, 1); else cgSub.opts.push(v);
+        }
+      });
+      cgSubBuildChips(cgOwnerChipsEl, CG_SUB_OWNERS.map((x) => ({ id: x, label: x })), (v) => { cgSub.owner = cgSub.owner === v ? "" : v; });
+      cgSubBuildChips(cgTaxChipsEl, CG_SUB_TAX, (v) => {
+        if (v === "none") {
+          cgSub.tax = cgSub.tax.indexOf("none") >= 0 ? [] : ["none"];
+        } else {
+          cgSub.tax = cgSub.tax.filter((x) => x !== "none");
+          const i = cgSub.tax.indexOf(v);
+          if (i >= 0) {
+            cgSub.tax.splice(i, 1);
+            if (v === "disability") { cgSub.taxDisability = ""; if (cgTaxDisabilityCustomEl) cgTaxDisabilityCustomEl.value = ""; }
+            if (v === "veteran") { cgSub.taxVeteran = ""; if (cgTaxVeteranCustomEl) cgTaxVeteranCustomEl.value = ""; }
+          } else cgSub.tax.push(v);
+        }
+      });
+      cgSubBuildChips(cgTaxDisabilityChipsEl, CG_SUB_DISABILITY, (v) => {
+        cgSub.taxDisability = cgSub.taxDisability === v ? "" : v;
+        if (v !== "__custom__" && cgTaxDisabilityCustomEl) cgTaxDisabilityCustomEl.value = "";
+      });
+      cgSubBuildChips(cgTaxVeteranChipsEl, CG_SUB_VETERAN, (v) => {
+        cgSub.taxVeteran = cgSub.taxVeteran === v ? "" : v;
+        if (v !== "__custom__" && cgTaxVeteranCustomEl) cgTaxVeteranCustomEl.value = "";
+      });
+      cgSubBuildChips(cgTaxDocChipsEl, CG_SUB_TAXDOC, (v) => { cgSub.taxDoc = cgSub.taxDoc === v ? "" : v; });
+
+      if (cgVehMakerSel) cgVehMakerSel.addEventListener("change", () => {
+        cgSub.maker = cgVehMakerSel.value;
+        if (cgSub.maker !== "__custom__" && cgVehMakerCustomEl) cgVehMakerCustomEl.value = "";
+        cgSub.model = "";
+        if (cgVehModelCustomEl) cgVehModelCustomEl.value = "";
+        cgSubFillModels();
+        renderCg();
+      });
+      if (cgVehModelSel) cgVehModelSel.addEventListener("change", () => {
+        cgSub.model = cgVehModelSel.value;
+        if (cgSub.model !== "__custom__" && cgVehModelCustomEl) cgVehModelCustomEl.value = "";
+        renderCg();
+      });
+      if (cgVehTrimTbdEl) cgVehTrimTbdEl.addEventListener("click", () => { cgSub.trimTbd = !cgSub.trimTbd; renderCg(); });
+      if (cgJointOwnerEl) cgJointOwnerEl.addEventListener("change", () => { cgSub.joint = !!cgJointOwnerEl.checked; renderCg(); });
+      if (cgRegSameEl) cgRegSameEl.addEventListener("change", () => { cgSub.regSame = !!cgRegSameEl.checked; renderCg(); });
+      [cgVehMakerCustomEl, cgVehModelCustomEl, cgVehTrimEl, cgVehOptCustomEl, cgJointMemoEl, cgCashReceiptNoEl, cgBizNoEl, cgTaxEmailEl, cgTaxDisabilityCustomEl, cgTaxVeteranCustomEl, cgDeliverDetailEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+      [cgDeliverRegionEl, cgRegRegionSubEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
+      cgSubFillMakers();
+    }
 
     function populateMakers() {
       const origin = cgOriginEl.value;
@@ -4847,6 +5290,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
     function renderCg() {
       renderCgType();
+      renderCgSub();
       cgState.paper = !!(cgPaperOptEl && cgPaperOptEl.checked);
       if (cgComboReportEl) cgState.combo = !!cgComboReportEl.checked;
       if (cgFarEl) cgState.far = !!cgFarEl.checked;
@@ -5079,9 +5523,74 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       const tyYearKmVal = cgTyYearKmEl ? (cgTyYearKmEl.value || "").trim() : "";
       let tyAnswers;
       if (tyOpt.id === "decided") {
-        tyAnswers = "   · 희망 차종/트림: " + (tyTrimVal || "미입력") + "\n" +
-                    "   · 고민 중인 옵션·색상: " + (tyOptionVal || "미입력") + "\n" +
-                    "   · 희망 출고 시기: " + (tyWhenVal || "미입력 (협의)") + "\n";
+        const subLines = [];
+        const vclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
+        const makerName = cgSub.maker === "__custom__" ? (cgSubVal("cgVehMakerCustom") || "직접 입력") : (cgSub.maker || "");
+        const modelName = cgSub.model === "__custom__" ? (cgSubVal("cgVehModelCustom") || "직접 입력") : (cgSub.model || "");
+        const subTrim = cgSubVal("cgVehTrim");
+        const subOptCustom = cgSubVal("cgVehOptCustom");
+        if (vclassLabel) subLines.push("   · 차량 구분: " + vclassLabel);
+        if (makerName) subLines.push("   · 제조사: " + makerName);
+        if (modelName) subLines.push("   · 차종: " + modelName);
+        if (cgSub.trimTbd) subLines.push("   · 트림: 아직 미정");
+        else if (subTrim) subLines.push("   · 트림: " + subTrim);
+        const optParts = cgSub.opts.slice();
+        if (subOptCustom) optParts.push(subOptCustom + " (직접 입력)");
+        if (optParts.length) subLines.push("   · 옵션: " + optParts.join(", "));
+        if (cgSub.owner) subLines.push("   · 차량 명의: " + cgSub.owner);
+        if (cgSub.joint) {
+          const jm = cgSubVal("cgJointMemo");
+          subLines.push("   · 공동명의: 진행" + (jm ? " (" + jm + ")" : ""));
+        }
+        if (cgSub.taxDoc === "none") {
+          subLines.push("   · 세금계산서·현금영수증: 해당 없음(카드결제 등)");
+        } else if (cgSub.taxDoc === "cash") {
+          const crNo = cgSubVal("cgCashReceiptNo");
+          subLines.push("   · 세금계산서·현금영수증: 현금영수증(소득공제·지출증빙)" + (crNo ? " (" + crNo + ")" : ""));
+        } else if (cgSub.taxDoc === "invoice") {
+          const invParts = [];
+          const bno = cgSubVal("cgBizNo");
+          const tem = cgSubVal("cgTaxEmail");
+          if (bno) invParts.push("사업자번호 " + bno);
+          if (tem) invParts.push("수신 이메일 " + tem);
+          subLines.push("   · 세금계산서·현금영수증: 전자세금계산서 발행" + (invParts.length ? " (" + invParts.join(" · ") + ")" : ""));
+        }
+        if (cgSub.tax.length) {
+          const taxParts = [];
+          cgSub.tax.forEach((id) => {
+            if (id === "none") taxParts.push("해당 없음");
+            else if (id === "disability") {
+              let sub = "";
+              if (cgSub.taxDisability === "severe") sub = "중증(기존 1~3급)";
+              else if (cgSub.taxDisability === "mild") sub = "경증(기존 4~6급)";
+              else if (cgSub.taxDisability === "__custom__") sub = cgSubVal("cgTaxDisabilityCustom") || "직접 입력";
+              taxParts.push("장애등급별" + (sub ? "(" + sub + ")" : ""));
+            } else if (id === "veteran") {
+              let sub = "";
+              if (cgSub.taxVeteran === "grade1to7") sub = "상이 1~7급";
+              else if (cgSub.taxVeteran === "__custom__") sub = cgSubVal("cgTaxVeteranCustom") || "직접 입력";
+              taxParts.push("국가유공자" + (sub ? "(" + sub + ")" : ""));
+            } else if (id === "multi3") taxParts.push("다자녀(3자녀 이상)");
+            else if (id === "multi2") taxParts.push("2자녀");
+          });
+          subLines.push("   · 취득세 감면 대상: " + taxParts.join(", "));
+        }
+        const dvR = cgSubVal("cgDeliverRegion");
+        const dvD = cgSubVal("cgDeliverDetail");
+        const dvText = [dvR, dvD].filter(Boolean).join(" ");
+        if (dvText) subLines.push("   · 탁송지: " + dvText);
+        if (cgSub.regSame) {
+          if (dvText) subLines.push("   · 등록지: 탁송지와 동일" + (dvR ? " (" + dvR + ")" : ""));
+        } else {
+          const rr = cgSubVal("cgRegRegionSub");
+          if (rr) subLines.push("   · 등록지: " + rr);
+        }
+        if (tyWhenVal) subLines.push("   · 희망 출고 시기: " + tyWhenVal);
+        if (tyTrimVal) subLines.push("   · 추가 메모(차종/트림): " + tyTrimVal);
+        if (tyOptionVal) subLines.push("   · 추가 메모(옵션·색상): " + tyOptionVal);
+        tyAnswers = subLines.length
+          ? subLines.join("\n") + "\n"
+          : "   · 상세 조건 미입력 (상담 시 확인)\n";
       } else if (tyOpt.id === "undecided") {
         tyAnswers = "   · 탑승 인원: " + (cgState.tyRiders || "미선택") + "\n" +
                     "   · 주 용도: " + (cgState.tyPurpose || "미선택") + "\n" +
@@ -5268,6 +5777,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       });
     });
 
+    initCgSub();
     renderCg();
 
     // 자격·인증·수상 갤러리 + 라이트박스
