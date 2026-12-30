@@ -3104,11 +3104,11 @@
     .cg-plan-chip em.cg-lp-price .cg-lp-deal { font-size: 17px; font-weight: 900; color: #1D4ED8; letter-spacing: -0.03em; }
     .cg-plan-chip small.cg-lp-note { margin-top: 1px; font-size: 10px; line-height: 1.4; color: #64748B; }
 
-    /* ── 카고수 v23: 7단 구성 · 4단계 13항목 · 3스텝 신청 · 접수 현황 보드 (2026-12-29) ── */
+    /* ── 카고수 v23: 8단 구성(2026-12-30 재배치) · 4단계 13항목 · 3스텝 신청 · 접수 현황 보드 (2026-12-29) ── */
     .cg-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .cg-nav-btn { min-height: 34px; padding: 0 2px; }
     .cg-nav-btn .m-ko { font-size: 11.5px; white-space: nowrap; letter-spacing: -0.03em; }
-    @media (min-width: 760px) { .cg-nav { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    @media (min-width: 760px) { .cg-nav { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
     @media (max-width: 360px) { .cg-nav-btn .m-ko { font-size: 10.5px; } }
     body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     .cg-profile-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3287,14 +3287,15 @@
           <img src="sy-logo.png" alt="SY Global" /><span>에스와이(SY)글로벌 본사</span><span class="hq-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
-      <nav class="cg-nav" aria-label="카고수 메뉴 (7단 순서)">
+      <nav class="cg-nav" aria-label="카고수 메뉴 (8단 순서)">
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuIntro"><span class="m-ko">①소개</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuFaq"><span class="m-ko">②FAQ</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuService"><span class="m-ko">③뭘 해주나</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuAccompany"><span class="m-ko">④동행</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuPricing"><span class="m-ko">⑤가격</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuApply"><span class="m-ko">⑥신청·결제</span></a>
-        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuStatus"><span class="m-ko">⑦접수현황</span></a>
+        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuLegal"><span class="m-ko">⑦법적안전</span></a>
+        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuStatus"><span class="m-ko">⑧접수현황</span></a>
       </nav>
     </div>
   </header>
@@ -3547,23 +3548,6 @@
       </div>
         </div>
       </details>
-      </div>
-
-      <div class="cg-sub-sec" id="cargosuLegal" aria-label="카고수 법적 안전 기준">
-      <div class="cg-sec-head">
-        <h3 class="cg-sub-h">법적 안전 기준 — 독립 자문 · 직거래 원칙</h3>
-        <p>카고수는 자동차 제조사·영업소에 소속되지 않은 독립 자문·동행 서비스입니다.</p>
-      </div>
-      <div class="cg-legal-card">
-        <ul>
-          <li><strong>제조사·영업소 비소속 독립 자문</strong> — 특정 영업소·금융사와 제휴 수수료가 없는 정액제로 운영하며, 특정 영업소에 편중되지 않고 고객님 편에서 확인합니다.</li>
-          <li><strong>직거래 원칙</strong> — 카고수는 자동차 판매자·매매 알선·중개업자가 아니며, 차량 매매계약의 당사자는 고객님과 판매점입니다. 차량 대금·취득세는 고객님이 판매점에 직접 지급합니다.</li>
-          <li><strong>금융·보험 비중개</strong> — 금융상품·보험의 모집·중개업자가 아니며, 공식 비교공시 등 공개 자료 기준의 참고 비교만 제공합니다.</li>
-          <li><strong>대리 수령·탁송 없음</strong> — 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)은 하지 않으며, 고객님이 직접 인수 서명하십니다.</li>
-          <li><strong>점검·감정 아님</strong> — 현장 동행의 출고 확인은 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검·감정·보증이 아닙니다.</li>
-          <li><strong>전액 일시불 · 환불</strong> — 착수 전 취소 시 3영업일 이내 100% 전액 환급합니다. 상세 기준은 아래 서비스 이용약관(제1조~제10조)을 참고해 주세요.</li>
-        </ul>
-      </div>
       </div>
 
       <div class="cg-next"><a class="cg-next-btn" href="#cargosuFaq">② 자주 묻는 질문 보기 →</a></div>
@@ -4776,13 +4760,33 @@
         </details>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuStatus">⑦ 접수 현황 확인 →</a></div>
+      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuLegal">⑦ 법적 안전 기준 →</a></div>
     </section>
 
-    <!-- ============ 07. 접수 현황 확인 ============ -->
+    <!-- ============ 07. 법적 안전 기준 ============ -->
+    <section class="cg-sec sy-anchor" id="cargosuLegal" aria-label="법적 안전 기준">
+      <div class="cg-sec-head">
+        <h2 class="cg-sec-title" data-num="07">법적 안전 기준</h2>
+        <p>독립 자문 · 직거래 원칙 — 카고수는 자동차 제조사·영업소에 소속되지 않은 독립 자문·동행 서비스입니다.</p>
+      </div>
+      <div class="cg-legal-card">
+        <ul>
+          <li><strong>제조사·영업소 비소속 독립 자문</strong> — 특정 영업소·금융사와 제휴 수수료가 없는 정액제로 운영하며, 특정 영업소에 편중되지 않고 고객님 편에서 확인합니다.</li>
+          <li><strong>직거래 원칙</strong> — 카고수는 자동차 판매자·매매 알선·중개업자가 아니며, 차량 매매계약의 당사자는 고객님과 판매점입니다. 차량 대금·취득세는 고객님이 판매점에 직접 지급합니다.</li>
+          <li><strong>금융·보험 비중개</strong> — 금융상품·보험의 모집·중개업자가 아니며, 공식 비교공시 등 공개 자료 기준의 참고 비교만 제공합니다.</li>
+          <li><strong>대리 수령·탁송 없음</strong> — 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)은 하지 않으며, 고객님이 직접 인수 서명하십니다.</li>
+          <li><strong>점검·감정 아님</strong> — 현장 동행의 출고 확인은 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검·감정·보증이 아닙니다.</li>
+          <li><strong>전액 일시불 · 환불</strong> — 착수 전 취소 시 3영업일 이내 100% 전액 환급합니다. 상세 기준은 위 서비스 이용약관(제1조~제10조)을 참고해 주세요.</li>
+        </ul>
+      </div>
+
+      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuStatus">⑧ 접수 현황 확인 →</a></div>
+    </section>
+
+    <!-- ============ 08. 접수 현황 확인 ============ -->
     <section class="cg-sec sy-anchor" id="cargosuStatus" aria-label="접수 현황 확인">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="07">접수 현황 확인</h2>
+        <h2 class="cg-sec-title" data-num="08">접수 현황 확인</h2>
         <p>접수번호·상태를 한눈에 확인하세요. 상태 탭을 누르거나 접수번호·이름 끝자리·차종으로 검색할 수 있습니다.</p>
       </div>
 
