@@ -4573,6 +4573,32 @@
     .cg-addr-layer-body iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; }
     .cg-addr-layer-note { flex: 0 0 auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid #E2E8F0; background: #F8FAFC; font-size: 12.5px; line-height: 1.5; color: #475569; word-break: keep-all; }
 
+    /* ── 카고수 v40 (2027-01-01): ⑥신청서 정식 자료조사란(중고차·보험·취득세·출고/등록) — 큰 박스 1겹 + 얇은 구분선, 시니어 큰 글씨 ── */
+    .cg-survey { background: #FFFFFF; border: 1.5px solid #BFDBFE; border-radius: 16px; padding: 13px 13px 14px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+    .cg-survey-item { padding: 12px 0; }
+    .cg-survey-item:first-child { padding-top: 2px; }
+    .cg-survey-item:last-child { padding-bottom: 2px; }
+    .cg-survey-item + .cg-survey-item { border-top: 1px dashed #BFDBFE; }
+    .cg-survey-title { margin: 0 0 8px; font-size: 14.5px; font-weight: 800; line-height: 1.45; color: #0F172A; word-break: keep-all; }
+    .cg-survey-title small { font-size: 13px; font-weight: 600; color: #475569; }
+    .cg-survey .cg-field label { font-size: 13.5px; color: #334155; }
+    .cg-survey .cg-field label small { font-size: 13px; color: #475569; }
+    .cg-survey .cg-check { font-size: 14px; line-height: 1.55; color: #1E293B; }
+    .cg-survey .cg-check small { color: #334155; }
+    .cg-survey .cg-usedcar { border: 0; background: transparent; border-radius: 0; padding: 11px 0 0; }
+    .cg-survey .cg-inslink { margin-top: 9px; border: 0; background: #F1F5F9; border-radius: 10px; padding: 11px 12px; }
+    .cg-survey .cg-inslink-guide { font-size: 14.5px; line-height: 1.62; color: #1E293B; }
+    .cg-survey .cg-inslink-note { font-size: 13px; line-height: 1.6; color: #334155; }
+    .cg-survey .cg-tax { border: 0; background: transparent; border-radius: 0; padding: 0; margin-top: 0; }
+    .cg-survey .cg-tax-note, .cg-survey .cg-tax-hint { font-size: 13px; line-height: 1.6; color: #334155; }
+    .cg-survey .cg-ledger-note { border: 0; background: #F1F5F9; border-radius: 10px; padding: 10px 11px; font-size: 13px; line-height: 1.6; color: #334155; }
+    .cg-survey .cg-usedcar-note { font-size: 13px; line-height: 1.6; color: #334155; }
+    .cg-survey .cg-usedcar .cg-field label { font-size: 13.5px; color: #334155; }
+    .cg-survey .cg-usedcar .cg-field label small { font-size: 13px; color: #475569; }
+    .cg-survey .cg-usedcar .cg-field select, .cg-survey .cg-usedcar .cg-field input { min-height: 48px; font-size: 16px; }
+    .cg-survey .cg-check.cg-check-used { border: 0; border-left: 4px solid #2563EB; border-radius: 0 10px 10px 0; background: #EFF6FF; padding: 10px 12px; }
+    .cg-survey .cg-check.cg-check-used.is-on { border-left-color: #1D4ED8; background: #DBEAFE; }
+
   </style>
 </head>
 <body>
@@ -5365,17 +5391,6 @@
                     <div class="cg-sub-note">※ 카드·간편결제·실시간 계좌이체(페이앱)는 페이앱 결제 내역·매출전표로 증빙되며 세금계산서와 중복 발행되지 않습니다.</div>
                   </div>
 
-                  <details class="cg-sub-more">
-                    <summary>✏️ 추가 메모 (직접 입력 · 선택)</summary>
-                    <div class="cg-field" style="margin-top:0;">
-                      <label for="cgTyTrim">차종 / 트림 추가 메모</label>
-                      <input id="cgTyTrim" type="text" maxlength="60" placeholder="예: 기아 카니발 9인승 시그니처" autocomplete="off" />
-                    </div>
-                    <div class="cg-field">
-                      <label for="cgTyOption">옵션 · 색상 추가 메모</label>
-                      <input id="cgTyOption" type="text" maxlength="60" placeholder="예: 2열 다이렉트 패키지 / 스노우 화이트 펄" autocomplete="off" />
-                    </div>
-                  </details>
                 </div>
               </div>
 
@@ -5383,8 +5398,6 @@
                 <div class="cg-type-qbox-title">🧭 라이프스타일을 알려 주세요</div>
                 <div class="cg-type-mini-label">탑승 인원</div>
                 <div class="cg-type-chips cg-type-chips-row" id="cgTyRiders" role="radiogroup" aria-label="탑승 인원"></div>
-                <div class="cg-type-mini-label">주 용도</div>
-                <div class="cg-type-chips cg-type-chips-row" id="cgTyPurpose" role="radiogroup" aria-label="주 용도"></div>
                 <div class="cg-field">
                   <label for="cgTyPref">선호 차급 · 연료 <small>(선택 · 자유 입력)</small></label>
                   <input id="cgTyPref" type="text" maxlength="60" placeholder="예: SUV 하이브리드 / 전기차" autocomplete="off" />
@@ -5392,19 +5405,19 @@
               </div>
 
               <div class="cg-type-qbox" data-qbox="budget" hidden>
-                <div class="cg-type-qbox-title">💰 예산 계획을 알려 주세요</div>
+                <div class="cg-type-qbox-title">🚗 연 예상 주행거리를 알려 주세요</div>
                 <div class="cg-inputs">
-                  <div class="cg-field">
-                    <label for="cgTyBudget">총 예산 또는 월 납입 가능액</label>
-                    <input id="cgTyBudget" type="text" maxlength="60" placeholder="예: 4,000만 원 / 월 60만 원" autocomplete="off" />
-                  </div>
-                  <div class="cg-field">
-                    <label for="cgTyCash">초기 가용 현금 (선수금)</label>
-                    <input id="cgTyCash" type="text" maxlength="40" placeholder="예: 1,500만 원" autocomplete="off" />
-                  </div>
                   <div class="cg-field">
                     <label for="cgTyYearKm">연 예상 주행거리 <small>(선택)</small></label>
                     <input id="cgTyYearKm" type="text" maxlength="40" placeholder="예: 15,000km" autocomplete="off" />
+                    <div class="cg-when-chips" id="cgTyYearKmChips" role="radiogroup" aria-label="연 예상 주행거리 빠른 선택" style="margin-top:8px;">
+                      <button type="button" class="cg-when-chip" data-value="1만km" role="radio" aria-checked="false">1만km</button>
+                      <button type="button" class="cg-when-chip" data-value="1.5만km" role="radio" aria-checked="false">1.5만km</button>
+                      <button type="button" class="cg-when-chip" data-value="2만km" role="radio" aria-checked="false">2만km</button>
+                      <button type="button" class="cg-when-chip" data-value="3만km" role="radio" aria-checked="false">3만km</button>
+                      <button type="button" class="cg-when-chip" data-value="4만km 이상" role="radio" aria-checked="false">4만km 이상</button>
+                    </div>
+                    <div class="cg-when-note">※ 원하는 주행거리를 하나 누르거나 직접 입력해 주세요. (다시 누르면 선택 해제)</div>
                   </div>
                 </div>
               </div>
@@ -5429,7 +5442,7 @@
         </div>
 
         <div class="cg-block" id="cgBaseCondBlock">
-          <div class="cg-label">1-3. 운전 면허 · 구매자금 · 보유 차량</div>
+          <div class="cg-label">1-3. 운전 면허 · 구매자금</div>
 
           <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">1-3-1. 운전 자격 기준 (본인 면허 · 도로교통법 시행규칙 별표 18)</div>
           <div class="cg-opts" id="cgLicenses"></div>
@@ -5455,30 +5468,32 @@
             </div>
             <div class="cg-when-note" id="cgCarWhenNote">※ 원하는 시기를 하나 눌러 주세요. (다시 누르면 선택 해제)</div>
           </div>
-          <div class="cg-inputs" style="margin-top:8px;">
-            <div class="cg-field">
-              <label for="cgOldCar">현재 보유 차량 처분 여부</label>
-              <select id="cgOldCar">
-                <option value="보유차 없음">보유차 없음</option>
-                <option value="그대로 보유">그대로 보유</option>
-                <option value="직접 매각 예정">직접 매각 예정</option>
-                <option value="폐차 예정">폐차 예정</option>
-              </select>
-            </div>
-          </div>
           <div class="cg-cal-note" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(216,180,80,0.06);border:1px solid rgba(216,180,80,0.18);">
             ※ <strong>구매자금 법적·비용 기준 안내:</strong> 차량대금 + 등록비용(지방세법 취득세 — 비영업 승용 7%·경차 4%(감면 한도 확인)·승합/화물 5% 등, 채권·번호판·인지대) + <strong>자동차손해배상 보장법상 의무보험 포함 자동차 종합 보험료</strong>가 모두 포함되는 총자금 기준입니다. (세액·감면은 출고 시점 법령·지자체 기준 최종 확인)
-          </div>
-          <div class="cg-warn" id="cgOldCarWarn">
-            ※ 중고차 매각 알선은 자동차매매업 등록 영역이라 대행하지 않습니다. 매매상사·주요 중고차 플랫폼 등으로 직접 처분하시도록 일정 조율·절차 안내만 도와드립니다.
           </div>
         </div>
 
         <div class="cg-block" id="cgUsedCarBlock">
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">1-3-3. 보유 차량 상세 · 등록원부 확인 (선택)</div>
-          <div class="cg-checks">
-                <label class="cg-check cg-check-used"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
-                <div class="cg-usedcar" id="cgUsedCarBox" style="display:none;">
+          <div class="cg-label">1-4. 중고차 처분·매각 참고 (선택)</div>
+          <div class="cg-survey" id="cgUsedCarSurvey">
+            <div class="cg-survey-item">
+              <div class="cg-field">
+                <label for="cgOldCar">보유 차량 처분 방식</label>
+                <select id="cgOldCar">
+                  <option value="보유차 없음">보유차 없음</option>
+                  <option value="그대로 보유">그대로 보유</option>
+                  <option value="직접 매각 예정">직접 매각 예정</option>
+                  <option value="폐차 예정">폐차 예정</option>
+                </select>
+              </div>
+              <div class="cg-warn" id="cgOldCarWarn">
+                ※ 중고차 매각 알선은 자동차매매업 등록 영역이라 대행하지 않습니다. 매매상사·주요 중고차 플랫폼 등으로 직접 처분하시도록 일정 조율·절차 안내만 도와드립니다.
+              </div>
+            </div>
+            <div class="cg-survey-item">
+              <label class="cg-check cg-check-used"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
+              <div class="cg-usedcar" id="cgUsedCarBox">
+                <div class="cg-survey-title">보유 차량 정보 <small>(선택 · 아시는 범위에서 입력해 주세요)</small></div>
                   <div class="cg-usedcar-row">
                     <div class="cg-field">
                       <label for="cgUsedCarPlate">보유 차량번호 <small>(선택 · 예: 123가 4567)</small></label>
@@ -5509,102 +5524,67 @@
                     <div>※ 접수 후 안내에 따라 확인(또는 소유자 동의 하에 등록원부 갑부·을부 제출)하시면 압류·근저당 여부를 쉽게 요약해 드립니다. 과태료·범칙금 미납은 본인 인증 후 직접 확인이 필요합니다.</div>
                   </div>
                   <div class="cg-usedcar-note">※ 공개 시세·기본 정보 참고용이며, 입력하신 정보는 상담 외 용도로 사용하지 않습니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cg-block" id="cgInsBlock">
+          <div class="cg-label">1-5. 보험료 참고 안내 (선택)</div>
+          <div class="cg-survey" id="cgInsSurvey">
+            <div class="cg-survey-item">
+              <label class="cg-check"><input type="checkbox" id="cgInsConsult" /> <span>(선택) <strong>자동차 보험료 참고 안내 희망</strong> <small style="color:var(--muted);">— 일반 비교 기준·참고 안내만 제공 (보험모집·계약 대행 아님)</small></span></label>
+                <div class="cg-inslink" id="cgInsLinkBox">
+                <p class="cg-inslink-guide">보험료는 조건별로 달라지므로, 신청하시면 <strong>동일 조건 체크리스트</strong>와 함께 조건별 공식 다이렉트 보험료 비교 방법을 정식 리포트에 포함해 안내해 드립니다.</p>
+                <div class="cg-inslink-note" style="font-size:12px;color:#475569;">※ 정식 리포트에서 조건별 공식 다이렉트 보험료 비교 방법을 함께 안내해 드립니다.</div>
+                <div class="cg-inslink-note">※ 카고수는 보험모집·계약 대행을 하지 않으며, 고객님의 비교 편의를 위한 참고 안내만 제공합니다.</div>
+              </div>
+            </div>
+            <div class="cg-survey-item">
+              <div class="cg-survey-title">보험료 참고용 운전자 조건 <small>(선택 · 아시는 범위에서 골라 주세요)</small></div>
+              <div class="cg-inputs">
+                <div class="cg-field">
+                  <label for="cgInsAge">운전자 연령대 <small>(선택)</small></label>
+                  <select id="cgInsAge">
+                    <option value="">선택 안 함</option>
+                    <option value="20대">20대</option>
+                    <option value="30대">30대</option>
+                    <option value="40대">40대</option>
+                    <option value="50대">50대</option>
+                    <option value="60대">60대</option>
+                    <option value="70대 이상">70대 이상</option>
+                  </select>
                 </div>
-          </div>
-        </div>
-
-        <div class="cg-block">
-          <div class="cg-label">1-4. 자동차 용도 · 유지비 계산용 주행 정보</div>
-          <div class="cg-opts" id="cgUsages"></div>
-          <div class="cg-inputs" style="margin-top:8px;">
-            <div class="cg-field" id="cgCommuteWrap">
-              <label for="cgCommuteKm">평일 출퇴근 왕복 거리 (집↔회사, km)</label>
-              <input id="cgCommuteKm" type="number" min="0" max="500" step="1" placeholder="예: 30" value="30" />
-            </div>
-            <div class="cg-field" id="cgWeekendFreqWrap">
-              <label for="cgWeekendFreq">주말 여행 빈도 (월 기준)</label>
-              <select id="cgWeekendFreq">
-                <option value="0">월 0회 (여행 없음)</option>
-                <option value="1">월 1회</option>
-                <option value="2" selected>월 2회</option>
-                <option value="3">월 3회</option>
-                <option value="4">월 4회 (매주 1회 기준)</option>
-              </select>
-            </div>
-            <div class="cg-field" id="cgWeekendDistWrap">
-              <label for="cgWeekendDist">주말 여행 1회 평균 왕복 거리 (10~1,000km)</label>
-              <select id="cgWeekendDist">
-                <option value="10">10km 이내</option>
-                <option value="30">30km 이내</option>
-                <option value="50">50km 이내</option>
-                <option value="100">100km 이내</option>
-                <option value="200">200km 이내</option>
-                <option value="300" selected>300km 이내</option>
-                <option value="400">400km 이내</option>
-                <option value="500">500km 이내</option>
-                <option value="700">700km 이내</option>
-                <option value="1000">1,000km 이내</option>
-              </select>
-            </div>
-            <div class="cg-field" id="cgBizWrap">
-              <label for="cgBizKm">평상시 업무 주행 거리 (선택 · 일 평균 왕복, km)</label>
-              <input id="cgBizKm" type="number" min="0" max="500" step="1" placeholder="예: 60" />
-            </div>
-          </div>
-          <div class="cg-cal-note" style="margin-top:8px;">
-            ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
-          </div>
-        </div>
-
-        <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
-          <div class="cg-label">1-5. 동행 미팅 장소 · 일정 안내 (현장 동행 시)</div>
-          <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
-            <label class="cg-meet-opt on" for="cgMeetHome">
-              <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
-              <span>집 주소(수령지)와 동일</span>
-            </label>
-            <label class="cg-meet-opt" for="cgMeetCustom">
-              <input type="radio" name="cgMeetMode" id="cgMeetCustom" value="custom" />
-              <span>별도 장소 입력 (특정 지점·시승센터·역 등)</span>
-            </label>
-            <label class="cg-meet-opt" for="cgMeetLater">
-              <input type="radio" name="cgMeetMode" id="cgMeetLater" value="later" />
-              <span>협의 후 결정</span>
-            </label>
-          </div>
-          <div class="cg-meet-field" id="cgMeetField" hidden>
-            <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
-            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
-          </div>
-            <div class="cg-flow-sub" aria-label="동행 일정·영업소 안내">
-              <div class="cg-flow-title">동행 일정·영업소 안내 (현장 동행)</div>
-              <ul class="cg-flow-list cg-flow-bullets">
-                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>영업소·시승센터 선택</strong>: 고객님이 원하시는 곳을 직접 선택 <em>(필요 시 후보 2~3곳 추천 · 특정 영업소 편중 없음)</em></span></li>
-                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>날짜·시간 조율</strong>: 희망 일정 1·2순위 접수 후 상호 가능 일정으로 확정 <em>(이미 잡아 둔 영업소 약속이 있으면 담당자·시승차 유무만 알려 주세요)</em></span></li>
-                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>사전 확인</strong>: 전시차·시승차 유무는 동행 전 미리 확인해 헛걸음을 막아 드립니다</span></li>
-              </ul>
-            </div>
-        </div>
-
-        <details class="cg-fold" id="cgOptionalFold">
-          <summary class="cg-fold-head">
-            <span class="cg-fold-title">➕ 선택 추가 안내 (보험료 참고 · 취득세 감면 · 출고·방문/등록)</span>
-            <span class="cg-fold-meta">
-              <span class="cg-fold-badge">필요할 때만 눌러 펼치기</span>
-              <span class="cg-fold-count" id="cgFoldCount" hidden></span>
-            </span>
-          </summary>
-          <div class="cg-fold-body">
-            <div class="cg-checks" style="margin-top:10px;">
-                <label class="cg-check"><input type="checkbox" id="cgInsConsult" /> <span>(선택) <strong>자동차 보험료 참고 안내 희망</strong> <small style="color:var(--muted);">— 일반 비교 기준·참고 안내만 제공 (보험모집·계약 대행 아님)</small></span></label>
-                <div class="cg-inslink" id="cgInsLinkBox" style="display:none;">
-                  <p class="cg-inslink-guide">보험료는 조건별로 달라지므로, 신청하시면 <strong>동일 조건 체크리스트</strong>와 함께 조건별 공식 다이렉트 보험료 비교 방법을 정식 리포트에 포함해 안내해 드립니다.</p>
-                  <div class="cg-inslink-note" style="font-size:12px;color:#475569;">※ 정식 리포트에서 조건별 공식 다이렉트 보험료 비교 방법을 함께 안내해 드립니다.</div>
-                  <div class="cg-inslink-note">※ 카고수는 보험모집·계약 대행을 하지 않으며, 고객님의 비교 편의를 위한 참고 안내만 제공합니다.</div>
+                <div class="cg-field">
+                  <label for="cgInsCareer">운전 경력 <small>(선택)</small></label>
+                  <select id="cgInsCareer">
+                    <option value="">선택 안 함</option>
+                    <option value="1년 미만">1년 미만</option>
+                    <option value="1~3년">1~3년</option>
+                    <option value="3~5년">3~5년</option>
+                    <option value="5~10년">5~10년</option>
+                    <option value="10년 이상">10년 이상</option>
+                  </select>
                 </div>
+                <div class="cg-field">
+                  <label for="cgInsAccident">최근 3년 자동차보험 사고·위반 이력 <small>(선택)</small></label>
+                  <select id="cgInsAccident">
+                    <option value="">선택 안 함</option>
+                    <option value="없음">없음</option>
+                    <option value="1회">1회</option>
+                    <option value="2회 이상">2회 이상</option>
+                    <option value="잘 모름">잘 모름</option>
+                  </select>
+                </div>
+              </div>
             </div>
-              <div class="cg-tax" id="cgTaxExemptBox" aria-label="(선택) 취득세 감면·면세 해당 여부">
-                <div class="cg-tax-title">(선택) 취득세 감면·면세 해당 여부</div>
+          </div>
+        </div>
+
+        <div class="cg-block" id="cgTaxBlock">
+          <div class="cg-label">1-6. 취득세 감면·면세 해당 여부 (선택)</div>
+          <div class="cg-survey">
+            <div class="cg-tax" id="cgTaxExemptBox" aria-label="(선택) 취득세 감면·면세 해당 여부">
                 <div class="cg-tax-note">※ 세금 감면·면세 가능성 참고 확인용이며, 체크하지 않으셔도 됩니다. 증빙 서류는 홈페이지로 받지 않으며 상담 시 직접 안내해 드립니다.</div>
                 <div class="cg-tax-list">
                   <div class="cg-tax-item">
@@ -5647,8 +5627,13 @@
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">출고·방문 · 등록 희망 지역 (선택 · 미입력 가능)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cg-block" id="cgDeliveryBlock">
+          <div class="cg-label">1-7. 출고·방문 · 등록 희망 지역 (선택)</div>
+          <div class="cg-survey" id="cgDeliverySurvey">
               <div class="cg-inputs">
                 <div class="cg-field">
                   <label for="cgDeliveryRegion">출고·방문 희망 지역 <small>※ 출고·방문 참고용 (주소 찾기 또는 직접 입력)</small></label>
@@ -5688,7 +5673,80 @@
                 </div>
               </div>
           </div>
-        </details>
+        </div>
+
+        <div class="cg-block" id="cgUsageBlock">
+          <div class="cg-label">1-8. 자동차 용도 · 유지비 계산용 주행 정보</div>
+          <div class="cg-opts" id="cgUsages"></div>
+          <div class="cg-inputs" style="margin-top:8px;">
+            <div class="cg-field" id="cgCommuteWrap">
+              <label for="cgCommuteKm">평일 출퇴근 왕복 거리 (집↔회사, km)</label>
+              <input id="cgCommuteKm" type="number" min="0" max="500" step="1" placeholder="예: 30" value="30" />
+            </div>
+            <div class="cg-field" id="cgWeekendFreqWrap">
+              <label for="cgWeekendFreq">주말 여행 빈도 (월 기준)</label>
+              <select id="cgWeekendFreq">
+                <option value="0">월 0회 (여행 없음)</option>
+                <option value="1">월 1회</option>
+                <option value="2" selected>월 2회</option>
+                <option value="3">월 3회</option>
+                <option value="4">월 4회 (매주 1회 기준)</option>
+              </select>
+            </div>
+            <div class="cg-field" id="cgWeekendDistWrap">
+              <label for="cgWeekendDist">주말 여행 1회 평균 왕복 거리 (10~1,000km)</label>
+              <select id="cgWeekendDist">
+                <option value="10">10km 이내</option>
+                <option value="30">30km 이내</option>
+                <option value="50">50km 이내</option>
+                <option value="100">100km 이내</option>
+                <option value="200">200km 이내</option>
+                <option value="300" selected>300km 이내</option>
+                <option value="400">400km 이내</option>
+                <option value="500">500km 이내</option>
+                <option value="700">700km 이내</option>
+                <option value="1000">1,000km 이내</option>
+              </select>
+            </div>
+            <div class="cg-field" id="cgBizWrap">
+              <label for="cgBizKm">평상시 업무 주행 거리 (선택 · 일 평균 왕복, km)</label>
+              <input id="cgBizKm" type="number" min="0" max="500" step="1" placeholder="예: 60" />
+            </div>
+          </div>
+          <div class="cg-cal-note" style="margin-top:8px;">
+            ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
+          </div>
+        </div>
+
+        <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
+          <div class="cg-label">1-9. 동행 미팅 장소 · 일정 안내 (현장 동행 시)</div>
+          <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
+            <label class="cg-meet-opt on" for="cgMeetHome">
+              <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
+              <span>집 주소(수령지)와 동일</span>
+            </label>
+            <label class="cg-meet-opt" for="cgMeetCustom">
+              <input type="radio" name="cgMeetMode" id="cgMeetCustom" value="custom" />
+              <span>별도 장소 입력 (특정 지점·시승센터·역 등)</span>
+            </label>
+            <label class="cg-meet-opt" for="cgMeetLater">
+              <input type="radio" name="cgMeetMode" id="cgMeetLater" value="later" />
+              <span>협의 후 결정</span>
+            </label>
+          </div>
+          <div class="cg-meet-field" id="cgMeetField" hidden>
+            <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
+            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
+          </div>
+            <div class="cg-flow-sub" aria-label="동행 일정·영업소 안내">
+              <div class="cg-flow-title">동행 일정·영업소 안내 (현장 동행)</div>
+              <ul class="cg-flow-list cg-flow-bullets">
+                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>영업소·시승센터 선택</strong>: 고객님이 원하시는 곳을 직접 선택 <em>(필요 시 후보 2~3곳 추천 · 특정 영업소 편중 없음)</em></span></li>
+                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>날짜·시간 조율</strong>: 희망 일정 1·2순위 접수 후 상호 가능 일정으로 확정 <em>(이미 잡아 둔 영업소 약속이 있으면 담당자·시승차 유무만 알려 주세요)</em></span></li>
+                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>사전 확인</strong>: 전시차·시승차 유무는 동행 전 미리 확인해 헛걸음을 막아 드립니다</span></li>
+              </ul>
+            </div>
+        </div>
 
           <div class="attach-box">
             <div class="attach-head">
@@ -8391,7 +8449,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       quoteCount: "",
       fin: "some",
       tyRiders: "",
-      tyPurpose: "",
       criteria: []
     };
 
@@ -8423,6 +8480,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgOldCarWarnEl = document.getElementById("cgOldCarWarn");
     const cgUsedConsultEl = document.getElementById("cgUsedConsult");
     const cgInsConsultEl = document.getElementById("cgInsConsult");
+    const cgInsAgeEl = document.getElementById("cgInsAge");
+    const cgInsCareerEl = document.getElementById("cgInsCareer");
+    const cgInsAccidentEl = document.getElementById("cgInsAccident");
     const cgUsedCarBoxEl = document.getElementById("cgUsedCarBox");
     const cgUsedCarPlateEl = document.getElementById("cgUsedCarPlate");
     const cgUsedCarMileageEl = document.getElementById("cgUsedCarMileage");
@@ -8431,8 +8491,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgUsedCarLedgerEl = document.getElementById("cgUsedCarLedger");
     const cgUsedCarLedgerNoteEl = document.getElementById("cgUsedCarLedgerNote");
     const cgInsLinkBoxEl = document.getElementById("cgInsLinkBox");
-    const cgOptionalFoldEl = document.getElementById("cgOptionalFold");
-    const cgFoldCountEl = document.getElementById("cgFoldCount");
     const cgDeliveryRegionEl = document.getElementById("cgDeliveryRegion");
     const cgRegRegionEl = document.getElementById("cgRegRegion");
     const cgCustAddrEl = document.getElementById("cgCustAddr");
@@ -8488,14 +8546,11 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgTypeQsEl = document.getElementById("cgTypeQs");
     const cgTypeGiveSumEl = document.getElementById("cgTypeGiveSum");
     const cgTypeGiveListEl = document.getElementById("cgTypeGiveList");
-    const cgTyTrimEl = document.getElementById("cgTyTrim");
-    const cgTyOptionEl = document.getElementById("cgTyOption");
     const cgTyRidersEl = document.getElementById("cgTyRiders");
-    const cgTyPurposeEl = document.getElementById("cgTyPurpose");
     const cgTyPrefEl = document.getElementById("cgTyPref");
-    const cgTyBudgetEl = document.getElementById("cgTyBudget");
-    const cgTyCashEl = document.getElementById("cgTyCash");
     const cgTyYearKmEl = document.getElementById("cgTyYearKm");
+    const cgTyYearKmChipsEl = document.getElementById("cgTyYearKmChips");
+    const cgTyYearKmChips = cgTyYearKmChipsEl ? Array.from(cgTyYearKmChipsEl.querySelectorAll(".cg-when-chip")) : [];
 
     // ── 카고수 v8: 차종 상세 하부 카테고리 (차량·명의·세금계산서·감면·탁송지) ──
     const cgSubEl = document.getElementById("cgSub");
@@ -8920,7 +8975,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         });
       };
       mkMini(cgTyRidersEl, ["1~2인", "3~4인", "5인 이상"], cgState.tyRiders, (v) => { cgState.tyRiders = v; });
-      mkMini(cgTyPurposeEl, ["출퇴근", "가족·여행", "장거리", "업무"], cgState.tyPurpose, (v) => { cgState.tyPurpose = v; });
 
       // v26: 차 선택 기준 8개 복수 선택 칩
       if (cgCritChipsEl) {
@@ -9154,6 +9208,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         b.classList.toggle("active", on);
         b.setAttribute("aria-checked", on ? "true" : "false");
       });
+      const tyYearKmCur = cgTyYearKmEl ? (cgTyYearKmEl.value || "").trim() : "";
+      cgTyYearKmChips.forEach((b) => {
+        const on = b.getAttribute("data-value") === tyYearKmCur;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
 
       const hasCommute = cgState.usage.includes("평일 출퇴근");
       const hasWeekend = cgState.usage.includes("주말 레저");
@@ -9180,9 +9240,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (optNames.length) carSummary += " · 옵션: " + optNames.join(", ");
         if (cgSub.owner) carSummary += " · 명의: " + cgSub.owner;
       } else if (cgState.type === "undecided") {
-        carSummary = [cgSubVal("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : "", cgState.tyPurpose || ""].filter(Boolean).join(" / ");
+        carSummary = [cgSubVal("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : ""].filter(Boolean).join(" / ");
       } else {
-        carSummary = [cgSubVal("cgTyBudget") ? "예산 " + cgSubVal("cgTyBudget") : "차종 미정", cgSubVal("cgTyYearKm") ? "연 " + cgSubVal("cgTyYearKm") : ""].filter(Boolean).join(" / ");
+        carSummary = ["차종 미정", cgSubVal("cgTyYearKm") ? "연 " + cgSubVal("cgTyYearKm") : ""].filter(Boolean).join(" / ");
       }
       if (!carSummary) carSummary = "미정";
       const fundSummary = cgState.fund;
@@ -9194,9 +9254,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       cgOldCarWarnEl.style.display = oldVal === "직접 매각 예정" ? "block" : "none";
       const usedConsultOn = !!(cgUsedConsultEl && cgUsedConsultEl.checked);
       if (cgUsedConsultEl) { const ucl = cgUsedConsultEl.closest("label"); if (ucl) ucl.classList.toggle("is-on", usedConsultOn); }
-      if (cgUsedCarBoxEl) cgUsedCarBoxEl.style.display = usedConsultOn ? "block" : "none";
       const insConsultOn = !!(cgInsConsultEl && cgInsConsultEl.checked);
-      if (cgInsLinkBoxEl) cgInsLinkBoxEl.style.display = insConsultOn ? "block" : "none";
+      const insAgeVal = cgInsAgeEl ? (cgInsAgeEl.value || "").trim() : "";
+      const insCareerVal = cgInsCareerEl ? (cgInsCareerEl.value || "").trim() : "";
+      const insAccidentVal = cgInsAccidentEl ? (cgInsAccidentEl.value || "").trim() : "";
       const cgTaxParts = [];
       CG_TAX_GROUPS.forEach((g) => {
         const cb = document.getElementById(g.id);
@@ -9222,16 +9283,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const cgCustMapAddr = cgCustAddrEl ? String(cgCustAddrEl.dataset.mapAddr || cgCustAddrVal || "").trim() : "";
       cgState.deliveryRegion = cgDeliveryVal;
       cgState.custAddr = cgCustAddrFull;
-      const cgFoldCount =
-        (insConsultOn ? 1 : 0) +
-        cgTaxParts.length +
-        (cgDeliveryVal ? 1 : 0) +
-        (cgRegVal && cgRegVal !== "미정" ? 1 : 0);
-      if (cgOptionalFoldEl) cgOptionalFoldEl.classList.toggle("has-selection", cgFoldCount > 0);
-      if (cgFoldCountEl) {
-        cgFoldCountEl.hidden = cgFoldCount === 0;
-        cgFoldCountEl.textContent = cgFoldCount > 0 ? cgFoldCount + "개 선택됨" : "";
-      }
       const usedCarPlateVal = cgUsedCarPlateEl ? (cgUsedCarPlateEl.value || "").trim() : "";
       const usedCarMemoVal = cgUsedCarMemoEl ? (cgUsedCarMemoEl.value || "").trim() : "";
       const usedCarMileageRaw = cgUsedCarMileageEl ? (cgUsedCarMileageEl.value || "").trim() : "";
@@ -9301,11 +9352,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const tyOpt = CG_TYPE_OPTS.find((o) => o.id === cgState.type) || CG_TYPE_OPTS[0];
       const qOpt = CG_QUOTE_OPTS.find((o) => o.id === cgState.quote) || CG_QUOTE_OPTS[0];
       const fOpt = CG_FIN_OPTS.find((o) => o.id === cgState.fin) || CG_FIN_OPTS[1];
-      const tyTrimVal = cgTyTrimEl ? (cgTyTrimEl.value || "").trim() : "";
-      const tyOptionVal = cgTyOptionEl ? (cgTyOptionEl.value || "").trim() : "";
       const tyPrefVal = cgTyPrefEl ? (cgTyPrefEl.value || "").trim() : "";
-      const tyBudgetVal = cgTyBudgetEl ? (cgTyBudgetEl.value || "").trim() : "";
-      const tyCashVal = cgTyCashEl ? (cgTyCashEl.value || "").trim() : "";
       const tyYearKmVal = cgTyYearKmEl ? (cgTyYearKmEl.value || "").trim() : "";
       let tyAnswers;
       if (tyOpt.id === "decided") {
@@ -9373,19 +9420,14 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
           const rr = cgSubVal("cgRegRegionSub");
           if (rr) subLines.push("   · 등록지: " + rr);
         }
-        if (tyTrimVal) subLines.push("   · 추가 메모(차종/트림): " + tyTrimVal);
-        if (tyOptionVal) subLines.push("   · 추가 메모(옵션·색상): " + tyOptionVal);
         tyAnswers = subLines.length
           ? subLines.join("\n") + "\n"
           : "   · 상세 조건 미입력 (상담 시 확인)\n";
       } else if (tyOpt.id === "undecided") {
         tyAnswers = "   · 탑승 인원: " + (cgState.tyRiders || "미선택") + "\n" +
-                    "   · 주 용도: " + (cgState.tyPurpose || "미선택") + "\n" +
                     "   · 선호 차급·연료: " + (tyPrefVal || "미입력") + "\n";
       } else {
-        tyAnswers = "   · 총 예산/월 납입 가능액: " + (tyBudgetVal || "미입력") + "\n" +
-                    "   · 초기 가용 현금(선수금): " + (tyCashVal || "미입력") + "\n" +
-                    "   · 연 예상 주행거리: " + (tyYearKmVal || "미입력") + "\n";
+        tyAnswers = "   · 연 예상 주행거리: " + (tyYearKmVal || "미입력") + "\n";
       }
       const critPicked = CG_CRIT_OPTS.filter((c) => cgState.criteria.indexOf(c) >= 0);
       const cgCritText = critPicked.length ? "• [차 선택 기준] " + critPicked.join(", ") + "\n" : "";
@@ -9424,10 +9466,11 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "• 구매자금(차량대금·등록비·종합보험료 포함): " + fundSummary + "\n" +
         "• 총 구매자금 예산: " + (cgBudgetEl.value.trim() || "상담 시 안내") + "\n" +
         "• 차량 구입 희망 시기: " + (cgState.carWhen || "미선택 (상담 시 확인)") + "\n" +
-        "• 보유 차량: " + oldVal + "\n" +
+        "• 보유 차량 처분 방식: " + oldVal + "\n" +
         "• 추가 안내 희망: 중고차 매매 컨설팅(" + usedConsultText + ") / 보험료 참고 안내(" + insConsultText + ")\n" +
-        (usedConsultOn ? "• 보유 차량 상세: " + usedCarDetail + "\n" : "") +
+        ((usedConsultOn || usedCarHasAny || usedCarLedgerOn) ? "• 보유 차량 상세: " + usedCarDetail + "\n" : "") +
         (usedCarLedgerOn ? "• 등록원부 확인: 압류·근저당 확인 희망 (주민번호 미수집)\n" : "") +
+        ((insAgeVal || insCareerVal || insAccidentVal) ? "• 보험료 참고 조건: 운전자 연령대 " + (insAgeVal || "미입력") + " · 운전 경력 " + (insCareerVal || "미입력") + " · 최근 3년 사고·위반 이력 " + (insAccidentVal || "미입력") + "\n" : "") +
         "• 세금 감면 참고: " + cgTaxText + "\n" +
         "• 출고·방문/등록 희망 지역: 출고·방문(" + (cgDeliveryVal || "미입력") + ") / 등록(" + (cgRegVal || "미정") + ")\n" +
         "• 용도/주행 조건: " + cgState.usage + (usageParts.length ? " (" + usageParts.join(", ") + ")" : "") + "\n" +
@@ -9619,11 +9662,19 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         renderCg();
       });
     });
-    [cgTyTrimEl, cgTyOptionEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    cgTyYearKmChips.forEach((b) => {
+      b.addEventListener("click", () => {
+        if (!cgTyYearKmEl) return;
+        const v = b.getAttribute("data-value") || "";
+        cgTyYearKmEl.value = (cgTyYearKmEl.value || "").trim() === v ? "" : v;
+        renderCg();
+      });
+    });
+    [cgTyPrefEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
     [cgOldCarEl, cgWeekendFreqEl, cgWeekendDistEl].forEach((el) => el.addEventListener("change", renderCg));
-    [cgUsedConsultEl, cgInsConsultEl, cgUsedCarLedgerEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
+    [cgUsedConsultEl, cgInsConsultEl, cgUsedCarLedgerEl, cgInsAgeEl, cgInsCareerEl, cgInsAccidentEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
     CG_TAX_GROUPS.forEach((g) => { const el = document.getElementById(g.id); if (el) el.addEventListener("change", renderCg); });
     document.querySelectorAll(".cg-tax-chip").forEach((b) => {
       b.addEventListener("click", () => {
@@ -9633,14 +9684,13 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         renderCg();
       });
     });
-    [cgDeliveryRegionEl, cgRegRegionEl].forEach((el) => {
-      if (!el) return;
-      el.addEventListener("input", () => {
-        if (el === cgDeliveryRegionEl && el.dataset.mapAddr) delete el.dataset.mapAddr;
+    if (cgDeliveryRegionEl) {
+      cgDeliveryRegionEl.addEventListener("input", () => {
+        if (cgDeliveryRegionEl.dataset.mapAddr) delete cgDeliveryRegionEl.dataset.mapAddr;
         renderCg();
       });
-      el.addEventListener("change", renderCg);
-    });
+    }
+    if (cgRegRegionEl) cgRegRegionEl.addEventListener("change", renderCg);
     const cgAgreeAllEl = document.getElementById("cgAgreeAll");
     if (cgAgreeAllEl) {
       cgAgreeAllEl.addEventListener("change", () => {
@@ -10069,9 +10119,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         const subTrimName = cgSub.trimTbd ? "트림 미정" : val("cgVehTrim");
         car = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subPowertrainName, subLineupName, subTrimName].filter(Boolean).join(" ");
       } else if (cgState.type === "undecided") {
-        car = [val("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : "", cgState.tyPurpose || ""].filter(Boolean).join(" / ");
+        car = [val("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : ""].filter(Boolean).join(" / ");
       } else {
-        car = [val("cgTyBudget") ? "예산 " + val("cgTyBudget") : "차종 미정", val("cgTyYearKm") ? "연 " + val("cgTyYearKm") : ""].filter(Boolean).join(" / ");
+        car = ["차종 미정", val("cgTyYearKm") ? "연 " + val("cgTyYearKm") : ""].filter(Boolean).join(" / ");
       }
       if (!car) car = "미정";
       return {
