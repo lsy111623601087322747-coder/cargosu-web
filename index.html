@@ -3281,6 +3281,21 @@
     .cg-status-reg-msg[hidden] { display: none; }
     .cg-status-reg-msg.is-err { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
 
+
+    /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 메뉴 폭 맞춤 · 계약 흐름 안내 · 계산기 추가 시간 그리드 ── */
+    .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 10.2px; letter-spacing: -0.055em; }
+    @media (max-width: 360px) { .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 9.2px; letter-spacing: -0.06em; } }
+    .cg-contract-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid #BFDBFE; background: #EFF6FF; font-size: 12px; font-weight: 600; line-height: 1.55; color: #1E3A8A; word-break: keep-all; }
+    .cg-contract-note strong { color: #1D4ED8; font-weight: 800; }
+    .cg-contract-desc { font-size: 13px; line-height: 1.6; color: #334155; word-break: keep-all; }
+    .cg-contract-final { margin-top: 12px; padding: 12px 13px; border-radius: 14px; border: 1.5px solid #16A34A; background: #F0FDF4; }
+    .cg-contract-final-title { font-size: 14px; font-weight: 900; color: #166534; margin-bottom: 6px; }
+    .cg-contract-final ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.55; color: #14532D; word-break: keep-all; }
+    .cg-contract-final ol strong { color: #166534; font-weight: 800; }
+    .cg-contract-final-note { margin-top: 7px; font-size: 11px; line-height: 1.5; color: #3F6212; word-break: keep-all; }
+    .cg-hours-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .cg-hours-opts .cg-chip { min-width: 0; padding: 7px 3px; text-align: center; font-size: 12px; white-space: nowrap; }
+    .cg-hours-opts .cg-chip small { font-size: 10.5px; margin-top: 1px; }
   </style>
 </head>
 <body>
@@ -3300,7 +3315,7 @@
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuService"><span class="m-ko">③뭘 해주나</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuAccompany"><span class="m-ko">④동행</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuPricing"><span class="m-ko">⑤가격</span></a>
-        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuApply"><span class="m-ko">⑥신청·결제</span></a>
+        <a class="menu-btn menu-btn-1 cg-nav-btn cg-nav-btn-apply" href="#cargosuApply"><span class="m-ko">⑥신청·계약·결제</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuLegal"><span class="m-ko">⑦법적안전</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuStatus"><span class="m-ko">⑧접수현황</span></a>
       </nav>
@@ -3573,7 +3588,7 @@
         </details>
         <details class="cg-faq-item">
           <summary><span class="cg-faq-q">Q.</span> <span class="cg-faq-qt">입금과 결제는 어떻게 하나요?</span></summary>
-          <div class="cg-faq-a"><p>모든 서비스는 <strong>전액 일시불</strong>이며, 입금 계좌는 <strong>카카오뱅크 3333-38-8980215 (예금주: 에스와이(SY)글로벌 이상윤)</strong>입니다. <strong>무통장 입금(카카오뱅크 직접 이체)을 기본</strong>으로 안내해 드리고, <strong>카드·간편결제·실시간 계좌이체(페이앱)</strong>를 원하시면 <strong>⑥신청·결제</strong>의 결제 방식 선택에서 고르시면 됩니다. 페이앱(PayApp) 공식 보안 결제창에서 은행 선택·본인인증·송금까지 한 번에 진행되며, 기본가 단독 신청은 바로 결제 링크가 안내됩니다. 추가 시간·조합·종이 인쇄본·장거리 실비 등으로 금액이 달라지면 접수 확인 후 최종 금액에 맞는 결제 링크를 휴대폰·이메일로 발급해 드립니다. 이메일 주소를 적어 주시면 접수 확인 메일을 보내드립니다.</p></div>
+          <div class="cg-faq-a"><p>모든 서비스는 <strong>전액 일시불</strong>이며, 입금 계좌는 <strong>카카오뱅크 3333-38-8980215 (예금주: 에스와이(SY)글로벌 이상윤)</strong>입니다. <strong>무통장 입금(카카오뱅크 직접 이체)을 기본</strong>으로 안내해 드리고, <strong>카드·간편결제·실시간 계좌이체(페이앱)</strong>를 원하시면 <strong>⑥신청·계약·결제</strong>의 결제 방식 선택에서 고르시면 됩니다. 페이앱(PayApp) 공식 보안 결제창에서 은행 선택·본인인증·송금까지 한 번에 진행되며, 기본가 단독 신청은 바로 결제 링크가 안내됩니다. 추가 시간·조합·종이 인쇄본·장거리 실비 등으로 금액이 달라지면 접수 확인 후 최종 금액에 맞는 결제 링크를 휴대폰·이메일로 발급해 드립니다. 이메일 주소를 적어 주시면 접수 확인 메일을 보내드립니다.</p></div>
         </details>
         <details class="cg-faq-item">
           <summary><span class="cg-faq-q">Q.</span> <span class="cg-faq-qt">현장 동행은 어디서 만나고, 야간·주말 요금은 언제 적용되나요?</span></summary>
@@ -3741,28 +3756,30 @@
         <div class="cg-price-diff"><strong>① 카고수 신차 풀 리포트 (런칭 특가 10만 원 · 정가 15만 원)</strong> — <strong>13가지 맞춤 리포트</strong> + <strong>유사차종 제원·할부조건·납기 비교</strong> + <strong>복붙용 표준 견적 요청 문구</strong> + <strong>수령 견적서 3장 숨은 비용·금리 X-Ray 점검</strong>을 모두 담은 올인원 패키지입니다. 전국 어디서나 비대면 진행 · 출장비 0원 · <strong>PDF 이메일·카톡 영업일(09:00~18:00) 접수분 당일 발송(기본 0원 · 영업시간 외·주말 접수분은 다음 영업일 순차 발송)</strong>. 종이 인쇄본을 원하시면 <strong>우체국 등기 발송(+20,000원 · 발송비 포함 · 전국 동일 · 도서산간 추가금 없음)</strong>을 추가하실 수 있습니다. PDF 먼저 발송 후, 종이 인쇄본은 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일 추가 소요됩니다.</div>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuApply">⑥ 기본자료 입력·결제하기 →</a></div>
+      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuApply">⑥ 신청·계약·결제하기 →</a></div>
     </section>
 
-    <!-- ============ 06. 기본자료 입력 · 계약서 동의 체크 · 결제(입금) ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuApply" aria-label="기본자료 입력 · 계약서 동의 체크 · 결제(입금)">
+    <!-- ============ 06. 신청 · 계약 · 결제 ============ -->
+    <section class="cg-sec sy-anchor" id="cargosuApply" aria-label="신청·계약·결제">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="06">기본자료 입력 · 계약서 동의 체크 · 결제(입금)</h2>
-        <p>위 ⑤에서 고르신 서비스를 바탕으로 아래 3단계만 순서대로 진행하시면 됩니다.</p>
+        <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
+        <p>① 서비스 선택·예상 비용 계산 → ② 기본 정보 입력·접수 → ③ 계약서 PDF 확인(OK) → ④ 결제 완료 → <strong>최종 계약 확정</strong></p>
       </div>
 
-      <div class="cg-apply-steps" aria-label="신청 3단계 흐름">
-        <div class="cg-apply-step on"><b>①</b>기본자료 입력</div>
+      <div class="cg-apply-steps" aria-label="신청·계약·결제 4단계 흐름">
+        <div class="cg-apply-step on"><b>①</b>서비스 선택·계산</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>②</b>약관·계약서 동의 체크</div>
+        <div class="cg-apply-step"><b>②</b>기본 정보 입력·접수</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>③</b>계약금(결제) 입금</div>
+        <div class="cg-apply-step"><b>③</b>계약서 PDF 확인(OK)</div>
+        <em aria-hidden="true">→</em>
+        <div class="cg-apply-step"><b>④</b>결제 → 최종 계약</div>
       </div>
-      <div class="cg-apply-paynote">③ 결제: 무통장 입금(카카오뱅크) · 페이앱 카드·간편결제·실시간 계좌이체</div>
+      <div class="cg-contract-note" id="cgContractFlowNote">선택하신 내용으로 <strong>계약서 PDF를 발송(이메일·카카오톡)</strong>해 드리며, <strong>내용 확인(OK)과 결제</strong>가 모두 완료되면 <strong>최종 계약이 확정</strong>되고 <strong>⑧접수현황</strong>에서 본인 전화번호로 조회하실 수 있습니다.</div>
 
       <div class="cg-wrap">
-        <div class="cg-ticket" id="cgStep1"><span class="cg-ticket-no">①</span><div><strong>기본자료 입력</strong><span class="t-sub">차종·조건·고객 유형·연락처를 알려 주세요</span></div></div>
-<div class="cg-block cg-course-block" id="cgPlanBlock" aria-label="서비스 선택">
+        <div class="cg-ticket" id="cgStep1"><span class="cg-ticket-no">①</span><div><strong>서비스 선택 · 예상 비용 계산</strong><span class="t-sub">서비스를 고르시면 예상 비용이 바로 계산됩니다</span></div></div>
+<div class="cg-block cg-course-block" id="cgPlanBlock" aria-label="서비스 선택 계산기">
           <div class="cg-label">1. 서비스 선택 (VAT 포함 · 전액 일시불)</div>
           <div class="cg-plan-opts" id="cgPlans"></div>
           <div class="cg-combo-row" id="cgComboWrap" hidden>
@@ -3772,269 +3789,25 @@
                 <small>현장 동행 전에 풀 리포트를 먼저 받아 두시면 매장에서 비교·질문이 훨씬 쉬워집니다.</small></span>
             </label>
           </div>
-          <div class="cg-cal-note">※ 기본시간(2시간) 초과 추가 시간(시간당 +3만 원)·장거리 방문 실비는 상담에서 협의해 드립니다. 자세한 요금은 <a href="#cargosuPricing">⑤가격 메뉴</a>를 확인해 주세요.</div>
-        </div>
-
-        <div class="cg-block">
-          <div class="cg-label">2. 어떤 차를 원하세요? (차종 · 제조사 · 모델)</div>
-
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">2-1. 차량 큰 구분</div>
-          <div class="cg-opts" id="cgBodyTypes"></div>
-
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">2-2. 제조사 · 모델 선택 (국내 생산 + 국내 정식 수입·전기차)</div>
-          <div class="cg-inputs">
-            <div class="cg-field">
-              <label for="cgOrigin">제조사 구분</label>
-              <select id="cgOrigin">
-                <option value="all">전체 (국내 + 수입)</option>
-                <option value="kr">국내 생산</option>
-                <option value="imp">수입 허가·등록 브랜드 (전기차 포함)</option>
-              </select>
-            </div>
-            <div class="cg-field">
-              <label for="cgMaker">제조사</label>
-              <select id="cgMaker"></select>
-            </div>
-            <div class="cg-field">
-              <label for="cgModel">모델 선택</label>
-              <select id="cgModel"></select>
-            </div>
-            <div class="cg-field">
-              <label for="cgCar">희망 차종 직접 입력 (미정·세부 트림)</label>
-              <input id="cgCar" type="text" placeholder="예: 하이브리드 / 9인승 / 미정" />
-            </div>
-          </div>
-          <div class="cg-type-link-note">※ 차종을 아직 못 정하셨거나 예산에 맞추고 싶으시면 아래 <strong>① 기본자료 입력의 “내 상황에 맞춰 고르세요 (30초)”</strong>에서 유형을 고르세요. 유형에 따라 질문과 제공 자료가 바뀝니다. <a href="#cgTypeCard">유형 선택으로 이동 ↓</a></div>
-        </div>
-
-        <div class="cg-block">
-          <div class="cg-label">3. 운전 면허 · 구매자금 · 현재 차량</div>
-
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">3-1. 운전 자격 기준 (본인 면허 · 도로교통법 시행규칙 별표 18)</div>
-          <div class="cg-opts" id="cgLicenses"></div>
-          <div class="cg-cal-note" id="cgLicenseInfo" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--line);"></div>
-          <div class="cg-warn" id="cgLicenseWarn" style="margin-top:6px;"></div>
-
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">3-2. 자동차 구매자금 방식</div>
-          <div class="cg-opts" id="cgFunds"></div>
-          <div class="cg-inputs" style="margin-top:8px;">
-            <div class="cg-field" id="cgCashWrap" style="display:none;">
-              <label for="cgCashAmount">준비 가능 현금 금액</label>
-              <input id="cgCashAmount" type="text" placeholder="예: 1,500만 원" />
-            </div>
-            <div class="cg-field">
-              <label for="cgBudget">총 구매자금 예산 / 희망 시기</label>
-              <input id="cgBudget" type="text" placeholder="예: 4,000만 원 / 2개월 이내" />
-            </div>
-            <div class="cg-field">
-              <label for="cgOldCar">현재 보유 차량 처분 여부</label>
-              <select id="cgOldCar">
-                <option value="보유차 없음">보유차 없음</option>
-                <option value="그대로 보유">그대로 보유</option>
-                <option value="직접 매각 예정">직접 매각 예정</option>
-                <option value="폐차 예정">폐차 예정</option>
-              </select>
-            </div>
-          </div>
-          <div class="cg-cal-note" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(216,180,80,0.06);border:1px solid rgba(216,180,80,0.18);">
-            ※ <strong>구매자금 법적·비용 기준 안내:</strong> 차량대금 + 등록비용(지방세법 취득세 — 비영업 승용 7%·경차 4%(감면 한도 확인)·승합/화물 5% 등, 채권·번호판·인지대) + <strong>자동차손해배상 보장법상 의무보험 포함 자동차 종합 보험료</strong>가 모두 포함되는 총자금 기준입니다. (세액·감면은 출고 시점 법령·지자체 기준 최종 확인)
-          </div>
-          <div class="cg-warn" id="cgOldCarWarn">
-            ※ 중고차 매각 알선은 자동차매매업 등록 영역이라 대행하지 않습니다. 매매상사·주요 중고차 플랫폼 등으로 직접 처분하시도록 일정 조율·절차 안내만 도와드립니다.
-          </div>
-          <details class="cg-fold" id="cgOptionalFold">
-            <summary class="cg-fold-head">
-              <span class="cg-fold-title">➕ 선택 추가 안내 (중고차·보험·세금 감면·탁송/등록)</span>
-              <span class="cg-fold-meta">
-                <span class="cg-fold-badge">필요할 때만 눌러 펼치기</span>
-                <span class="cg-fold-count" id="cgFoldCount" hidden></span>
-              </span>
-            </summary>
-            <div class="cg-fold-body">
-              <div class="cg-checks" style="margin-top:10px;">
-                <label class="cg-check"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
-                <div class="cg-usedcar" id="cgUsedCarBox" style="display:none;">
-                  <div class="cg-usedcar-row">
-                    <div class="cg-field">
-                      <label for="cgUsedCarPlate">보유 차량번호 <small>(선택 · 예: 123가 4567)</small></label>
-                      <input id="cgUsedCarPlate" type="text" maxlength="20" placeholder="예: 123가 4567" autocomplete="off" />
-                    </div>
-                    <div class="cg-field">
-                      <label for="cgUsedCarMileage">주행거리 <small>(선택 · km)</small></label>
-                      <input id="cgUsedCarMileage" type="text" maxlength="12" placeholder="예: 65,000km" autocomplete="off" />
-                    </div>
-                    <div class="cg-field">
-                      <label for="cgUsedCarAccident">사고 여부 <small>(선택)</small></label>
-                      <select id="cgUsedCarAccident">
-                        <option value="">선택 안 함</option>
-                        <option value="무사고">무사고</option>
-                        <option value="단순교환 있음">단순교환 있음</option>
-                        <option value="사고이력 있음">사고이력 있음</option>
-                        <option value="잘 모름">잘 모름</option>
-                      </select>
-                    </div>
-                    <div class="cg-field">
-                      <label for="cgUsedCarMemo">연식·기타 메모 <small>(선택)</small></label>
-                      <input id="cgUsedCarMemo" type="text" maxlength="60" placeholder="예: 2020년식 · 검은색" autocomplete="off" />
-                    </div>
-                  </div>
-                  <label class="cg-check cg-ledger-check"><input type="checkbox" id="cgUsedCarLedger" /> <span><strong>압류·근저당 확인(등록원부) 희망</strong></span></label>
-                  <div class="cg-ledger-note" id="cgUsedCarLedgerNote" style="display:none;">
-                    <div>※ 개인정보보호법상 홈페이지에서 주민등록번호는 받지 않습니다.</div>
-                    <div>※ 접수 후 안내에 따라 확인(또는 소유자 동의 하에 등록원부 갑부·을부 제출)하시면 압류·근저당 여부를 쉽게 요약해 드립니다. 과태료·범칙금 미납은 본인 인증 후 직접 확인이 필요합니다.</div>
-                  </div>
-                  <div class="cg-usedcar-note">※ 공개 시세·기본 정보 참고용이며, 입력하신 정보는 상담 외 용도로 사용하지 않습니다.</div>
-                </div>
-                <label class="cg-check"><input type="checkbox" id="cgInsConsult" /> <span>(선택) <strong>자동차 보험료 참고 안내 희망</strong> <small style="color:var(--muted);">— 일반 비교 기준·참고 안내만 제공 (보험모집·계약 대행 아님)</small></span></label>
-                <div class="cg-inslink" id="cgInsLinkBox" style="display:none;">
-                  <p class="cg-inslink-guide">보험료는 조건별로 달라지므로, 신청하시면 <strong>동일 조건 체크리스트</strong>와 함께 조건별 공식 다이렉트 보험료 비교 방법을 정식 리포트에 포함해 안내해 드립니다.</p>
-                  <div class="cg-inslink-note" style="font-size:12px;color:#475569;">※ 정식 리포트에서 조건별 공식 다이렉트 보험료 비교 방법을 함께 안내해 드립니다.</div>
-                  <div class="cg-inslink-note">※ 카고수는 보험모집·계약 대행을 하지 않으며, 고객님의 비교 편의를 위한 참고 안내만 제공합니다.</div>
-                </div>
-              </div>
-              <div class="cg-tax" id="cgTaxExemptBox" aria-label="(선택) 취득세 감면·면세 해당 여부">
-                <div class="cg-tax-title">(선택) 취득세 감면·면세 해당 여부</div>
-                <div class="cg-tax-note">※ 세금 감면·면세 가능성 참고 확인용이며, 체크하지 않으셔도 됩니다. 증빙 서류는 홈페이지로 받지 않으며 상담 시 직접 안내해 드립니다.</div>
-                <div class="cg-tax-list">
-                  <div class="cg-tax-item">
-                    <label class="cg-check"><input type="checkbox" id="cgTaxMany" /> <span><strong>다자녀 양육 가구</strong></span></label>
-                    <div class="cg-tax-opts" id="cgTaxManyOpts" style="display:none;">
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxMany" data-value="18세 미만 2자녀" data-text="다자녀(18세 미만 2자녀)">18세 미만 2자녀</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxMany" data-value="3자녀 이상" data-text="다자녀(3자녀 이상)">3자녀 이상</button>
-                    </div>
-                  </div>
-                  <div class="cg-tax-item">
-                    <label class="cg-check"><input type="checkbox" id="cgTaxDisabled" /> <span><strong>장애인 본인 또는 동거 가족 공동명의 예정</strong></span></label>
-                    <div class="cg-tax-opts" id="cgTaxDisabledOpts" style="display:none;">
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 1급" data-text="장애인(구 1급)">구 1급</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 2급" data-text="장애인(구 2급)">구 2급</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 3급" data-text="장애인(구 3급)">구 3급</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 4급" data-text="장애인(구 4급)">구 4급</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 4급(시각)" data-text="장애인(구 4급 · 시각)">구 4급(시각)</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 5급" data-text="장애인(구 5급)">구 5급</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 6급" data-text="장애인(구 6급)">구 6급</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="상담 시 확인" data-text="장애인(상담 시 확인)">상담 시 확인</button>
-                      <div class="cg-tax-hint" id="cgTaxDisabledNote">※ 1인 1대 · 본인 단독 또는 주민등록표상 동일 세대 가족 공동명의 기준(현행 장애 정도 심함·심하지 않음 기준과 취득세·개별소비세·주차표지 요건은 각각 다름, 상담 시 확인)</div>
-                    </div>
-                  </div>
-                  <div class="cg-tax-item">
-                    <label class="cg-check"><input type="checkbox" id="cgTaxVeteran" /> <span><strong>국가유공자·보훈대상자·참전유공자 (본인 또는 가족)</strong></span></label>
-                    <div class="cg-tax-opts" id="cgTaxVeteranOpts" style="display:none;">
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="국가유공자(본인)" data-text="국가유공자(본인)">국가유공자(본인)</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="6·25·월남 참전유공자" data-text="6·25·월남 참전유공자(감면 해당 여부 확인 필요)">6·25·월남 참전유공자</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="가족" data-text="국가유공자·보훈대상자 가족">가족</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="상담 시 확인" data-text="국가유공자·보훈·참전(상담 시 확인)">상담 시 확인</button>
-                      <div class="cg-tax-hint">※ 참전유공자는 상이등급·현행 지방세특례제한법에 따라 감면 대상 여부가 달라지므로 상담 시 확인이 필요합니다. (본인·가족 여부도 상담 시 안내)</div>
-                    </div>
-                  </div>
-                  <div class="cg-tax-item">
-                    <label class="cg-check"><input type="checkbox" id="cgTaxEco" /> <span><strong>친환경차 구매 예정</strong></span></label>
-                    <div class="cg-tax-opts" id="cgTaxEcoOpts" style="display:none;">
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="전기차" data-text="친환경차(전기차)">전기차</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="하이브리드" data-text="친환경차(하이브리드)">하이브리드</button>
-                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="수소차" data-text="친환경차(수소차)">수소차</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">3-3. 탁송 · 등록 희망 지역 (선택 · 미입력 가능)</div>
-              <div class="cg-inputs">
-                <div class="cg-field">
-                  <label for="cgDeliveryRegion">탁송 희망 지역 <small>※ 탁송료 참고 산출용</small></label>
-                  <input id="cgDeliveryRegion" type="text" maxlength="40" placeholder="예: 경기 부천시 / 영업소 수령" autocomplete="off" />
-                </div>
-                <div class="cg-field">
-                  <label for="cgRegRegion">차량 등록 희망 지역 <small>※ 공채(지역개발·도시철도채권) 참고 산출용</small></label>
-                  <select id="cgRegRegion">
-                    <option value="서울">서울</option>
-                    <option value="인천">인천</option>
-                    <option value="경기">경기</option>
-                    <option value="부산">부산</option>
-                    <option value="대구">대구</option>
-                    <option value="대전">대전</option>
-                    <option value="광주">광주</option>
-                    <option value="울산">울산</option>
-                    <option value="세종">세종</option>
-                    <option value="강원">강원</option>
-                    <option value="충북">충북</option>
-                    <option value="충남">충남</option>
-                    <option value="전북">전북</option>
-                    <option value="전남">전남</option>
-                    <option value="경북">경북</option>
-                    <option value="경남">경남</option>
-                    <option value="제주">제주</option>
-                    <option value="미정" selected>미정</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <div class="cg-block">
-          <div class="cg-label">4. 자동차 용도 · 유지비 계산용 주행 정보</div>
-          <div class="cg-opts" id="cgUsages"></div>
-          <div class="cg-inputs" style="margin-top:8px;">
-            <div class="cg-field" id="cgCommuteWrap">
-              <label for="cgCommuteKm">평일 출퇴근 왕복 거리 (집↔회사, km)</label>
-              <input id="cgCommuteKm" type="number" min="0" max="500" step="1" placeholder="예: 30" value="30" />
-            </div>
-            <div class="cg-field" id="cgWeekendFreqWrap">
-              <label for="cgWeekendFreq">주말 여행 빈도 (월 기준)</label>
-              <select id="cgWeekendFreq">
-                <option value="0">월 0회 (여행 없음)</option>
-                <option value="1">월 1회</option>
-                <option value="2" selected>월 2회</option>
-                <option value="3">월 3회</option>
-                <option value="4">월 4회 (매주 1회 기준)</option>
-              </select>
-            </div>
-            <div class="cg-field" id="cgWeekendDistWrap">
-              <label for="cgWeekendDist">주말 여행 1회 평균 왕복 거리 (10~1,000km)</label>
-              <select id="cgWeekendDist">
-                <option value="10">10km 이내</option>
-                <option value="30">30km 이내</option>
-                <option value="50">50km 이내</option>
-                <option value="100">100km 이내</option>
-                <option value="200">200km 이내</option>
-                <option value="300" selected>300km 이내</option>
-                <option value="400">400km 이내</option>
-                <option value="500">500km 이내</option>
-                <option value="700">700km 이내</option>
-                <option value="1000">1,000km 이내</option>
-              </select>
-            </div>
-          </div>
-          <div class="cg-cal-note" style="margin-top:8px;">
-            ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
-          </div>
-        </div>
-
-        <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
-          <div class="cg-label">5. 동행 미팅 장소 (현장 동행 시)</div>
-          <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
-            <label class="cg-meet-opt on" for="cgMeetHome">
-              <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
-              <span>집 주소(수령지)와 동일</span>
-            </label>
-            <label class="cg-meet-opt" for="cgMeetCustom">
-              <input type="radio" name="cgMeetMode" id="cgMeetCustom" value="custom" />
-              <span>별도 장소 입력 (특정 지점·시승센터·역 등)</span>
-            </label>
-            <label class="cg-meet-opt" for="cgMeetLater">
-              <input type="radio" name="cgMeetMode" id="cgMeetLater" value="later" />
-              <span>협의 후 결정</span>
+          <div id="cgAccExtra" hidden>
+            <div class="cg-sublabel">현장 동행 추가 시간 <small>— 기본 2시간 · 시간당 +3만 원</small></div>
+            <div class="cg-hours-opts" id="cgExtraHours"></div>
+            <label class="cg-check cg-far-opt" for="cgFar">
+              <input type="checkbox" id="cgFar" />
+              <span><strong>장거리 방문 동행 (실비 별도 협의)</strong> <small>왕복 2시간 이상 지방 방문 시 선택</small></span>
             </label>
           </div>
-          <div class="cg-meet-field" id="cgMeetField" hidden>
-            <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
-            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
+          <div class="cg-quick-calc" id="cgQuickCalc" aria-live="polite" aria-label="예상 비용">
+            <div class="cg-quick-head"><span>예상 비용</span><small>선택 즉시 반영 · VAT 포함 · 만 원 단위 · 전액 일시불</small></div>
+            <div class="cg-quick-amount" id="cgQuickAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
+            <div class="cg-quick-detail" id="cgQuickDetail"></div>
           </div>
+          <div class="cg-cal-note">※ 종이 인쇄본 우체국 등기 발송(+20,000원 · 발송비 포함)은 아래 <strong>자료 수령 방법</strong>에서 추가하실 수 있습니다. 자세한 요금은 <a href="#cargosuPricing">⑤가격 메뉴</a>를 확인해 주세요.</div>
         </div>
 
+        <div class="cg-ticket" id="cgStep2Info"><span class="cg-ticket-no">②</span><div><strong>기본 정보 입력 · 접수</strong><span class="t-sub">고객 유형·차량·연락처 → 면허·구매자금·용도·미팅 장소까지 차례대로 입력해 주세요</span></div></div>
         <div class="cg-block sy-anchor" id="cgApplyBlock" style="margin-top:14px;">
-          <div class="cg-label">① 기본자료 입력 — 고객 유형별 맞춤 신청서 · 연락처 · 자료 수령 방법</div>
+          <div class="cg-label">2. 고객 유형별 맞춤 신청서 (차량 · 명의 · 세금계산서 · 감면 · 탁송·등록) · 연락처 · 자료 수령 방법</div>
 
           <div class="cg-type-card" id="cgTypeCard" aria-label="고객 유형별 스마트 맞춤 신청서">
             <div class="cg-type-head">
@@ -4365,9 +4138,235 @@
           </div>
         </div>
 
-        <div class="cg-ticket" id="cgStep2"><span class="cg-ticket-no">②</span><div><strong>약관·계약서 동의 체크</strong><span class="t-sub">필수 5항목을 확인·동의해 주세요</span></div></div>
+        <div class="cg-block">
+          <div class="cg-label">3. 운전 면허 · 구매자금 · 현재 차량</div>
+
+          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">3-1. 운전 자격 기준 (본인 면허 · 도로교통법 시행규칙 별표 18)</div>
+          <div class="cg-opts" id="cgLicenses"></div>
+          <div class="cg-cal-note" id="cgLicenseInfo" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--line);"></div>
+          <div class="cg-warn" id="cgLicenseWarn" style="margin-top:6px;"></div>
+
+          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">3-2. 자동차 구매자금 방식</div>
+          <div class="cg-opts" id="cgFunds"></div>
+          <div class="cg-inputs" style="margin-top:8px;">
+            <div class="cg-field" id="cgCashWrap" style="display:none;">
+              <label for="cgCashAmount">준비 가능 현금 금액</label>
+              <input id="cgCashAmount" type="text" placeholder="예: 1,500만 원" />
+            </div>
+            <div class="cg-field">
+              <label for="cgBudget">총 구매자금 예산 / 희망 시기</label>
+              <input id="cgBudget" type="text" placeholder="예: 4,000만 원 / 2개월 이내" />
+            </div>
+            <div class="cg-field">
+              <label for="cgOldCar">현재 보유 차량 처분 여부</label>
+              <select id="cgOldCar">
+                <option value="보유차 없음">보유차 없음</option>
+                <option value="그대로 보유">그대로 보유</option>
+                <option value="직접 매각 예정">직접 매각 예정</option>
+                <option value="폐차 예정">폐차 예정</option>
+              </select>
+            </div>
+          </div>
+          <div class="cg-cal-note" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(216,180,80,0.06);border:1px solid rgba(216,180,80,0.18);">
+            ※ <strong>구매자금 법적·비용 기준 안내:</strong> 차량대금 + 등록비용(지방세법 취득세 — 비영업 승용 7%·경차 4%(감면 한도 확인)·승합/화물 5% 등, 채권·번호판·인지대) + <strong>자동차손해배상 보장법상 의무보험 포함 자동차 종합 보험료</strong>가 모두 포함되는 총자금 기준입니다. (세액·감면은 출고 시점 법령·지자체 기준 최종 확인)
+          </div>
+          <div class="cg-warn" id="cgOldCarWarn">
+            ※ 중고차 매각 알선은 자동차매매업 등록 영역이라 대행하지 않습니다. 매매상사·주요 중고차 플랫폼 등으로 직접 처분하시도록 일정 조율·절차 안내만 도와드립니다.
+          </div>
+          <details class="cg-fold" id="cgOptionalFold">
+            <summary class="cg-fold-head">
+              <span class="cg-fold-title">➕ 선택 추가 안내 (중고차·보험·세금 감면·탁송/등록)</span>
+              <span class="cg-fold-meta">
+                <span class="cg-fold-badge">필요할 때만 눌러 펼치기</span>
+                <span class="cg-fold-count" id="cgFoldCount" hidden></span>
+              </span>
+            </summary>
+            <div class="cg-fold-body">
+              <div class="cg-checks" style="margin-top:10px;">
+                <label class="cg-check"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
+                <div class="cg-usedcar" id="cgUsedCarBox" style="display:none;">
+                  <div class="cg-usedcar-row">
+                    <div class="cg-field">
+                      <label for="cgUsedCarPlate">보유 차량번호 <small>(선택 · 예: 123가 4567)</small></label>
+                      <input id="cgUsedCarPlate" type="text" maxlength="20" placeholder="예: 123가 4567" autocomplete="off" />
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgUsedCarMileage">주행거리 <small>(선택 · km)</small></label>
+                      <input id="cgUsedCarMileage" type="text" maxlength="12" placeholder="예: 65,000km" autocomplete="off" />
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgUsedCarAccident">사고 여부 <small>(선택)</small></label>
+                      <select id="cgUsedCarAccident">
+                        <option value="">선택 안 함</option>
+                        <option value="무사고">무사고</option>
+                        <option value="단순교환 있음">단순교환 있음</option>
+                        <option value="사고이력 있음">사고이력 있음</option>
+                        <option value="잘 모름">잘 모름</option>
+                      </select>
+                    </div>
+                    <div class="cg-field">
+                      <label for="cgUsedCarMemo">연식·기타 메모 <small>(선택)</small></label>
+                      <input id="cgUsedCarMemo" type="text" maxlength="60" placeholder="예: 2020년식 · 검은색" autocomplete="off" />
+                    </div>
+                  </div>
+                  <label class="cg-check cg-ledger-check"><input type="checkbox" id="cgUsedCarLedger" /> <span><strong>압류·근저당 확인(등록원부) 희망</strong></span></label>
+                  <div class="cg-ledger-note" id="cgUsedCarLedgerNote" style="display:none;">
+                    <div>※ 개인정보보호법상 홈페이지에서 주민등록번호는 받지 않습니다.</div>
+                    <div>※ 접수 후 안내에 따라 확인(또는 소유자 동의 하에 등록원부 갑부·을부 제출)하시면 압류·근저당 여부를 쉽게 요약해 드립니다. 과태료·범칙금 미납은 본인 인증 후 직접 확인이 필요합니다.</div>
+                  </div>
+                  <div class="cg-usedcar-note">※ 공개 시세·기본 정보 참고용이며, 입력하신 정보는 상담 외 용도로 사용하지 않습니다.</div>
+                </div>
+                <label class="cg-check"><input type="checkbox" id="cgInsConsult" /> <span>(선택) <strong>자동차 보험료 참고 안내 희망</strong> <small style="color:var(--muted);">— 일반 비교 기준·참고 안내만 제공 (보험모집·계약 대행 아님)</small></span></label>
+                <div class="cg-inslink" id="cgInsLinkBox" style="display:none;">
+                  <p class="cg-inslink-guide">보험료는 조건별로 달라지므로, 신청하시면 <strong>동일 조건 체크리스트</strong>와 함께 조건별 공식 다이렉트 보험료 비교 방법을 정식 리포트에 포함해 안내해 드립니다.</p>
+                  <div class="cg-inslink-note" style="font-size:12px;color:#475569;">※ 정식 리포트에서 조건별 공식 다이렉트 보험료 비교 방법을 함께 안내해 드립니다.</div>
+                  <div class="cg-inslink-note">※ 카고수는 보험모집·계약 대행을 하지 않으며, 고객님의 비교 편의를 위한 참고 안내만 제공합니다.</div>
+                </div>
+              </div>
+              <div class="cg-tax" id="cgTaxExemptBox" aria-label="(선택) 취득세 감면·면세 해당 여부">
+                <div class="cg-tax-title">(선택) 취득세 감면·면세 해당 여부</div>
+                <div class="cg-tax-note">※ 세금 감면·면세 가능성 참고 확인용이며, 체크하지 않으셔도 됩니다. 증빙 서류는 홈페이지로 받지 않으며 상담 시 직접 안내해 드립니다.</div>
+                <div class="cg-tax-list">
+                  <div class="cg-tax-item">
+                    <label class="cg-check"><input type="checkbox" id="cgTaxMany" /> <span><strong>다자녀 양육 가구</strong></span></label>
+                    <div class="cg-tax-opts" id="cgTaxManyOpts" style="display:none;">
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxMany" data-value="18세 미만 2자녀" data-text="다자녀(18세 미만 2자녀)">18세 미만 2자녀</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxMany" data-value="3자녀 이상" data-text="다자녀(3자녀 이상)">3자녀 이상</button>
+                    </div>
+                  </div>
+                  <div class="cg-tax-item">
+                    <label class="cg-check"><input type="checkbox" id="cgTaxDisabled" /> <span><strong>장애인 본인 또는 동거 가족 공동명의 예정</strong></span></label>
+                    <div class="cg-tax-opts" id="cgTaxDisabledOpts" style="display:none;">
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 1급" data-text="장애인(구 1급)">구 1급</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 2급" data-text="장애인(구 2급)">구 2급</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 3급" data-text="장애인(구 3급)">구 3급</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 4급" data-text="장애인(구 4급)">구 4급</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 4급(시각)" data-text="장애인(구 4급 · 시각)">구 4급(시각)</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 5급" data-text="장애인(구 5급)">구 5급</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="구 6급" data-text="장애인(구 6급)">구 6급</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxDisabled" data-value="상담 시 확인" data-text="장애인(상담 시 확인)">상담 시 확인</button>
+                      <div class="cg-tax-hint" id="cgTaxDisabledNote">※ 1인 1대 · 본인 단독 또는 주민등록표상 동일 세대 가족 공동명의 기준(현행 장애 정도 심함·심하지 않음 기준과 취득세·개별소비세·주차표지 요건은 각각 다름, 상담 시 확인)</div>
+                    </div>
+                  </div>
+                  <div class="cg-tax-item">
+                    <label class="cg-check"><input type="checkbox" id="cgTaxVeteran" /> <span><strong>국가유공자·보훈대상자·참전유공자 (본인 또는 가족)</strong></span></label>
+                    <div class="cg-tax-opts" id="cgTaxVeteranOpts" style="display:none;">
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="국가유공자(본인)" data-text="국가유공자(본인)">국가유공자(본인)</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="6·25·월남 참전유공자" data-text="6·25·월남 참전유공자(감면 해당 여부 확인 필요)">6·25·월남 참전유공자</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="가족" data-text="국가유공자·보훈대상자 가족">가족</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxVeteran" data-value="상담 시 확인" data-text="국가유공자·보훈·참전(상담 시 확인)">상담 시 확인</button>
+                      <div class="cg-tax-hint">※ 참전유공자는 상이등급·현행 지방세특례제한법에 따라 감면 대상 여부가 달라지므로 상담 시 확인이 필요합니다. (본인·가족 여부도 상담 시 안내)</div>
+                    </div>
+                  </div>
+                  <div class="cg-tax-item">
+                    <label class="cg-check"><input type="checkbox" id="cgTaxEco" /> <span><strong>친환경차 구매 예정</strong></span></label>
+                    <div class="cg-tax-opts" id="cgTaxEcoOpts" style="display:none;">
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="전기차" data-text="친환경차(전기차)">전기차</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="하이브리드" data-text="친환경차(하이브리드)">하이브리드</button>
+                      <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="수소차" data-text="친환경차(수소차)">수소차</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">3-3. 탁송 · 등록 희망 지역 (선택 · 미입력 가능)</div>
+              <div class="cg-inputs">
+                <div class="cg-field">
+                  <label for="cgDeliveryRegion">탁송 희망 지역 <small>※ 탁송료 참고 산출용</small></label>
+                  <input id="cgDeliveryRegion" type="text" maxlength="40" placeholder="예: 경기 부천시 / 영업소 수령" autocomplete="off" />
+                </div>
+                <div class="cg-field">
+                  <label for="cgRegRegion">차량 등록 희망 지역 <small>※ 공채(지역개발·도시철도채권) 참고 산출용</small></label>
+                  <select id="cgRegRegion">
+                    <option value="서울">서울</option>
+                    <option value="인천">인천</option>
+                    <option value="경기">경기</option>
+                    <option value="부산">부산</option>
+                    <option value="대구">대구</option>
+                    <option value="대전">대전</option>
+                    <option value="광주">광주</option>
+                    <option value="울산">울산</option>
+                    <option value="세종">세종</option>
+                    <option value="강원">강원</option>
+                    <option value="충북">충북</option>
+                    <option value="충남">충남</option>
+                    <option value="전북">전북</option>
+                    <option value="전남">전남</option>
+                    <option value="경북">경북</option>
+                    <option value="경남">경남</option>
+                    <option value="제주">제주</option>
+                    <option value="미정" selected>미정</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="cg-block">
+          <div class="cg-label">4. 자동차 용도 · 유지비 계산용 주행 정보</div>
+          <div class="cg-opts" id="cgUsages"></div>
+          <div class="cg-inputs" style="margin-top:8px;">
+            <div class="cg-field" id="cgCommuteWrap">
+              <label for="cgCommuteKm">평일 출퇴근 왕복 거리 (집↔회사, km)</label>
+              <input id="cgCommuteKm" type="number" min="0" max="500" step="1" placeholder="예: 30" value="30" />
+            </div>
+            <div class="cg-field" id="cgWeekendFreqWrap">
+              <label for="cgWeekendFreq">주말 여행 빈도 (월 기준)</label>
+              <select id="cgWeekendFreq">
+                <option value="0">월 0회 (여행 없음)</option>
+                <option value="1">월 1회</option>
+                <option value="2" selected>월 2회</option>
+                <option value="3">월 3회</option>
+                <option value="4">월 4회 (매주 1회 기준)</option>
+              </select>
+            </div>
+            <div class="cg-field" id="cgWeekendDistWrap">
+              <label for="cgWeekendDist">주말 여행 1회 평균 왕복 거리 (10~1,000km)</label>
+              <select id="cgWeekendDist">
+                <option value="10">10km 이내</option>
+                <option value="30">30km 이내</option>
+                <option value="50">50km 이내</option>
+                <option value="100">100km 이내</option>
+                <option value="200">200km 이내</option>
+                <option value="300" selected>300km 이내</option>
+                <option value="400">400km 이내</option>
+                <option value="500">500km 이내</option>
+                <option value="700">700km 이내</option>
+                <option value="1000">1,000km 이내</option>
+              </select>
+            </div>
+          </div>
+          <div class="cg-cal-note" style="margin-top:8px;">
+            ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
+          </div>
+        </div>
+
+        <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
+          <div class="cg-label">5. 동행 미팅 장소 (현장 동행 시)</div>
+          <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
+            <label class="cg-meet-opt on" for="cgMeetHome">
+              <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
+              <span>집 주소(수령지)와 동일</span>
+            </label>
+            <label class="cg-meet-opt" for="cgMeetCustom">
+              <input type="radio" name="cgMeetMode" id="cgMeetCustom" value="custom" />
+              <span>별도 장소 입력 (특정 지점·시승센터·역 등)</span>
+            </label>
+            <label class="cg-meet-opt" for="cgMeetLater">
+              <input type="radio" name="cgMeetMode" id="cgMeetLater" value="later" />
+              <span>협의 후 결정</span>
+            </label>
+          </div>
+          <div class="cg-meet-field" id="cgMeetField" hidden>
+            <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
+            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
+          </div>
+        </div>
+
+        <div class="cg-ticket" id="cgStep2"><span class="cg-ticket-no">②</span><div><strong>약관·계약 조건 확인 · 접수</strong><span class="t-sub">필수 5항목 확인·동의 후 아래 신청 문구를 보내 접수해 주세요</span></div></div>
 <div class="cg-block" style="margin-top:16px;">
-          <div class="cg-label">② 계약서 동의 체크 — 계약 핵심 조건 및 개인정보 제공·활용 동의 (필수 체크)</div>
+          <div class="cg-label">약관·계약 조건 동의 체크 — 계약 핵심 조건 및 개인정보 제공·활용 동의 (필수 5항목)</div>
           <div class="cg-checks">
             <label class="cg-check" style="background:rgba(216,180,80,0.12); border:1px solid rgba(216,180,80,0.45); border-radius:10px; padding:10px 12px; margin-bottom:4px;">
               <input type="checkbox" id="cgAgreeAll" />
@@ -4381,9 +4380,8 @@
           </div>
         </div>
 
-        <div class="cg-ticket" id="cgStep3"><span class="cg-ticket-no">③</span><div><strong>계약금(결제) 입금</strong><span class="t-sub">자동 생성된 신청 문구를 보내고, 무통장 입금 또는 페이앱으로 결제해 주세요</span></div></div>
         <div class="cg-block" id="cgOutputBlock" style="margin-top:8px;">
-          <div class="cg-label">자동 생성된 신청 문구 — 복사해서 문자·이메일로 보내 주세요</div>
+          <div class="cg-label">신청 문구 — 복사해서 문자·이메일로 보내 주세요 (접수)</div>
           <div class="template-out" id="cgOutput" style="margin-top:10px;"></div>
           <div class="cg-hours" id="cgHoursNote">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
           <div class="send-btns">
@@ -4397,9 +4395,18 @@
           <div class="template-hint" id="cgOutputHint"><strong>[문자 보내기]</strong> 또는 <strong>[이메일 보내기]</strong>를 누르면 작성하신 신청 내용이 채워진 채로 앱이 바로 열립니다. *(첨부파일이 있다면 전송 시 함께 첨부해 주세요.)*</div>
         </div>
 
-                <div class="cg-est sy-anchor" id="cgEstimate" aria-live="polite" aria-label="예상 비용 자동 계산">
+        <div class="cg-ticket" id="cgStep3"><span class="cg-ticket-no">③</span><div><strong>계약서 PDF 발송 · 내용 확인(OK)</strong><span class="t-sub">접수해 주시면 계약서 PDF를 이메일·카카오톡으로 보내드립니다</span></div></div>
+
+        <div class="cg-block" id="cgContractBlock" style="margin-top:8px;">
+          <div class="cg-label">③ 계약서 PDF 발송 · 내용 확인(OK)</div>
+          <div class="cg-contract-desc">접수해 주시면 <strong>선택하신 서비스·금액·조건으로 작성한 계약서 PDF</strong>를 <strong>이메일·카카오톡</strong>으로 보내드립니다. 계약서 내용을 확인하시고 <strong>확인(OK)</strong>로 응답해 주세요.</div>
+        </div>
+
+        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>결제 완료 → 최종 계약 확정</strong><span class="t-sub">확인(OK)과 결제가 모두 완료되면 최종 계약이 확정됩니다</span></div></div>
+
+        <div class="cg-est sy-anchor" id="cgEstimate" aria-live="polite" aria-label="결제 금액 확인 · 결제 방식">
           <div class="cg-est-head">
-            <span class="cg-est-label">예상 비용 자동 계산</span>
+            <span class="cg-est-label">결제 금액 확인 · 결제 방식</span>
             <span class="cg-est-tag">선택 조건 즉시 반영 · VAT 포함 · 만 원 단위</span>
           </div>
           <div class="cg-est-amount" id="cgEstAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
@@ -4446,16 +4453,18 @@
           <div class="cg-est-assure">무통장 입금(카카오뱅크 3333-38-8980215) 기본 · 카드·간편결제·실시간 계좌이체(페이앱)는 기본가 바로 결제 · 그 외 금액은 접수 후 맞춤 링크 안내 · 전액 일시불 · 착수 전 3영업일 100% 환불</div>
         </div>
 
-          <div class="cg-flow sy-anchor" id="cgFlowBlock" aria-label="진행 순서 안내">
-            <div class="cg-flow-title">진행 순서 (전액 일시불)</div>
-            <ol class="cg-flow-list">
-              <li><span class="cg-flow-num" aria-hidden="true">①</span><span><strong>서비스 선택 · 신청 문구 전송</strong> 희망 서비스·일정·예상 비용을 확인하고 신청 문구를 복사해 보내기</span></li>
-              <li><span class="cg-flow-num" aria-hidden="true">②</span><span id="cgFlowStep2Desc"><strong>전액 일시불 송금</strong> 위 결제 안내의 입금 계좌로 예상 금액 전액 입금 <em>(입금 시 고객명·희망 일자 기재)</em></span></li>
-              <li><span class="cg-flow-num" aria-hidden="true">③</span><span><strong>접수 확인 메일</strong> 이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</span></li>
-              <li><span class="cg-flow-num" aria-hidden="true">④</span><span><strong>유선 일정 확정 · 작업 착수</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. <em>(카고수 신차 풀 리포트는 영업일(09:00~18:00) 접수분 당일 PDF 이메일·카톡 발송 · 영업시간 외·주말 접수분은 다음 영업일 순차 발송)</em></span></li>
-            </ol>
-            <div class="cg-flow-account cg-flow-card-note" id="cgFlowCardNote" hidden>💳 카드·간편결제·실시간 계좌이체(페이앱) 선택: 선택하신 옵션(추가금·조합·실비 등)은 신청서 접수 후 맞춤 금액 결제 링크로 안내해 드립니다. (별도 추가 수수료 없음)</div>
-            <div class="cg-flow-note">※ 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다.<br />※ 장거리 실비·추가 시간 차액이 있는 경우 유선 안내로 확정 정산합니다.</div>
+        <div class="cg-contract-final" id="cgContractFinal">
+          <div class="cg-contract-final-title">✅ 최종 계약 확정 안내</div>
+          <ol>
+            <li>신청 내용이 접수되면, 선택하신 서비스·금액·조건으로 작성한 <strong>계약서 PDF</strong>를 이메일·카카오톡으로 보내드립니다.</li>
+            <li>계약서 내용을 확인하시고 <strong>확인(OK)</strong>로 응답해 주세요.</li>
+            <li>이용료를 <strong>결제</strong>(무통장 입금 또는 페이앱)해 주세요.</li>
+            <li><strong>확인(OK) + 결제</strong>가 모두 완료되면 <strong>최종 계약 확정</strong> — <strong>⑧접수현황</strong>에서 <strong>본인 전화번호</strong>로 조회하실 수 있습니다.</li>
+          </ol>
+          <div class="cg-contract-final-note">※ 계약서 발송·확인(OK)·접수 현황 반영은 담당자가 접수 내용을 확인해 처리합니다. 결제만 완료된 단계에서는 최종 계약이 확정되지 않습니다.</div>
+        </div>
+
+          <div class="cg-flow sy-anchor" id="cgFlowBlock" aria-label="동행 일정·영업소 안내">
             <div class="cg-flow-sub" aria-label="동행 일정·영업소 안내">
               <div class="cg-flow-title">동행 일정·영업소 안내 (현장 동행)</div>
               <ul class="cg-flow-list cg-flow-bullets">
@@ -4465,14 +4474,6 @@
               </ul>
             </div>
           </div>
-
-        <div class="cg-bank" style="margin-top:14px; margin-bottom:0;">
-          <strong>③ 계약금(결제) 입금 · 접수 확인 메일 · 작업 착수</strong><br />
-          <span id="cgBankStep4Lead">• <strong>전액 일시불</strong> — 위 결제 안내의 입금 계좌(카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤)로 선택하신 금액을 입금해 주세요. (입금 시 고객명·희망 일자 기재)</span><br />
-          <div id="cgBankStep4Card" hidden>• 결제 방식: <strong>카드·간편결제·실시간 계좌이체(페이앱)</strong> — 선택하신 옵션(추가금·조합·실비 등)은 접수 후 맞춤 금액 결제 링크로 안내해 드립니다. (별도 추가 수수료 없음)</div>
-          • <strong>이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다.<br />
-          • 장거리 실비·추가 시간 차액이 있는 경우 유선 안내로 확정 정산합니다.
-        </div>
 
         <div class="cg-summary">
           <div class="cg-label" style="margin-bottom:6px;">접수 · 회신 안내</div>
@@ -4494,7 +4495,7 @@
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제1조 (목적)</strong> 본 약관은 에스와이(SY)글로벌(이하 “회사”)이 제공하는 신차 구매 자문·동행 서비스 「카고수(CARGOSU)」의 이용 조건, 요금, 결제, 취소·환불, 일정 변경 및 책임 범위를 정합니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제2조 (서비스 성격 및 범위)</strong> ① 회사는 자동차 판매자나 매매 알선·중개업자가 아니며, 고객의 신차 구매 의사결정을 돕는 독립 자문·동행 서비스를 제공합니다. ② 차량 매매계약의 당사자는 고객과 판매점이며, 차량 대금·취득세는 고객이 판매점에 직접 지급합니다. ③ 현장 동행의 출고 확인은 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검이나 감정·보증이 아닙니다. 회사는 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)을 하지 않으며, 고객님이 직접 인수 서명합니다. ④ 회사는 금융상품·보험의 모집·중개업자가 아닙니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제3조 (요금 기준)</strong> ① 서비스 요금은 부가가치세 포함 금액으로 하며, 모든 청구 금액은 만 원 단위(만 원 미만 절사)로 계산합니다. ② <strong>카고수 신차 풀 리포트</strong>(이하 “풀 리포트”)는 전국 비대면(전화·문자·이메일)으로 진행하고 별도 출장비가 없습니다. 풀 리포트는 ㉠ 13가지 맞춤 리포트(트림별 차이·경쟁 차종·옵션 추천·유지비 시산 등), ㉡ 유사 차종 제원·할부·렌트·리스 조건·납기 비교, ㉢ 복붙용 표준 견적 요청 문구, ㉣ 고객님이 직접 받아 오신 견적서 3장의 숨은 비용·금리·중도상환수수료 점검(X-Ray)을 하나로 묶은 패키지입니다. 풀 리포트 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ③ <strong>현장 동행 서비스</strong>(매장·시승·계약·출고 확인 동행)는 기본 2시간 기준으로 평일 주간(09:00~18:00)과 야간(평일 18:00 이후)·주말·공휴일 요금을 적용하며, 야간·주말 요금에 별도 할증은 적용하지 않습니다. 현장 동행 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ④ 기본시간(2시간)을 초과하는 경우 시간 단위로 가산합니다. ⑤ 장거리 방문 동행의 실비는 <strong>출장 이동시간당 요금 + 유류비 + 통행료(톨비)</strong>를 합산하여 사전 협의 후 별도 청구합니다(세부 기준은 상담 시 안내). 이 실비는 고객 동승 대가(운송료)가 아니라 상담사가 고객님이 지정한 장소까지 단독으로 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)입니다. ⑥ 풀 리포트와 현장 동행을 함께 신청하는 경우 각 요금을 합산합니다. ⑦ 풀 리포트는 <strong>PDF 이메일·카톡 발송(기본 무료)</strong>을 원칙으로 합니다. 영업일(09:00~18:00) 접수분은 당일 발송하며, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다. 선택 옵션인 종이 인쇄본 우체국 등기 발송을 추가하는 경우 ⑤가격 메뉴의 해당 요금을 가산하며, PDF를 먼저 발송한 뒤 종이 인쇄본은 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일이 추가로 소요됩니다. 인쇄·발송 착수 후 취소 시에는 실비를 공제합니다. 현장 동행 시 현장 직접 전달은 무료입니다. ⑧ 장거리 실비 및 추가 시간 등으로 인한 차액이 발생하는 경우 유선 안내로 확정 정산합니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제4조 (결제 — 전액 일시불)</strong> ① 모든 서비스(카고수 신차 풀 리포트 / 현장 동행 서비스 및 추가 옵션)의 이용료는 분할 납부 없이 <strong>전액 일시불</strong>로, 서비스 착수 전에 입금합니다. ② 입금 계좌는 <strong>카카오뱅크 3333-38-8980215</strong>(예금주: 에스와이(SY)글로벌 이상윤)이며, 입금 시 고객명과 희망 일자를 적어 주시기 바랍니다. ③ 카드·간편결제·실시간 계좌이체(페이앱)를 선택하시는 경우, 기본가(⑤가격 메뉴 요금표 기준) 단독 신청은 ⑥신청·결제에서 안내되는 페이앱 결제 링크로 바로 결제하실 수 있으며, 추가 시간·종이 인쇄본·리포트 조합·장거리 실비 등으로 최종 금액이 달라지는 경우에는 접수 확인 후 최종 금액에 맞는 결제 링크를 고객님 휴대폰·이메일로 발급해 드립니다. ④ <strong>이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. ⑤ 요청 시 세금계산서 또는 현금영수증을 발급합니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제4조 (결제 — 전액 일시불)</strong> ① 모든 서비스(카고수 신차 풀 리포트 / 현장 동행 서비스 및 추가 옵션)의 이용료는 분할 납부 없이 <strong>전액 일시불</strong>로, 서비스 착수 전에 입금합니다. ② 입금 계좌는 <strong>카카오뱅크 3333-38-8980215</strong>(예금주: 에스와이(SY)글로벌 이상윤)이며, 입금 시 고객명과 희망 일자를 적어 주시기 바랍니다. ③ 카드·간편결제·실시간 계좌이체(페이앱)를 선택하시는 경우, 기본가(⑤가격 메뉴 요금표 기준) 단독 신청은 ⑥신청·계약·결제에서 안내되는 페이앱 결제 링크로 바로 결제하실 수 있으며, 추가 시간·종이 인쇄본·리포트 조합·장거리 실비 등으로 최종 금액이 달라지는 경우에는 접수 확인 후 최종 금액에 맞는 결제 링크를 고객님 휴대폰·이메일로 발급해 드립니다. ④ <strong>이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. ⑤ 요청 시 세금계산서 또는 현금영수증을 발급합니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제5조 (취소 및 환불)</strong> ① <strong>모든 서비스 착수 전</strong> 취소 시 요청일로부터 <strong>3영업일 이내 100% 전액 환급</strong>합니다. ② <strong>카고수 신차 풀 리포트:</strong> 자료 제작 착수 전 100% 환급, 제작 착수 후·정식 원본 발송 전 50% 환급하며, 정식 원본 PDF(문자·이메일) 발송 완료 후에는 완료분을 정산합니다. ③ <strong>현장 동행 서비스:</strong> 예약 24시간 전까지 100% 환급, 24시간 이내·당일(출발 전) 취소는 70% 환급, 출발 후 취소는 50% 환급(일정·이동 준비 실비 공제)합니다. 장거리 실비 사전 협의 후 취소 시에는 실제 발생한 비용을 공제합니다. ④ 풀 리포트와 현장 동행을 함께 신청한 경우 각각의 기준을 적용하며, 미착수 부분은 환급합니다. ⑤ 회사 사정으로 진행이 불가한 경우 미제공 부분을 3영업일 이내 100% 환급합니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제6조 (일정 변경 및 유효기간)</strong> ① 예약 <strong>24시간 전까지 1회 무료 변경</strong>이 가능합니다(2회차부터는 협의 후 재조정, 필요 시 실비 범위의 재조정비 적용). ② 제조사·판매점 출고 지연 및 천재지변 등 불가피한 사유는 시점과 관계없이 무료 변경됩니다. ③ 고객 개인 사정으로 24시간 이내·당일 변경 시 출발 전은 이용 금액의 10~20% 범위에서 변경 수수료를 적용하고, 출발 후는 유류·통행 실비 공제 후 재예약합니다. ④ 평일 주간 ↔ 야간(18:00 이후)·주말·공휴일 변경 시 ⑤가격 메뉴 요금 기준 차액을 추가 정산하거나 환급·공제하며, 차액이 발생하는 경우 유선 안내로 확정 정산합니다. ⑤ 서비스 유효기간은 결제일로부터 풀 리포트 3개월 · 현장 동행 서비스 6개월이며, 출고 지연 시 증빙 확인 후 연장할 수 있습니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제7조 (현장 동행 이동 지원 안내)</strong> ① 현장 동행 시 고객님이 계신 곳에서 만나 SY글로벌 소유 카니발 하이리무진 차량으로 영업소·시승센터에 동행 방문하고, 상담 종료 후 미팅 장소에서 안전하게 하차해 드립니다. ② 차량 동승 이동 지원은 별도 운송료 없이 제공하는 <strong>무상 편의</strong>이며, 서비스 대가는 구매 상담·비교·계약 동석 자문료입니다. ③ 장거리 방문 동행 시 제3조 제5항의 실비는 <strong>고객 동승 대가(운송료)가 아니라</strong>, 상담사가 고객님이 지정한 장소까지 <strong>단독 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)</strong>입니다. ④ 따라서 차량 동승 이동과 위 장거리 실비는 여객자동차 운수사업법상 자가용 유상운송(운송 대가를 받는 여객 운송)에 해당하지 않습니다.</p>
@@ -5328,6 +5329,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     }
 
     function populateMakers() {
+      if (!cgOriginEl || !cgMakerEl) return;
       const origin = cgOriginEl.value;
       const list = CG_MAKERS.filter((m) => origin === "all" || m.origin === origin);
       const prev = cgMakerEl.value;
@@ -5338,15 +5340,16 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       populateModels();
     }
     function populateModels() {
+      if (!cgMakerEl || !cgModelEl) return;
       const m = CG_MAKERS.find((x) => x.name === cgMakerEl.value);
       const opts = m ? m.models : [];
       cgModelEl.innerHTML = '<option value="미정">미정 (상담 후 결정)</option>' +
         opts.map((name) => '<option value="' + name + '">' + name + '</option>').join("") +
         '<option value="직접 입력">직접 입력</option>';
     }
-    cgOriginEl.addEventListener("change", () => { populateMakers(); renderCg(); });
-    cgMakerEl.addEventListener("change", () => { populateModels(); renderCg(); });
-    cgModelEl.addEventListener("change", renderCg);
+    if (cgOriginEl) cgOriginEl.addEventListener("change", () => { populateMakers(); renderCg(); });
+    if (cgMakerEl) cgMakerEl.addEventListener("change", () => { populateModels(); renderCg(); });
+    if (cgModelEl) cgModelEl.addEventListener("change", renderCg);
     populateMakers();
 
     // 결제 방식 선택 (무통장 입금 기본 ↔ 카드·간편결제·실시간 계좌이체(페이앱) — 기본가 3종은 결제 링크로 바로 결제, 그 외 금액은 접수 후 맞춤 링크 안내)
@@ -5650,10 +5653,10 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       const wkFreq = hasWeekend ? Number(cgWeekendFreqEl.value) || 0 : 0;
       const wkDist = hasWeekend ? Number(cgWeekendDistEl.value) || 0 : 0;
 
-      const makerLabel = cgMakerEl.value || "미정";
-      const modelLabel = cgModelEl.value || "미정";
-      const extraCar = cgCarEl.value.trim();
-      const carSummary = cgState.bodyType + " / " + makerLabel + " · " + modelLabel + (extraCar ? " (" + extraCar + ")" : "");
+      const makerLabel = cgSub.maker === "__custom__" ? (cgSubVal("cgVehMakerCustom") || "미정") : (cgSub.maker || "미정");
+      const modelLabel = cgSub.model === "__custom__" ? (cgSubVal("cgVehModelCustom") || "미정") : (cgSub.model || "미정");
+      const extraCar = cgSubVal("cgVehTrim");
+      const carSummary = ((CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "차종") + " / " + makerLabel + " · " + modelLabel + (extraCar ? " (" + extraCar + ")" : "");
       const fundSummary = cgState.fund === "현금 + 일부 할부"
         ? cgState.fund + " (준비 현금: " + (cgCashAmountEl.value.trim() || "미입력") + ")"
         : cgState.fund;
@@ -5879,7 +5882,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         "• 결제 방식: " + (cgState.pay === "card" ? (cgPayBaseLink(q) ? "카드·간편결제·실시간 계좌이체(페이앱 · 바로 결제 링크: " + cgPayBaseLink(q).url + ")" : "카드·간편결제·실시간 계좌이체(페이앱 · 접수 후 맞춤 금액 결제 링크 안내)") : "무통장 입금 (입금 계좌: 카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤)") + " · 전액 일시불\n" +
         "• 접수 안내: 이메일 주소 입력 시 접수 확인 메일을 보내드립니다." + (q.isAcc ? " 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다." : "") + "\n" +
         ((q.far || q.extraHours > 0) ? "• 차액 안내: 장거리 실비·추가 시간은 상담에서 확정 금액을 안내해 드립니다.\n" : "") +
-        "• 차량 정보: " + carSummary + "\n" +
+        (cgState.type === "decided" ? "" : "• 차량 정보: " + carSummary + "\n") +
         "• 운전 면허: " + cgState.license + "\n" +
         "• 구매자금(차량대금·등록비·종합보험료 포함): " + fundSummary + "\n" +
         "• 총 예산/시기: " + (cgBudgetEl.value.trim() || "상담 시 안내") + "\n" +
@@ -5967,7 +5970,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
     bindFilePicker(document.getElementById("cgFileInput"), cgFiles, document.getElementById("cgFileList"), renderCg);
 
-    [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl].forEach((el) => el.addEventListener("input", renderCg));
+    [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgTyTrimEl, cgTyOptionEl, cgTyWhenEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
