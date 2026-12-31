@@ -5365,11 +5365,6 @@
                     <div class="cg-sub-note">※ 카드·간편결제·실시간 계좌이체(페이앱)는 페이앱 결제 내역·매출전표로 증빙되며 세금계산서와 중복 발행되지 않습니다.</div>
                   </div>
 
-                  <div class="cg-field" style="margin-top:2px;">
-                    <label for="cgTyWhen">희망 출고 시기 <small>(선택)</small></label>
-                    <input id="cgTyWhen" type="text" maxlength="40" placeholder="예: 2027년 2월 / 가능하면 빨리" autocomplete="off" />
-                  </div>
-
                   <details class="cg-sub-more">
                     <summary>✏️ 추가 메모 (직접 입력 · 선택)</summary>
                     <div class="cg-field" style="margin-top:0;">
@@ -8495,7 +8490,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgTypeGiveListEl = document.getElementById("cgTypeGiveList");
     const cgTyTrimEl = document.getElementById("cgTyTrim");
     const cgTyOptionEl = document.getElementById("cgTyOption");
-    const cgTyWhenEl = document.getElementById("cgTyWhen");
     const cgTyRidersEl = document.getElementById("cgTyRiders");
     const cgTyPurposeEl = document.getElementById("cgTyPurpose");
     const cgTyPrefEl = document.getElementById("cgTyPref");
@@ -9309,7 +9303,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const fOpt = CG_FIN_OPTS.find((o) => o.id === cgState.fin) || CG_FIN_OPTS[1];
       const tyTrimVal = cgTyTrimEl ? (cgTyTrimEl.value || "").trim() : "";
       const tyOptionVal = cgTyOptionEl ? (cgTyOptionEl.value || "").trim() : "";
-      const tyWhenVal = cgTyWhenEl ? (cgTyWhenEl.value || "").trim() : "";
       const tyPrefVal = cgTyPrefEl ? (cgTyPrefEl.value || "").trim() : "";
       const tyBudgetVal = cgTyBudgetEl ? (cgTyBudgetEl.value || "").trim() : "";
       const tyCashVal = cgTyCashEl ? (cgTyCashEl.value || "").trim() : "";
@@ -9380,7 +9373,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
           const rr = cgSubVal("cgRegRegionSub");
           if (rr) subLines.push("   · 등록지: " + rr);
         }
-        if (tyWhenVal) subLines.push("   · 희망 출고 시기: " + tyWhenVal);
         if (tyTrimVal) subLines.push("   · 추가 메모(차종/트림): " + tyTrimVal);
         if (tyOptionVal) subLines.push("   · 추가 메모(옵션·색상): " + tyOptionVal);
         tyAnswers = subLines.length
@@ -9627,7 +9619,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         renderCg();
       });
     });
-    [cgTyTrimEl, cgTyOptionEl, cgTyWhenEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    [cgTyTrimEl, cgTyOptionEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
     [cgOldCarEl, cgWeekendFreqEl, cgWeekendDistEl].forEach((el) => el.addEventListener("change", renderCg));
