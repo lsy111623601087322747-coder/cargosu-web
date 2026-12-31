@@ -4569,10 +4569,6 @@
           <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">1-3-2. 자동차 구매자금 방식</div>
           <div class="cg-opts" id="cgFunds"></div>
           <div class="cg-inputs" style="margin-top:8px;">
-            <div class="cg-field" id="cgCashWrap" style="display:none;">
-              <label for="cgCashAmount">준비 가능 현금 금액</label>
-              <input id="cgCashAmount" type="text" placeholder="예: 1,500만 원" />
-            </div>
             <div class="cg-field">
               <label for="cgBudget">총 구매자금 예산</label>
               <input id="cgBudget" type="text" placeholder="예: 4,000만 원" />
@@ -7522,8 +7518,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgModelEl = document.getElementById("cgModel");
     const cgLicensesEl = document.getElementById("cgLicenses");
     const cgFundsEl = document.getElementById("cgFunds");
-    const cgCashWrapEl = document.getElementById("cgCashWrap");
-    const cgCashAmountEl = document.getElementById("cgCashAmount");
     const cgUsagesEl = document.getElementById("cgUsages");
     const cgCommuteWrapEl = document.getElementById("cgCommuteWrap");
     const cgCommuteKmEl = document.getElementById("cgCommuteKm");
@@ -8271,7 +8265,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         b.setAttribute("aria-checked", on ? "true" : "false");
       });
 
-      cgCashWrapEl.style.display = cgState.fund === "현금 + 일부 할부" ? "block" : "none";
       const hasCommute = cgState.usage.includes("평일 출퇴근");
       const hasWeekend = cgState.usage.includes("주말 레저");
       cgCommuteWrapEl.style.display = hasCommute ? "block" : "none";
@@ -8302,9 +8295,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         carSummary = [cgSubVal("cgTyBudget") ? "예산 " + cgSubVal("cgTyBudget") : "차종 미정", cgSubVal("cgTyYearKm") ? "연 " + cgSubVal("cgTyYearKm") : ""].filter(Boolean).join(" / ");
       }
       if (!carSummary) carSummary = "미정";
-      const fundSummary = cgState.fund === "현금 + 일부 할부"
-        ? cgState.fund + " (준비 현금: " + (cgCashAmountEl.value.trim() || "미입력") + ")"
-        : cgState.fund;
+      const fundSummary = cgState.fund;
       const usageParts = [];
       if (hasCommute) usageParts.push("출퇴근 왕복 " + commuteKm + "km");
       if (hasWeekend) usageParts.push("주말 여행 월 " + wkFreq + "회 × 평균 " + wkDist + "km 이내");
@@ -8620,7 +8611,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
 
     bindFilePicker(document.getElementById("cgFileInput"), cgFiles, document.getElementById("cgFileList"), renderCg);
 
-    [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl, cgBizKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    [cgCarEl, cgBudgetEl, cgCommuteKmEl, cgBizKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     cgCarWhenChips.forEach((b) => {
       b.addEventListener("click", () => {
         const v = b.getAttribute("data-value") || "";
@@ -8695,7 +8686,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       });
     });
 
-    // ── 카고수 v27: 준비 가능 현금·예산 100만 원 ~ 3억 원 자동 선택 (100만 원 단위, 2026-12-31) ──
+    // ── 카고수 v27: 예산 100만 원 ~ 3억 원 자동 선택 (100만 원 단위, 2026-12-31) ──
     const CG_BUDGET_MIN_MAN = 100;
     const CG_BUDGET_MAX_MAN = 30000;
     const CG_BUDGET_STEP_MAN = 100;
@@ -8797,7 +8788,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       return sel;
     }
     // 예산 자동 선택은 '총 구매자금 예산' 한 곳에만 표시(중복 제거).
-    // 준비 가능 현금 금액 · 예산 유형(총 예산/초기 가용 현금) 칸은 기본 텍스트 입력만 유지.
     // 차량 구입 희망 시기(즉시·2주·한 달·3개월·6개월 이내)는 아래 5버튼 칩 그룹에서 단일 선택한다.
     cgInitBudgetPicker(cgBudgetEl, "cgBudget", "총 구매자금 예산");
 
