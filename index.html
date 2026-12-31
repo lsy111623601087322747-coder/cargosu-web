@@ -4393,6 +4393,10 @@
                       <label for="cgVehModel">차종 <small>(모델)</small></label>
                       <select id="cgVehModel" aria-label="차종 선택"></select>
                     </div>
+                    <div class="cg-field" id="cgVehPowertrainWrap" hidden>
+                      <div class="cg-sub-label" id="cgVehPowertrainLabel">파워트레인 (선택)</div>
+                      <div class="cg-sub-chips" id="cgVehPowertrain" role="group" aria-label="파워트레인"></div>
+                    </div>
                     <div class="cg-field" id="cgVehLineupWrap" hidden>
                       <div class="cg-sub-label" id="cgVehLineupLabel">세부 차종 (인승·하이리무진 등 · 선택)</div>
                       <div class="cg-sub-chips" id="cgVehLineup" role="group" aria-label="세부 차종"></div>
@@ -4403,6 +4407,9 @@
                     </div>
                     <div class="cg-field">
                       <label for="cgVehTrim">트림 <small>(선택)</small></label>
+                      <div id="cgVehTrimChipsWrap" hidden style="margin-bottom:6px;">
+                        <div class="cg-sub-chips" id="cgVehTrimChips" role="group" aria-label="트림 선택"></div>
+                      </div>
                       <div class="cg-sub-inline">
                         <input id="cgVehTrim" type="text" maxlength="40" placeholder="캘리그래피 / 인스퍼레이션 / 프레스티지" autocomplete="off" />
                         <button type="button" class="cg-type-chip" id="cgVehTrimTbd" aria-pressed="false">아직 미정</button>
@@ -5578,10 +5585,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "밴"
       ],
       "아반떼": [
-        "가솔린 1.6",
+        "가솔린 2.0",
         "가솔린 1.6 터보",
         "LPG 1.6",
-        "하이브리드",
+        "하이브리드 1.6",
         "N"
       ],
       "쏘나타": [
@@ -5620,10 +5627,11 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "7인승",
         "9인승",
         "가솔린 2.5 터보",
-        "하이브리드 2.5 터보",
-        "하이루프"
+        "하이브리드 2.5 터보"
       ],
       "스타리아": [
+        "LPG 3.5",
+        "1.6 터보 하이브리드",
         "9인승",
         "11인승",
         "15인승(킨더)",
@@ -5633,6 +5641,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "리무진 9인승"
       ],
       "포터 II": [
+        "LPG 2.5 터보",
         "1인승",
         "2인승",
         "카고",
@@ -5650,7 +5659,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "가솔린 2.5 터보",
         "가솔린 3.5 터보",
         "2.5 터보 AWD",
-        "3.5 터보 AWD"
+        "3.5 터보 AWD",
+        "하이브리드 2.5 터보"
       ],
       "G90": [
         "가솔린 3.5 터보",
@@ -5673,6 +5683,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "가솔린 2.5 터보",
         "가솔린 3.5 터보",
         "디젤 3.0",
+        "하이브리드 2.5 터보",
         "5인승",
         "6인승",
         "7인승"
@@ -5734,7 +5745,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "하이리무진 7인승",
         "하이리무진 4인승",
         "하이루프 9인승",
-        "하이루프 7인승"
+        "하이루프 7인승",
+        "아웃도어 7인승",
+        "블랙 에디션"
       ],
       "EV3": [
         "스탠다드",
@@ -5751,6 +5764,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "롱레인지"
       ],
       "EV6": [
+        "스탠다드",
         "롱레인지",
         "롱레인지 AWD",
         "GT-Line",
@@ -5759,14 +5773,19 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       "EV9": [
         "6인승",
         "7인승",
+        "스탠다드",
         "롱레인지",
         "롱레인지 AWD",
         "GT-Line"
       ],
       "PV5": [
-        "카고",
+        "카고 컴팩트",
+        "카고 롱",
+        "카고 하이루프",
         "패신저",
-        "크루"
+        "크루",
+        "오픈베드",
+        "WAV"
       ],
       "봉고 III": [
         "1인승",
@@ -5784,7 +5803,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       ],
       "토레스": [
         "가솔린 1.5 터보",
-        "가솔린 1.5 터보 AWD"
+        "가솔린 1.5 터보 AWD",
+        "하이브리드 1.5 터보"
       ],
       "토레스 EVX": [
         "스탠다드",
@@ -5797,6 +5817,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       "렉스턴": [
         "가솔린 2.5 터보",
         "디젤 2.2",
+        "PHEV",
         "5인승",
         "7인승"
       ],
@@ -5810,13 +5831,13 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "롱레인지"
       ],
       "그랑 콜레오스": [
-        "가솔린 1.5 터보",
         "가솔린 2.0 터보",
+        "가솔린 2.0 터보 4WD",
         "하이브리드 E-Tech"
       ],
       "아르카나": [
-        "가솔린 1.3 터보",
-        "하이브리드 E-Tech"
+        "가솔린 1.6",
+        "하이브리드 E-Tech 1.6"
       ],
       "QM6": [
         "가솔린 2.0",
@@ -5824,9 +5845,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "디젤 2.0"
       ],
       "세닉 E-Tech": [
-        "하이브리드 E-Tech",
-        "5인승",
-        "7인승"
+        "E-Tech 160",
+        "5인승"
       ],
       "트랙스 크로스오버": [
         "가솔린 1.2 터보",
@@ -5844,7 +5864,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       "타호": [
         "가솔린 5.3 V8",
         "가솔린 6.2 V8",
-        "4WD"
+        "4WD",
+        "7인승",
+        "8인승"
       ],
       "C클래스": [
         "가솔린 C200",
@@ -6209,8 +6231,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "밴"
       ],
       "세닉": [
-        "하이브리드 E-Tech",
-        "E-Tech 160"
+        "E-Tech 160",
+        "5인승"
       ]
     };
     const CG_SUB_OPTIONS_BY_MODEL = {
@@ -7242,6 +7264,140 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "BOSE 사운드"
       ]
     };
+    // ── 카고수 v30: 모델별 대표 트림 선택 칩 (126개 모델 키 · 2026-12-31) ──
+    // 키는 CG_SUB_MAKERS 모델명과 정확히 동일 · 모델이 없거나 직접입력이면 트림 칩 숨김(직접 입력만)
+    const CG_SUB_TRIMS_BY_MODEL = {
+      "캐스퍼": ["스마트", "디 에센셜", "인스퍼레이션"],
+      "아반떼": ["모던", "프리미엄", "인스퍼레이션", "N"],
+      "쏘나타": ["프리미엄", "인스퍼레이션", "N Line", "블랙 N Line"],
+      "그랜저": ["프리미엄", "익스클루시브", "캘리그래피"],
+      "코나": ["모던", "H-Pick", "인스퍼레이션", "N Line"],
+      "투싼": ["H-Pick", "XRT", "인스퍼레이션"],
+      "싼타페": ["익스클루시브", "프레스티지", "캘리그래피"],
+      "팰리세이드": ["익스클루시브", "프레스티지", "캘리그래피"],
+      "스타리아": ["스마트", "모던"],
+      "포터 II": ["스마트", "모던", "프리미엄"],
+      "G70": ["스탠다드", "스포츠 패키지"],
+      "G80": ["스탠다드", "스포츠", "G80 블랙"],
+      "G90": ["스탠다드", "G90 블랙"],
+      "GV60": ["스탠다드", "스탠다드 AWD", "퍼포먼스 AWD"],
+      "GV70": ["스탠다드", "스포츠 패키지"],
+      "GV80": ["스탠다드", "프레스티지"],
+      "GV80 쿠페": ["스탠다드", "스포츠 패키지", "블랙"],
+      "모닝": ["트렌디", "프레스티지", "시그니처"],
+      "레이": ["스탠다드", "프레스티지", "시그니처"],
+      "K5": ["트렌디", "프레스티지", "노블레스", "시그니처"],
+      "K8": ["트렌디", "프레스티지", "노블레스", "시그니처"],
+      "K9": ["플래티넘", "베스트 셀렉션 Ⅰ", "마스터즈"],
+      "셀토스": ["트렌디", "프레스티지", "노블레스", "시그니처"],
+      "스포티지": ["트렌디", "프레스티지", "노블레스", "시그니처"],
+      "쏘렌토": ["프레스티지", "노블레스", "시그니처", "그래비티"],
+      "카니발": ["프레스티지", "노블레스", "시그니처", "그래비티", "X-Line", "아웃도어", "블랙 에디션"],
+      "EV3": ["에어", "어스", "GT-Line"],
+      "EV4": ["에어", "어스", "GT-Line"],
+      "EV5": ["에어", "어스", "GT-Line"],
+      "EV6": ["라이트", "에어", "어스", "GT-Line", "GT"],
+      "EV9": ["라이트", "에어", "어스", "GT-Line"],
+      "PV5": ["베이직", "플러스"],
+      "봉고 III": ["L 라이트", "L", "GL", "GLS"],
+      "티볼리": ["V1", "V3", "V5", "V7"],
+      "토레스": ["T5", "T7", "블랙 엣지"],
+      "토레스 EVX": ["E5", "E7"],
+      "액티언": ["S7", "S8", "S9"],
+      "렉스턴": ["프리미엄", "노블레스", "SUMMIT"],
+      "렉스턴 스포츠": ["와일드", "프레스티지"],
+      "무쏘 EV": ["MX", "블랙 엣지"],
+      "그랑 콜레오스": ["테크노", "아이코닉", "에스프리 알핀"],
+      "아르카나": ["테크노", "아이코닉", "에스프리 알핀"],
+      "QM6": ["LE", "RE", "RE 시그니처", "프리미에르"],
+      "세닉 E-Tech": ["테크노", "테크노 플러스", "아이코닉"],
+      "세닉": ["테크노", "테크노 플러스", "아이코닉"],
+      "트랙스 크로스오버": ["LS", "LT", "RS", "ACTIV"],
+      "트레일블레이저": ["LS", "LT", "RS", "ACTIV"],
+      "콜로라도": ["LT", "Z71", "하이컨트리"],
+      "타호": ["LT", "Z71", "하이컨트리", "RST"],
+      "C클래스": ["Avantgarde", "AMG Line"],
+      "E클래스": ["Avantgarde", "AMG Line"],
+      "S클래스": ["Avantgarde", "AMG Line", "마이바흐"],
+      "GLC": ["Avantgarde", "AMG Line"],
+      "GLE": ["Avantgarde", "AMG Line"],
+      "GLS": ["AMG Line", "마이바흐"],
+      "EQA": ["Avantgarde", "AMG Line"],
+      "EQB": ["Avantgarde", "AMG Line"],
+      "EQE": ["Avantgarde", "AMG Line"],
+      "EQS": ["AMG Line", "마이바흐"],
+      "3시리즈": ["M Sport", "M Sport Pro", "M Performance"],
+      "5시리즈": ["M Sport", "M Sport Pro", "M Performance"],
+      "7시리즈": ["M Sport", "M Sport Pro", "M Performance"],
+      "X3": ["xLine", "M Sport", "M Sport Pro"],
+      "X5": ["xLine", "M Sport", "M Sport Pro"],
+      "X7": ["xLine", "M Sport", "M Sport Pro"],
+      "i4": ["eDrive", "M Sport", "M Sport Pro"],
+      "i5": ["M Sport", "M Sport Pro", "M Performance"],
+      "i7": ["M Sport", "M Sport Pro", "M Performance"],
+      "iX": ["xLine", "M Sport", "M Sport Pro"],
+      "iX3": ["M Sport", "M Sport Pro"],
+      "A4": ["Advanced", "S line", "S line Plus"],
+      "A6": ["Advanced", "S line", "S line Plus"],
+      "A8": ["Advanced", "S line"],
+      "Q5": ["Advanced", "S line", "S line Plus"],
+      "Q7": ["Advanced", "S line", "S line Plus"],
+      "Q4 e-tron": ["Advanced", "S line", "S line Plus"],
+      "Q6 e-tron": ["Advanced", "S line", "S line Plus"],
+      "Q8 e-tron": ["Advanced", "S line", "S line Plus"],
+      "골프": ["스탠다드", "GTI", "R"],
+      "티구안": ["프리미엄", "R-Line", "Precision"],
+      "투아렉": ["프리미엄", "R-Line"],
+      "ID.4": ["프로", "GTX", "프로 S"],
+      "ID.5": ["프로", "GTX"],
+      "S90": ["Plus", "Ultimate"],
+      "XC40": ["Plus", "Ultimate"],
+      "XC60": ["Plus", "Ultimate"],
+      "XC90": ["Plus", "Ultimate"],
+      "EX30": ["Core", "Plus", "Ultra"],
+      "EX40": ["Plus", "Ultimate"],
+      "ES": ["프리미엄", "럭셔리", "F SPORT"],
+      "NX": ["프리미엄", "럭셔리", "F SPORT"],
+      "RX": ["프리미엄", "럭셔리", "F SPORT"],
+      "LM": ["프리미엄", "럭셔리"],
+      "RZ": ["프리미엄", "럭셔리", "F SPORT"],
+      "캠리": ["프리미엄", "럭셔리"],
+      "프리우스": ["프리미엄", "럭셔리"],
+      "RAV4": ["프리미엄", "럭셔리", "어드벤처"],
+      "하이랜더": ["프리미엄", "럭셔리"],
+      "시에나": ["프리미엄", "럭셔리"],
+      "알파드": ["프리미엄", "럭셔리"],
+      "타이칸": ["스탠다드", "4S", "GTS", "터보"],
+      "마칸": ["스탠다드", "S", "GTS", "터보"],
+      "카이엔": ["스탠다드", "S", "E-Hybrid", "터보 GT"],
+      "파나메라": ["스탠다드", "4S", "터보"],
+      "911": ["카레라", "카레라 S", "터보", "GT3"],
+      "쿠퍼": ["쿠퍼 C", "쿠퍼 S", "쿠퍼 SE"],
+      "컨트리맨": ["C", "S", "SE ALL4"],
+      "에이스맨": ["E", "SE"],
+      "Model 3": ["RWD", "롱레인지 AWD", "퍼포먼스"],
+      "Model Y": ["RWD", "롱레인지 AWD", "퍼포먼스"],
+      "Model S": ["롱레인지", "플레이드"],
+      "Model X": ["롱레인지", "플레이드"],
+      "2": ["스탠다드", "롱레인지", "퍼포먼스"],
+      "4": ["롱레인지", "듀얼모터", "퍼포먼스"],
+      "아토3": ["스탠다드", "롱레인지"],
+      "씰": ["롱레인지", "AWD"],
+      "돌핀": ["스탠다드", "롱레인지"],
+      "씨라이언 7": ["롱레인지", "AWD"],
+      "아이오닉5": ["E-Lite", "인스퍼레이션", "N Line"],
+      "아이오닉6": ["E-Value+", "프레스티지", "N Line"],
+      "아이오닉9": ["익스클루시브", "캘리그래피"],
+      "캐스퍼EV": ["프리미엄", "인스퍼레이션", "크로스"],
+      "코나EV": ["E-Value+", "프리미엄"],
+      "G80 EV": ["스탠다드", "블랙"],
+      "GV70 EV": ["스탠다드"],
+      "레이EV": ["스탠다드", "프레스티지", "시그니처"]
+    };
+    // ── 카고수 v30: 모델별 파워트레인 구분 (파워트레인과 인승·특장이 함께 있는 모델) ──
+    const CG_SUB_POWERTRAINS_BY_MODEL = {
+      "카니발": ["3.5 가솔린", "1.6 터보 하이브리드"]
+    };
     const CG_SUB_OPT_NONE = "해당 없음/미정";
     // ── 카고수 v26: 차 선택 기준 8개 (복수 선택 · 2026-12-31) ──
     const CG_CRIT_OPTS = ["가격·가성비", "연비·유지비", "공간·적재량", "승차감·정숙성", "안전·첨단 편의", "디자인·브랜드", "빠른 납기·감가 방어", "운전·주차 편의"];
@@ -7273,6 +7429,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       maker: "",
       model: "",
       lineup: "",
+      powertrain: "",
       trimTbd: false,
       opts: [],
       owner: "",
@@ -7421,6 +7578,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgVehModelCustomEl = document.getElementById("cgVehModelCustom");
     const cgVehLineupWrapEl = document.getElementById("cgVehLineupWrap");
     const cgVehLineupEl = document.getElementById("cgVehLineup");
+    const cgVehPowertrainWrapEl = document.getElementById("cgVehPowertrainWrap");
+    const cgVehPowertrainEl = document.getElementById("cgVehPowertrain");
+    const cgVehTrimChipsWrapEl = document.getElementById("cgVehTrimChipsWrap");
+    const cgVehTrimChipsEl = document.getElementById("cgVehTrimChips");
     const cgVehTrimEl = document.getElementById("cgVehTrim");
     const cgVehTrimTbdEl = document.getElementById("cgVehTrimTbd");
     const cgVehOptsEl = document.getElementById("cgVehOpts");
@@ -7483,6 +7644,15 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (i >= 0) cgSub.opts.splice(i, 1); else cgSub.opts.push(v);
       }
     }
+    function cgSubSyncTrimChips() {
+      if (!cgVehTrimChipsEl) return;
+      const cur = (!cgSub.trimTbd && cgVehTrimEl) ? String(cgVehTrimEl.value || "").trim() : "";
+      cgVehTrimChipsEl.querySelectorAll("button[data-val]").forEach((b) => {
+        const on = !!cur && b.getAttribute("data-val") === cur;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
     function cgSubRenderModelChips() {
       const key = cgSubModelKey();
       const lineups = key && CG_SUB_LINEUPS[key] ? CG_SUB_LINEUPS[key] : [];
@@ -7499,6 +7669,45 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
           cgVehLineupEl.appendChild(b);
         });
       }
+      const powertrains = key && CG_SUB_POWERTRAINS_BY_MODEL[key] ? CG_SUB_POWERTRAINS_BY_MODEL[key] : [];
+      if (cgVehPowertrainWrapEl) cgVehPowertrainWrapEl.hidden = !powertrains.length;
+      if (cgVehPowertrainEl) {
+        cgVehPowertrainEl.innerHTML = "";
+        powertrains.forEach((name) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cg-type-chip";
+          b.setAttribute("data-val", name);
+          b.textContent = name;
+          b.addEventListener("click", () => { cgSub.powertrain = cgSub.powertrain === name ? "" : name; renderCg(); });
+          cgVehPowertrainEl.appendChild(b);
+        });
+      }
+      const trims = key && CG_SUB_TRIMS_BY_MODEL[key] ? CG_SUB_TRIMS_BY_MODEL[key] : [];
+      if (cgVehTrimChipsWrapEl) cgVehTrimChipsWrapEl.hidden = !trims.length;
+      if (cgVehTrimChipsEl) {
+        cgVehTrimChipsEl.innerHTML = "";
+        trims.forEach((name) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cg-type-chip";
+          b.setAttribute("data-val", name);
+          b.setAttribute("aria-pressed", "false");
+          b.textContent = name;
+          b.addEventListener("click", () => {
+            const cur = cgVehTrimEl ? String(cgVehTrimEl.value || "").trim() : "";
+            if (cur === name) {
+              if (cgVehTrimEl) cgVehTrimEl.value = "";
+            } else {
+              if (cgVehTrimEl) cgVehTrimEl.value = name;
+              cgSub.trimTbd = false;
+            }
+            renderCg();
+          });
+          cgVehTrimChipsEl.appendChild(b);
+        });
+      }
+      cgSubSyncTrimChips();
       cgSubBuildChips(cgVehOptsEl, cgSubOptionListForModel().map((x) => ({ id: x, label: x })), cgSubPickOpt);
     }
     function cgSubFillMakers() {
@@ -7528,8 +7737,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     function renderCgSub() {
       if (!cgSubEl) return;
       cgSubSetChips(cgVehClassEl, cgSub.vclass ? [cgSub.vclass] : []);
+      cgSubSetChips(cgVehPowertrainEl, cgSub.powertrain ? [cgSub.powertrain] : []);
       cgSubSetChips(cgVehLineupEl, cgSub.lineup ? [cgSub.lineup] : []);
       cgSubSetChips(cgVehOptsEl, cgSub.opts);
+      cgSubSyncTrimChips();
       cgSubSetChips(cgOwnerChipsEl, cgSub.owner ? [cgSub.owner] : []);
       cgSubSetChips(cgTaxChipsEl, cgSub.tax);
       cgSubSetChips(cgTaxDisabilityChipsEl, cgSub.taxDisability ? [cgSub.taxDisability] : []);
@@ -7566,7 +7777,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       cgSubBuildChips(cgVehClassEl, CG_SUB_VCLASSES, (v) => {
         cgSub.vclass = v;
         cgSub.maker = ""; cgSub.model = "";
-        cgSub.lineup = ""; cgSub.opts = [];
+        cgSub.lineup = ""; cgSub.powertrain = ""; cgSub.opts = [];
+        cgSub.trimTbd = false;
+        if (cgVehTrimEl) cgVehTrimEl.value = "";
         if (cgVehMakerCustomEl) cgVehMakerCustomEl.value = "";
         if (cgVehModelCustomEl) cgVehModelCustomEl.value = "";
         cgSubFillMakers();
@@ -7600,7 +7813,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         cgSub.maker = cgVehMakerSel.value;
         if (cgSub.maker !== "__custom__" && cgVehMakerCustomEl) cgVehMakerCustomEl.value = "";
         cgSub.model = "";
-        cgSub.lineup = ""; cgSub.opts = [];
+        cgSub.lineup = ""; cgSub.powertrain = ""; cgSub.opts = [];
+        cgSub.trimTbd = false;
+        if (cgVehTrimEl) cgVehTrimEl.value = "";
         if (cgVehModelCustomEl) cgVehModelCustomEl.value = "";
         cgSubFillModels();
         renderCg();
@@ -7608,7 +7823,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       if (cgVehModelSel) cgVehModelSel.addEventListener("change", () => {
         cgSub.model = cgVehModelSel.value;
         cgSub.lineup = "";
+        cgSub.powertrain = "";
         cgSub.opts = [];
+        cgSub.trimTbd = false;
+        if (cgVehTrimEl) cgVehTrimEl.value = "";
         if (cgSub.model !== "__custom__" && cgVehModelCustomEl) cgVehModelCustomEl.value = "";
         cgSubRenderModelChips();
         renderCg();
@@ -8019,11 +8237,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const subVclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
       const subMakerName = cgSub.maker === "__custom__" ? cgSubVal("cgVehMakerCustom") : (cgSub.maker || "");
       const subModelName = cgSub.model === "__custom__" ? cgSubVal("cgVehModelCustom") : (cgSub.model || "");
+      const subPowertrainName = cgSub.powertrain || "";
       const subLineupName = cgSub.lineup || "";
       const subTrimName = cgSub.trimTbd ? "트림 미정" : cgSubVal("cgVehTrim");
       let carSummary = "";
       if (cgState.type === "decided") {
-        carSummary = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subLineupName, subTrimName].filter(Boolean).join(" / ");
+        carSummary = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subPowertrainName, subLineupName, subTrimName].filter(Boolean).join(" / ");
         const optNames = cgSub.opts.filter((o) => o !== "해당 없음/미정").slice();
         if (cgSubVal("cgVehOptCustom")) optNames.push(cgSubVal("cgVehOptCustom"));
         if (optNames.length) carSummary += " · 옵션: " + optNames.join(", ");
@@ -8162,6 +8381,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (vclassLabel) subLines.push("   · 차량 구분: " + vclassLabel);
         if (makerName) subLines.push("   · 제조사: " + makerName);
         if (modelName) subLines.push("   · 차종: " + modelName);
+        if (cgSub.powertrain) subLines.push("   · 파워트레인: " + cgSub.powertrain);
         if (cgSub.lineup) subLines.push("   · 세부 차종: " + cgSub.lineup);
         if (cgSub.trimTbd) subLines.push("   · 트림: 아직 미정");
         else if (subTrim) subLines.push("   · 트림: " + subTrim);
@@ -8793,9 +9013,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         const subVclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
         const subMakerName = cgSub.maker === "__custom__" ? val("cgVehMakerCustom") : (cgSub.maker || "");
         const subModelName = cgSub.model === "__custom__" ? val("cgVehModelCustom") : (cgSub.model || "");
+        const subPowertrainName = cgSub.powertrain || "";
         const subLineupName = cgSub.lineup || "";
         const subTrimName = cgSub.trimTbd ? "트림 미정" : val("cgVehTrim");
-        car = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subLineupName, subTrimName].filter(Boolean).join(" ");
+        car = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subPowertrainName, subLineupName, subTrimName].filter(Boolean).join(" ");
       } else if (cgState.type === "undecided") {
         car = [val("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : "", cgState.tyPurpose || ""].filter(Boolean).join(" / ");
       } else {
