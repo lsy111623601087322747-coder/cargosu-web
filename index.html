@@ -3145,6 +3145,34 @@
     .cg-budget-chip:active { transform: scale(0.98); }
     .cg-budget-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
 
+    /* ── 카고수 v31: 차량 구입 희망 시기 5버튼 칩 + 모바일 가로 넘침 방어 (2026-12-31) ── */
+    .cg-when-field { margin-top: 12px; box-sizing: border-box; width: 100%; max-width: 100%; }
+    .cg-when-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .cg-when-chips { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; max-width: 100%; }
+    .cg-when-chip { flex: 1 1 auto; min-width: 84px; min-height: 46px; padding: 8px 12px; border-radius: 999px; border: 2px solid #64748B; background: #FFFFFF; color: #0F172A; font-family: inherit; font-size: 14.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-align: center; white-space: nowrap; cursor: pointer; transition: all 0.15s ease; box-sizing: border-box; }
+    .cg-when-chip:active { transform: scale(0.98); }
+    .cg-when-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
+    .cg-when-note { margin-top: 6px; font-size: 11.5px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+    /* 모바일 가로 넘침 방어: 문서 폭 고정 · 이미지/입력류 폭 제한 · 헤더 줄바꿈 허용 */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+    .header-top-row { flex-wrap: wrap; row-gap: 4px; }
+    .cg-hq-link { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+    .cg-hq-link > span:not(.hq-arrow) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .cg-wrap img { max-width: 100%; }
+    .cg-when-field input, .cg-when-field select, .cg-budget-pick { max-width: 100%; }
+    @media (max-width: 380px) {
+      .cg-brand .cg-brand-ko { font-size: 17px; }
+      .cg-brand .cg-brand-en { font-size: 12px; letter-spacing: 0.1em; }
+      .cg-hq-link { font-size: 10.5px; padding: 0 8px 0 6px; gap: 4px; }
+      .cg-hq-link img { height: 13px; }
+      .cg-when-chip { min-width: 78px; font-size: 13.5px; padding: 8px 10px; }
+    }
+    @media (max-width: 340px) {
+      .cg-nav-btn .m-ko { font-size: 9.6px; letter-spacing: -0.05em; white-space: normal; line-height: 1.1; word-break: keep-all; }
+    }
+
     /* ── 카고수 v27: 주행 정보 버튼 선택 (출퇴근 거리 · 주말 여행 빈도 · 주말 여행 거리, 2026-12-31) ── */
     .cg-select-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .cg-select-chip { flex: 0 1 auto; min-height: 40px; padding: 7px 11px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
@@ -4546,9 +4574,22 @@
               <input id="cgCashAmount" type="text" placeholder="예: 1,500만 원" />
             </div>
             <div class="cg-field">
-              <label for="cgBudget">총 구매자금 예산 / 희망 시기</label>
-              <input id="cgBudget" type="text" placeholder="예: 4,000만 원 / 2개월 이내" />
+              <label for="cgBudget">총 구매자금 예산</label>
+              <input id="cgBudget" type="text" placeholder="예: 4,000만 원" />
             </div>
+          </div>
+          <div class="cg-field cg-when-field" id="cgCarWhenField">
+            <div class="cg-when-label" id="cgCarWhenLabel">차량 구입 희망 시기</div>
+            <div class="cg-when-chips" id="cgCarWhenChips" role="radiogroup" aria-labelledby="cgCarWhenLabel">
+              <button type="button" class="cg-when-chip" data-value="즉시" role="radio" aria-checked="false">즉시</button>
+              <button type="button" class="cg-when-chip" data-value="2주 이내" role="radio" aria-checked="false">2주 이내</button>
+              <button type="button" class="cg-when-chip" data-value="한 달 이내" role="radio" aria-checked="false">한 달 이내</button>
+              <button type="button" class="cg-when-chip" data-value="3개월 이내" role="radio" aria-checked="false">3개월 이내</button>
+              <button type="button" class="cg-when-chip" data-value="6개월 이내" role="radio" aria-checked="false">6개월 이내</button>
+            </div>
+            <div class="cg-when-note" id="cgCarWhenNote">※ 원하는 시기를 하나 눌러 주세요. (다시 누르면 선택 해제)</div>
+          </div>
+          <div class="cg-inputs" style="margin-top:8px;">
             <div class="cg-field">
               <label for="cgOldCar">현재 보유 차량 처분 여부</label>
               <select id="cgOldCar">
@@ -7458,6 +7499,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       bodyType: "SUV",
       license: "1종 보통",
       fund: "현금 + 일부 할부",
+      carWhen: "",
       usage: "평일 출퇴근 + 주말 레저용",
       type: "decided",
       quote: "need",
@@ -7511,6 +7553,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgDeliveryRegionEl = document.getElementById("cgDeliveryRegion");
     const cgRegRegionEl = document.getElementById("cgRegRegion");
     const cgBudgetEl = document.getElementById("cgBudget");
+    const cgCarWhenChipsEl = document.getElementById("cgCarWhenChips");
+    const cgCarWhenChips = cgCarWhenChipsEl ? Array.from(cgCarWhenChipsEl.querySelectorAll(".cg-when-chip")) : [];
     const cgAgrees = Array.from(document.querySelectorAll(".cg-agree"));
     const cgEstAmountEl = document.getElementById("cgEstAmount");
     const cgEstExtraEl = document.getElementById("cgEstExtra");
@@ -8221,6 +8265,11 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       }
       renderChips(cgFundsEl, CG_FUNDS, cgState.fund, (v) => { cgState.fund = v; });
       renderChips(cgUsagesEl, CG_USAGES, cgState.usage, (v) => { cgState.usage = v; });
+      cgCarWhenChips.forEach((b) => {
+        const on = b.getAttribute("data-value") === cgState.carWhen;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
 
       cgCashWrapEl.style.display = cgState.fund === "현금 + 일부 할부" ? "block" : "none";
       const hasCommute = cgState.usage.includes("평일 출퇴근");
@@ -8485,7 +8534,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "• 차량 정보: " + carSummary + "\n" +
         "• 운전 면허: " + cgState.license + "\n" +
         "• 구매자금(차량대금·등록비·종합보험료 포함): " + fundSummary + "\n" +
-        "• 총 예산/시기: " + (cgBudgetEl.value.trim() || "상담 시 안내") + "\n" +
+        "• 총 구매자금 예산: " + (cgBudgetEl.value.trim() || "상담 시 안내") + "\n" +
+        "• 차량 구입 희망 시기: " + (cgState.carWhen || "미선택 (상담 시 확인)") + "\n" +
         "• 보유 차량: " + oldVal + "\n" +
         "• 추가 안내 희망: 중고차 매매 컨설팅(" + usedConsultText + ") / 보험료 참고 안내(" + insConsultText + ")\n" +
         (usedConsultOn ? "• 보유 차량 상세: " + usedCarDetail + "\n" : "") +
@@ -8571,6 +8621,13 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     bindFilePicker(document.getElementById("cgFileInput"), cgFiles, document.getElementById("cgFileList"), renderCg);
 
     [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl, cgBizKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    cgCarWhenChips.forEach((b) => {
+      b.addEventListener("click", () => {
+        const v = b.getAttribute("data-value") || "";
+        cgState.carWhen = cgState.carWhen === v ? "" : v;
+        renderCg();
+      });
+    });
     [cgTyTrimEl, cgTyOptionEl, cgTyWhenEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
@@ -8739,8 +8796,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       syncFromValue();
       return sel;
     }
-    // 예산 자동 선택은 '총 구매자금 예산 / 희망 시기' 한 곳에만 표시(중복 제거).
+    // 예산 자동 선택은 '총 구매자금 예산' 한 곳에만 표시(중복 제거).
     // 준비 가능 현금 금액 · 예산 유형(총 예산/초기 가용 현금) 칸은 기본 텍스트 입력만 유지.
+    // 차량 구입 희망 시기(즉시·2주·한 달·3개월·6개월 이내)는 아래 5버튼 칩 그룹에서 단일 선택한다.
     cgInitBudgetPicker(cgBudgetEl, "cgBudget", "총 구매자금 예산");
 
     // ── 카고수 v27: 주행 정보 버튼 선택 (출퇴근 거리 · 주말 여행 빈도 · 주말 여행 거리, 2026-12-31) ──
@@ -9034,6 +9092,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         amount: q.total,
         paper: q.paperFee > 0 ? "종이 인쇄본 우체국 등기 신청 (발송비 포함 · 요금은 ⑤가격 메뉴 참고)" : "미신청 (PDF 이메일·카톡)",
         oldCar: val("cgOldCar") || "-",
+        carWhen: cgState.carWhen || "",
         detail: (cgOutputEl ? cgOutputEl.textContent : "").slice(0, 8000),
         agree: cgAgrees.every((c) => c.checked) ? "동의 5항목 모두 확인" : "미체크",
         pay: cgState.pay === "card" ? "card" : "bank",
