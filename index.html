@@ -4575,6 +4575,8 @@
     .cg-map-btn:active { transform: scale(0.98); }
     .cg-addr-note2 { margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: #475569; word-break: keep-all; }
     .cg-addr-note2.err { color: #B91C1C; }
+    /* ── 카고수 2027-01-01: 미팅 희망 장소 — 주소 찾기 + 지도·내비 3버튼 (고객 주소·출고·방문 희망 지역과 동일 UI · v41 큰 글씨) ── */
+    .cg-meet-field .cg-addr-lookup input { min-height: 48px; font-size: 16px; text-overflow: ellipsis; }
     /* 주소 찾기 인라인 레이어 (카카오·다음 우편번호 embed) */
     .cg-addr-layer { position: fixed; inset: 0; z-index: 260; display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; background: rgba(15,23,42,0.62); }
     .cg-addr-layer[hidden] { display: none; }
@@ -5788,7 +5790,16 @@
           </div>
           <div class="cg-meet-field" id="cgMeetField" hidden>
             <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
-            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
+            <div class="cg-addr-lookup">
+              <input id="cgMeetPlace" type="text" maxlength="80" placeholder="주소 또는 건물명 입력 후 주소 찾기 (예: 부천시청, 현대백화점)" autocomplete="off" />
+              <button type="button" class="cg-addr-search" id="cgMeetAddrBtn">🔍 주소 찾기</button>
+            </div>
+            <div class="cg-map-links" id="cgMeetMapLinks" hidden aria-label="미팅 희망 장소 지도·내비 바로가기">
+              <a class="cg-map-btn" id="cgMeetMapKakao" href="#" target="_blank" rel="noopener noreferrer">📍 카카오맵</a>
+              <a class="cg-map-btn" id="cgMeetMapNaver" href="#" target="_blank" rel="noopener noreferrer">🧭 네이버지도</a>
+              <a class="cg-map-btn" id="cgMeetMapTmap" href="#">🚗 티맵(앱)</a>
+            </div>
+            <div class="cg-addr-note2" id="cgMeetNote">※ 주소 또는 건물명을 입력하고 주소 찾기를 누르시면 주소가 입력칸에 들어가고 지도·내비 바로가기 버튼이 나타납니다. (휴대폰에 티맵 앱이 설치돼 있을 때 티맵이 열립니다)</div>
           </div>
             <div class="cg-flow-sub" aria-label="동행 일정·영업소 안내">
               <div class="cg-flow-title">동행 일정·영업소 안내 (현장 동행)</div>
@@ -8599,6 +8610,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgMeetLaterEl = document.getElementById("cgMeetLater");
     const cgMeetFieldEl = document.getElementById("cgMeetField");
     const cgMeetPlaceEl = document.getElementById("cgMeetPlace");
+    const cgMeetAddrBtnEl = document.getElementById("cgMeetAddrBtn");
     const cgTypeOptsEl = document.getElementById("cgTypeOpts");
     const cgTypeNoteEl = document.getElementById("cgTypeNote");
     const cgCritChipsEl = document.getElementById("cgCritChips");
@@ -9373,6 +9385,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const cgCustAddrDetailVal = cgCustAddrDetailEl ? (cgCustAddrDetailEl.value || "").trim() : "";
       const cgCustAddrFull = [cgCustAddrVal, cgCustAddrDetailVal].filter(Boolean).join(" ");
       const cgCustMapAddr = cgCustAddrEl ? String(cgCustAddrEl.dataset.mapAddr || cgCustAddrVal || "").trim() : "";
+      const cgMeetMapAddr = cgMeetPlaceEl ? String(cgMeetPlaceEl.dataset.mapAddr || cgMeetPlaceEl.value || "").trim() : "";
       cgState.deliveryRegion = cgDeliveryVal;
       cgState.custAddr = cgCustAddrFull;
       const usedCarPlateVal = cgUsedCarPlateEl ? (cgUsedCarPlateEl.value || "").trim() : "";
@@ -9419,7 +9432,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const cgMeetPlaceVal = cgMeetPlaceEl ? (cgMeetPlaceEl.value || "").trim() : "";
       const cgHopeWhenVal = cgHopeWhenEl ? (cgHopeWhenEl.value || "").trim() : "";
       if (cgAddrBoxEl) cgAddrBoxEl.hidden = !cgPaper;
-      cgSyncMapLinks(cgCustMapAddr, cgDeliveryMapAddr);
+      cgSyncMapLinks(cgCustMapAddr, cgDeliveryMapAddr, cgMeetMapAddr);
       if (cgMeetFieldEl) cgMeetFieldEl.hidden = !(q.isAcc && cgMeetCustom);
       document.querySelectorAll(".cg-meet-opt").forEach((lb) => {
         const inp = lb.querySelector("input");
@@ -9591,7 +9604,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     if (cgHopeWhenEl) cgHopeWhenEl.addEventListener("input", renderCg);
     [cgZipEl, cgAddr1El, cgAddr2El, cgReceiverEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgMeetHomeEl, cgMeetCustomEl, cgMeetLaterEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
-    if (cgMeetPlaceEl) cgMeetPlaceEl.addEventListener("input", renderCg);
+    if (cgMeetPlaceEl) cgMeetPlaceEl.addEventListener("input", () => { if (cgMeetPlaceEl.dataset.mapAddr) delete cgMeetPlaceEl.dataset.mapAddr; renderCg(); });
 
     // 다음(카카오) 우편번호 서비스 — sy-global.kr 배포본 전용 (지연 로드 · 실패 시 직접 입력 안내)
     function cgLoadPostcode(cb) {
@@ -9622,6 +9635,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const CG_ADDR_TARGETS = {
       cust: { title: "🔍 고객 주소 찾기", noteId: "cgCustAddrNote", noteOk: "※ 주소를 찾거나 직접 입력하시면 지도·주변 전시장 찾기 버튼이 나타납니다. (선택 항목 — 비워 두셔도 접수됩니다)", input: () => cgCustAddrEl },
       hope: { title: "🔍 출고·방문 희망 지역 주소 찾기", noteId: "cgHopeNote", noteOk: "※ 주소를 찾거나 직접 입력하시면 지도·내비 바로가기 버튼이 나타납니다. (선택 항목 · 휴대폰에 티맵 앱이 설치돼 있을 때 티맵이 열립니다)", input: () => cgDeliveryRegionEl },
+      meet: { title: "🔍 미팅 희망 장소 주소 찾기", noteId: "cgMeetNote", noteOk: "※ 주소를 찾거나 직접 입력하시면 지도·내비 바로가기 버튼이 나타납니다. (휴대폰에 티맵 앱이 설치돼 있을 때 티맵이 열립니다)", input: () => cgMeetPlaceEl },
       paper: { title: "🔍 인쇄본 수령지 주소 찾기", noteId: "cgAddrNote", noteOk: CG_ADDR_NOTE_DEFAULT, input: () => cgZipEl }
     };
     let cgAddrLayerTarget = "hope";
@@ -9657,6 +9671,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       } else if (target === "paper") {
         if (cgZipEl) cgZipEl.value = data.zonecode || "";
         if (cgAddr1El) cgAddr1El.value = full;
+      } else if (target === "meet") {
+        if (cgMeetPlaceEl) { cgMeetPlaceEl.value = full || cgMeetPlaceEl.value; if (road) cgMeetPlaceEl.dataset.mapAddr = road; else delete cgMeetPlaceEl.dataset.mapAddr; }
       } else {
         if (cgDeliveryRegionEl) { cgDeliveryRegionEl.value = full || cgDeliveryRegionEl.value; if (road) cgDeliveryRegionEl.dataset.mapAddr = road; else delete cgDeliveryRegionEl.dataset.mapAddr; }
       }
@@ -9665,23 +9681,32 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       else if (target === "paper" && cgAddr2El) { try { cgAddr2El.focus(); } catch (e) {} }
       else { const inp = (CG_ADDR_TARGETS[target] || CG_ADDR_TARGETS.hope).input(); if (inp) { try { inp.focus(); inp.scrollIntoView({ block: "center" }); } catch (e) {} } }
     }
+    let cgAddrLayerQuery = "";
+    let cgAddrLayerBuiltQuery = null;
     function cgBuildAddrLayer() {
       const body = document.getElementById("cgAddrLayerBody");
       if (!body || !(window.daum && window.daum.Postcode)) return;
       // 주소를 고르면 카카오 위젯이 iframe을 스스로 지우므로, 비어 있을 때마다 새로 embed 한다.
-      if (body.children.length > 0) return;
+      // 입력칸에 이미 주소·건물명을 쳐 두었으면 embed의 q(defaultQuery)로 검색창에 자동 전달한다.
+      if (body.children.length > 0 && cgAddrLayerBuiltQuery === cgAddrLayerQuery) return;
       body.innerHTML = "";
-      new window.daum.Postcode({
+      cgAddrLayerBuiltQuery = cgAddrLayerQuery;
+      const postcode = new window.daum.Postcode({
         oncomplete: function (data) { cgHideAddrLayer(); cgApplyAddrResult(data, cgAddrLayerTarget); },
         width: "100%",
         height: "100%"
-      }).embed(body);
+      });
+      if (cgAddrLayerQuery) postcode.embed(body, { q: cgAddrLayerQuery }); else postcode.embed(body);
     }
     function cgOpenAddrLayer(target) {
       const t = CG_ADDR_TARGETS[target] ? target : "hope";
       cgAddrLayerTarget = t;
       const cfg = CG_ADDR_TARGETS[t];
       cgAddrLayerReturnFocus = document.activeElement;
+      const inp0 = cfg.input();
+      let q0 = inp0 ? String(inp0.value || "").trim() : "";
+      if (t === "paper" && /^[0-9-]+$/.test(q0)) q0 = "";
+      cgAddrLayerQuery = q0;
       const titleEl = document.getElementById("cgAddrLayerTitle");
       if (titleEl) titleEl.textContent = cfg.title;
       cgAddrNotice(t, "loading");
@@ -9702,7 +9727,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
       });
     }
-    function cgSyncMapLinks(custAddr, hopeAddr) {
+    function cgSyncMapLinks(custAddr, hopeAddr, meetAddr) {
       const setLink = (id, href) => {
         const a = document.getElementById(id);
         if (!a) return;
@@ -9725,11 +9750,20 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         setLink("cgHopeMapNaver", "https://map.naver.com/p/search/" + enc);
         setLink("cgHopeMapTmap", "tmap://search?name=" + enc);
       }
+      const meetBox = document.getElementById("cgMeetMapLinks");
+      if (meetBox) meetBox.hidden = !meetAddr;
+      if (meetAddr) {
+        const enc = encodeURIComponent(meetAddr);
+        setLink("cgMeetMapKakao", "https://map.kakao.com/link/search/" + enc);
+        setLink("cgMeetMapNaver", "https://map.naver.com/p/search/" + enc);
+        setLink("cgMeetMapTmap", "tmap://search?name=" + enc);
+      }
     }
     const cgCustAddrBtnEl = document.getElementById("cgCustAddrBtn");
     if (cgCustAddrBtnEl) cgCustAddrBtnEl.addEventListener("click", () => cgOpenAddrLayer("cust"));
     const cgHopeAddrBtnEl = document.getElementById("cgHopeAddrBtn");
     if (cgHopeAddrBtnEl) cgHopeAddrBtnEl.addEventListener("click", () => cgOpenAddrLayer("hope"));
+    if (cgMeetAddrBtnEl) cgMeetAddrBtnEl.addEventListener("click", () => cgOpenAddrLayer("meet"));
     const cgAddrSearchBtnEl = document.getElementById("cgAddrSearchBtn");
     if (cgAddrSearchBtnEl) cgAddrSearchBtnEl.addEventListener("click", () => cgOpenAddrLayer("paper"));
     const cgAddrLayerEl = document.getElementById("cgAddrLayer");
