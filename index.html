@@ -3281,6 +3281,123 @@
     .cg-status-reg-msg[hidden] { display: none; }
     .cg-status-reg-msg.is-err { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
 
+    /* ── 카고수 v24: 4단계 정리(연락처·유형 → 금액 확인 → 동의 → 접수·결제) · 원클릭 자동 접수(Google Sheets + Apps Script) ── */
+    .cg-apply-steps .cg-apply-step { font-size: 10.5px; padding: 8px 2px; }
+    .cg-est-sendline { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid #BBF7D0; background: #F0FDF4; font-size: 12px; font-weight: 600; line-height: 1.5; color: #166534; word-break: keep-all; }
+    .cg-est-sendline strong { color: #15803D; }
+    .cg-est-editlink { margin-top: 8px; font-size: 12px; font-weight: 700; }
+    .cg-est-editlink a { color: #1D4ED8; text-decoration: none; }
+    .cg-submit-box { margin-top: 10px; padding: 14px 12px 13px; border-radius: 14px; border: 1.5px solid #2563EB; background: linear-gradient(180deg, rgba(37,99,235,0.10), #FFFFFF 70%); box-shadow: 0 6px 18px rgba(37,99,235,0.10); }
+    .cg-submit-box[hidden] { display: none; }
+    .cg-submit-title { font-size: 13px; font-weight: 800; color: #1D4ED8; margin-bottom: 8px; }
+    .cg-submit-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 54px; border: 1px solid #1D4ED8; border-radius: 13px; background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 6px 16px rgba(37,99,235,0.28); }
+    .cg-submit-btn:active { transform: scale(0.985); }
+    .cg-submit-btn[disabled] { opacity: 0.65; cursor: default; }
+    .cg-submit-note { margin-top: 8px; font-size: 11px; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .cg-submit-msg { margin-top: 8px; padding: 9px 10px; border-radius: 10px; border: 1px solid #FCD34D; background: #FFFBEB; color: #92400E; font-size: 12px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+    .cg-submit-msg.is-err { border-color: #FECACA; background: #FEF2F2; color: #B91C1C; }
+    .cg-submit-msg.is-ok { border-color: #86EFAC; background: #F0FDF4; color: #166534; }
+    .cg-submit-msg[hidden] { display: none; }
+    .cg-done-card { margin-top: 10px; padding: 16px 13px 14px; border-radius: 16px; border: 1.5px solid #22C55E; background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 58%); box-shadow: 0 8px 20px rgba(22,163,74,0.14); }
+    .cg-done-card[hidden] { display: none; }
+    .cg-done-head { text-align: center; }
+    .cg-done-check { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #16A34A; color: #FFFFFF; font-size: 22px; font-weight: 900; line-height: 1; box-shadow: 0 4px 10px rgba(22,163,74,0.30); }
+    .cg-done-title { margin-top: 0; font-size: 20px; font-weight: 900; color: #166534; letter-spacing: -0.02em; }
+    .cg-done-no { margin-top: 4px; display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border-radius: 11px; background: #FFFFFF; border: 1px solid #86EFAC; }
+    .cg-done-no span { font-size: 11px; font-weight: 700; color: #15803D; }
+    .cg-done-no strong { font-family: "Barlow Condensed", "Pretendard", sans-serif; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; color: #1D4ED8; line-height: 1.1; }
+    .cg-done-meta { margin-top: 7px; text-align: center; font-size: 12px; color: #475569; font-weight: 600; line-height: 1.5; }
+    .cg-done-pay { margin-top: 11px; padding: 11px 11px 10px; border-radius: 12px; border: 1px solid #DBEAFE; background: #F8FAFC; font-size: 12px; line-height: 1.6; color: #334155; word-break: keep-all; }
+    .cg-done-pay strong { color: #1D4ED8; }
+    .cg-done-pay .cg-done-acct { display: block; margin: 4px 0 2px; padding: 8px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid #86EFAC; color: #166534; font-weight: 800; font-size: 13px; }
+    .cg-done-pay a.cg-done-payapp { display: block; margin-top: 7px; text-align: center; padding: 11px 10px; border-radius: 11px; background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; font-weight: 800; font-size: 13px; text-decoration: none; }
+    .cg-done-pay small { display: block; margin-top: 6px; font-size: 10.8px; line-height: 1.55; color: #64748B; }
+    .cg-done-actions { margin-top: 12px; display: grid; gap: 6px; }
+    .cg-done-status-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid #2563EB; background: #FFFFFF; color: #1D4ED8; font-size: 14px; font-weight: 800; text-decoration: none; }
+    .cg-done-status-btn:active { background: #EFF6FF; }
+    .cg-done-again { min-height: 40px; border-radius: 11px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cg-fallback { margin-top: 10px; padding: 0 12px; border-radius: 12px; border: 1px dashed #CBD5E1; background: #F8FAFC; }
+    .cg-fallback[hidden] { display: none; }
+    .cg-fallback > summary { padding: 11px 0; font-size: 12px; font-weight: 800; color: #475569; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cg-fallback > summary::-webkit-details-marker { display: none; }
+    .cg-fallback > summary::after { content: "▾"; font-size: 11px; color: #94A3B8; }
+    .cg-fallback[open] > summary::after { content: "▴"; }
+    .cg-fallback-body { padding: 2px 0 12px; }
+    .cg-fallback-note { margin: 0 0 8px; font-size: 11.5px; line-height: 1.55; color: #64748B; word-break: keep-all; }
+    .cg-status-refresh { margin-left: 6px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; border: 1px solid #BFDBFE; background: #FFFFFF; color: #1D4ED8; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+    .cg-status-refresh[hidden] { display: none; }
+    .cg-status-tag.live { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
+    .cg-status-loading { padding: 18px 10px; border-radius: 12px; border: 1px dashed #93C5FD; background: #EFF6FF; text-align: center; font-size: 12.5px; font-weight: 700; color: #1D4ED8; }
+
+    /* ── 카고수 v24.1: ⑧ 접수 현황 — 고객 본인 조회 전용 / 운영자 전체 보드(PIN) 분리 ── */
+    .cg-status-badge.st-cancel { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
+    .cg-lookup-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+    .cg-lookup-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: #DBEAFE; border: 1px solid #93C5FD; font-size: 18px; line-height: 1; }
+    .cg-lookup-head strong { display: block; font-size: 15px; font-weight: 900; color: #1E3A8A; letter-spacing: -0.01em; }
+    .cg-lookup-head small { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: #64748B; }
+    .cg-lookup-field { margin-top: 9px; }
+    .cg-lookup-field label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; color: #334155; }
+    .cg-lookup-field input { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 11px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 15px; font-weight: 600; }
+    .cg-lookup-field input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+    .cg-lookup-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 12px; padding: 0 14px; border-radius: 12px; border: 1px solid #1D4ED8; background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 5px 14px rgba(37,99,235,0.24); }
+    .cg-lookup-btn:active { transform: scale(0.985); }
+    .cg-lookup-btn[disabled] { opacity: 0.65; cursor: default; }
+    .cg-lookup-msg { margin-top: 9px; padding: 9px 11px; border-radius: 10px; border: 1px solid #FECACA; background: #FEF2F2; color: #B91C1C; font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .cg-lookup-msg.is-ok { border-color: #86EFAC; background: #F0FDF4; color: #166534; }
+    .cg-lookup-msg[hidden] { display: none; }
+    .cg-lookup-note { margin-top: 9px; font-size: 11px; line-height: 1.55; color: #64748B; word-break: keep-all; }
+    .cg-lookup-result { margin-top: 12px; padding: 13px 12px 12px; border-radius: 14px; border: 1.5px solid #2563EB; background: #FFFFFF; box-shadow: 0 6px 18px rgba(37,99,235,0.12); }
+    .cg-lookup-result[hidden] { display: none; }
+    .cg-lookup-result-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cg-lookup-label { display: block; font-size: 10.5px; font-weight: 700; color: #64748B; margin-bottom: 1px; }
+    .cg-lookup-no { font-family: "Barlow Condensed", "Pretendard", sans-serif; font-size: 21px; font-weight: 900; letter-spacing: 0.04em; color: #1D4ED8; line-height: 1.1; }
+    .cg-lookup-meta { display: grid; gap: 5px; padding: 9px 10px; border-radius: 11px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+    .cg-lookup-meta-row { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; word-break: keep-all; }
+    .cg-lookup-meta-row span { flex: none; width: 44px; font-size: 11.5px; font-weight: 700; color: #64748B; }
+    .cg-lookup-meta-row strong { flex: 1 1 auto; min-width: 0; font-weight: 800; color: #111827; }
+    .cg-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 13px 0 2px; }
+    .cg-step { position: relative; text-align: center; min-width: 0; }
+    .cg-step::before { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 3px; background: #E2E8F0; }
+    .cg-step:first-child::before { display: none; }
+    .cg-step.is-done::before, .cg-step.is-current::before { background: #2563EB; }
+    .cg-step-dot { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 2px solid #CBD5E1; color: #94A3B8; font-size: 11px; font-weight: 900; line-height: 1; }
+    .cg-step.is-done .cg-step-dot { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+    .cg-step.is-current .cg-step-dot { background: #FFFFFF; border-color: #2563EB; color: #1D4ED8; box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
+    .cg-step-label { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; color: #94A3B8; white-space: nowrap; letter-spacing: -0.04em; }
+    .cg-step.is-done .cg-step-label, .cg-step.is-current .cg-step-label { color: #1D4ED8; font-weight: 900; }
+    .cg-lookup-cancel { margin-top: 11px; padding: 9px 10px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 12px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .cg-lookup-memo { margin-top: 10px; padding: 9px 10px; border-radius: 10px; border: 1px dashed #93C5FD; background: #EFF6FF; font-size: 12px; line-height: 1.55; color: #1E3A8A; word-break: keep-all; }
+    .cg-lookup-memo strong { display: block; font-size: 11px; color: #2563EB; margin-bottom: 2px; }
+    .cg-lookup-updated { margin-top: 8px; text-align: right; font-size: 10.5px; font-weight: 600; color: #94A3B8; }
+    .cg-admin-entry { margin-top: 14px; text-align: center; }
+    .cg-admin-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #64748B; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .cg-admin-toggle[hidden] { display: none; }
+    .cg-admin-gate { margin-top: 10px; }
+    .cg-admin-gate[hidden] { display: none; }
+    .cg-admin-gate-title { font-size: 14px; font-weight: 900; color: #1E3A8A; margin-bottom: 4px; }
+    .cg-admin-gate-desc { margin: 0 0 8px; font-size: 11.5px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+    .cg-admin-gate-row { display: flex; gap: 6px; }
+    .cg-admin-gate-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 11px; border-radius: 11px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 14px; }
+    .cg-admin-gate-row input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+    .cg-admin-login-btn { flex: none; min-width: 76px; min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid #1D4ED8; background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .cg-admin-login-btn[disabled] { opacity: 0.65; cursor: default; }
+    .cg-admin-cancel { margin-top: 8px; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #475569; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .cg-admin-board { margin-top: 10px; }
+    .cg-admin-board[hidden] { display: none; }
+    .cg-admin-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .cg-admin-board-title { font-size: 14px; font-weight: 900; color: #1E3A8A; }
+    .cg-admin-logout { flex: none; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #FCA5A5; background: #FEF2F2; color: #B91C1C; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .cg-admin-ops { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E2E8F0; }
+    .cg-admin-ops select { flex: 1 1 92px; min-width: 0; min-height: 34px; padding: 0 6px; border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 11.5px; font-weight: 700; }
+    .cg-admin-ops label { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: #475569; white-space: nowrap; }
+    .cg-admin-ops input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: #2563EB; }
+    .cg-admin-apply { flex: none; min-height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid #1D4ED8; background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .cg-admin-apply[disabled] { opacity: 0.6; cursor: default; }
+    .cg-admin-toast { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid #86EFAC; background: #F0FDF4; color: #166534; font-size: 11.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .cg-admin-toast.is-err { border-color: #FECACA; background: #FEF2F2; color: #B91C1C; }
+    .cg-admin-toast[hidden] { display: none; }
+    .cg-status-actions[hidden] { display: none; }
+
 
     /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 메뉴 폭 맞춤 · 계약 흐름 안내 · 계산기 추가 시간 그리드 ── */
     .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 10.2px; letter-spacing: -0.055em; }
@@ -3778,8 +3895,9 @@
       <div class="cg-contract-note" id="cgContractFlowNote">선택하신 내용으로 <strong>계약서 PDF를 발송(이메일·카카오톡)</strong>해 드리며, <strong>내용 확인(OK)과 결제</strong>가 모두 완료되면 <strong>최종 계약이 확정</strong>되고 <strong>⑧접수현황</strong>에서 본인 전화번호로 조회하실 수 있습니다.</div>
 
       <div class="cg-wrap">
-        <div class="cg-ticket" id="cgStep1"><span class="cg-ticket-no">①</span><div><strong>서비스 선택 · 예상 비용 계산</strong><span class="t-sub">서비스를 고르시면 예상 비용이 바로 계산됩니다</span></div></div>
-<div class="cg-block cg-course-block" id="cgPlanBlock" aria-label="서비스 선택 계산기">
+        <!-- ── STEP 1: 서비스 선택 · 예상 비용 계산 ───────────────────── -->
+        <div class="cg-ticket" id="cgStep0"><span class="cg-ticket-no">①</span><div><strong>서비스 선택 · 예상 비용 계산</strong><span class="t-sub">서비스를 고르시면 예상 비용이 바로 계산됩니다</span></div></div>
+        <div class="cg-block cg-course-block" id="cgPlanBlock" aria-label="서비스 선택 계산기">
           <div class="cg-label">1. 서비스 선택 (VAT 포함 · 전액 일시불)</div>
           <div class="cg-plan-opts" id="cgPlans"></div>
           <div class="cg-combo-row" id="cgComboWrap" hidden>
@@ -3805,14 +3923,57 @@
           <div class="cg-cal-note">※ 종이 인쇄본 우체국 등기 발송(+20,000원 · 발송비 포함)은 아래 <strong>자료 수령 방법</strong>에서 추가하실 수 있습니다. 자세한 요금은 <a href="#cargosuPricing">⑤가격 메뉴</a>를 확인해 주세요.</div>
         </div>
 
-        <div class="cg-ticket" id="cgStep2Info"><span class="cg-ticket-no">②</span><div><strong>기본 정보 입력 · 접수</strong><span class="t-sub">고객 유형·차량·연락처 → 면허·구매자금·용도·미팅 장소까지 차례대로 입력해 주세요</span></div></div>
-        <div class="cg-block sy-anchor" id="cgApplyBlock" style="margin-top:14px;">
-          <div class="cg-label">2. 고객 유형별 맞춤 신청서 (차량 · 명의 · 세금계산서 · 감면 · 탁송·등록) · 연락처 · 자료 수령 방법</div>
+        <!-- ── STEP 2: 기본 정보 입력·접수 ─────────────────────────── -->
+        <div class="cg-ticket" id="cgStep1"><span class="cg-ticket-no">②</span><div><strong>기본 정보 입력 · 접수</strong><span class="t-sub">성함·연락처 → 고객 유형 → 면허·구매자금·용도·미팅 장소까지 입력해 주세요</span></div></div>
 
+        <div class="cg-block" id="cgContactBlock">
+          <div class="cg-label">2-1. 연락처 — 성함 · 회신받을 연락처 · 이메일 · 카카오톡 ID</div>
+          <div class="inq-fields" style="margin-top:6px;">
+            <div class="inq-field">
+              <label for="cgName">신청자 성함</label>
+              <input id="cgName" type="text" placeholder="예: 홍길동" />
+            </div>
+            <div class="inq-field">
+              <label for="cgPhone">회신받을 연락처 (전화/문자)</label>
+              <input id="cgPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" />
+            </div>
+            <div class="inq-field">
+              <label for="cgKakao">카카오톡 ID (선택 · 카톡으로 받으실 때)</label>
+              <input id="cgKakao" type="text" placeholder="예: kakaoid" autocomplete="off" autocapitalize="none" />
+            </div>
+            <div class="inq-field">
+              <label for="cgEmailId">회신받을 이메일 (도메인 선택 · 직접입력)</label>
+              <div class="email-picker">
+                <input id="cgEmailId" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="이메일 아이디" />
+                <span class="email-at" aria-hidden="true">@</span>
+                <select id="cgEmailDomainSel" aria-label="카고수 이메일 도메인 선택">
+                  <option value="">도메인 선택</option>
+                  <option value="naver.com">naver.com</option>
+                  <option value="gmail.com">gmail.com</option>
+                  <option value="hanmail.net">hanmail.net</option>
+                  <option value="daum.net">daum.net</option>
+                  <option value="kakao.com">kakao.com</option>
+                  <option value="nate.com">nate.com</option>
+                  <option value="icloud.com">icloud.com</option>
+                  <option value="outlook.com">outlook.com</option>
+                  <option value="yahoo.com">yahoo.com</option>
+                  <option value="__custom__">직접입력</option>
+                </select>
+              </div>
+              <div class="email-custom-wrap" id="cgEmailCustomWrap">
+                <input id="cgEmailDomainCustom" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="도메인 직접입력 (예: company.co.kr)" />
+              </div>
+              <div class="email-preview" id="cgEmailPreview" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cg-block sy-anchor" id="cgApplyBlock">
+          <div class="cg-label">2-2. 고객 유형 — 내 상황에 맞춰 고르세요 (30초)</div>
           <div class="cg-type-card" id="cgTypeCard" aria-label="고객 유형별 스마트 맞춤 신청서">
             <div class="cg-type-head">
               <div class="cg-type-title">내 상황에 맞춰 고르세요 <em>(30초)</em></div>
-              <div class="cg-type-sub">3가지만 누르시면 <strong>질문칸 · 제공 자료 · 신청 문구</strong>가 고객님께 맞춰 바로 바뀝니다.</div>
+              <div class="cg-type-sub">3가지만 누르시면 <strong>질문칸 · 제공 자료 · 접수 내용</strong>가 고객님께 맞춰 바로 바뀝니다.</div>
             </div>
 
             <div class="cg-type-step">
@@ -3841,8 +4002,10 @@
                 <div class="cg-sub" id="cgSub">
                   <div class="cg-sub-card">
                     <div class="cg-sub-head"><span class="cg-sub-no">1</span>차량 선택</div>
-                    <div class="cg-sub-label">차량 구분</div>
-                    <div class="cg-sub-chips" id="cgVehClass" role="radiogroup" aria-label="차량 구분"></div>
+                    <div class="cg-sub-label">차종 구분 (경차·승용·승합·화물·SUV·전기차)</div>
+                    <div class="cg-sub-chips" id="cgBodyTypes" role="group" aria-label="차종 구분"></div>
+                    <div class="cg-sub-label">생산 구분 (국산·수입·전기차)</div>
+                    <div class="cg-sub-chips" id="cgVehClass" role="radiogroup" aria-label="생산 구분"></div>
                     <div class="cg-field">
                       <label for="cgVehMaker">제조사</label>
                       <select id="cgVehMaker" aria-label="제조사 선택"></select>
@@ -3913,90 +4076,6 @@
                     <div class="cg-sub-note">※ 카드·간편결제·실시간 계좌이체(페이앱)는 페이앱 결제 내역·매출전표로 증빙되며 세금계산서와 중복 발행되지 않습니다.</div>
                   </div>
 
-                  <div class="cg-sub-card">
-                    <div class="cg-sub-head"><span class="cg-sub-no">4</span>취득세 감면 대상 <small>(복수 선택 가능)</small></div>
-                    <div class="cg-sub-chips" id="cgTaxChips" role="group" aria-label="취득세 감면 대상"></div>
-                    <div class="cg-sub-sub" id="cgTaxDisabledWrap" hidden>
-                      <div class="cg-sub-label" style="margin-top:0;">장애등급별 — 해당 기준 <small>(선택)</small></div>
-                      <div class="cg-sub-chips" id="cgTaxDisabilityChips" role="radiogroup" aria-label="장애등급 기준"></div>
-                      <div class="cg-field" id="cgTaxDisabilityCustomWrap" hidden>
-                        <label for="cgTaxDisabilityCustom">장애등급 직접 입력</label>
-                        <input id="cgTaxDisabilityCustom" type="text" maxlength="40" placeholder="예: 중증 · 1급" autocomplete="off" />
-                      </div>
-                    </div>
-                    <div class="cg-sub-sub" id="cgTaxVeteranWrap" hidden>
-                      <div class="cg-sub-label" style="margin-top:0;">국가유공자 — 해당 기준 <small>(선택)</small></div>
-                      <div class="cg-sub-chips" id="cgTaxVeteranChips" role="radiogroup" aria-label="국가유공자 기준"></div>
-                      <div class="cg-field" id="cgTaxVeteranCustomWrap" hidden>
-                        <label for="cgTaxVeteranCustom">국가유공자 기준 직접 입력</label>
-                        <input id="cgTaxVeteranCustom" type="text" maxlength="40" placeholder="예: 참전유공자 · 보훈 가족" autocomplete="off" />
-                      </div>
-                    </div>
-                    <div class="cg-sub-note">※ 감면 적용 여부는 차종·배기량·등록 시점·지자체 기준에 따라 최종 확인해 드립니다.</div>
-                  </div>
-
-                  <div class="cg-sub-card">
-                    <div class="cg-sub-head"><span class="cg-sub-no">5</span>탁송지 · 등록지</div>
-                    <div class="cg-field" style="margin-top:0;">
-                      <label for="cgDeliverRegion">탁송지 (차량 받는 곳) — 시·도</label>
-                      <select id="cgDeliverRegion">
-                        <option value="">선택</option>
-                        <option value="서울">서울</option>
-                        <option value="경기">경기</option>
-                        <option value="인천">인천</option>
-                        <option value="부산">부산</option>
-                        <option value="대구">대구</option>
-                        <option value="광주">광주</option>
-                        <option value="대전">대전</option>
-                        <option value="울산">울산</option>
-                        <option value="세종">세종</option>
-                        <option value="강원">강원</option>
-                        <option value="충북">충북</option>
-                        <option value="충남">충남</option>
-                        <option value="전북">전북</option>
-                        <option value="전남">전남</option>
-                        <option value="경북">경북</option>
-                        <option value="경남">경남</option>
-                        <option value="제주">제주</option>
-                      </select>
-                    </div>
-                    <div class="cg-field">
-                      <label for="cgDeliverDetail">탁송지 시·군·구 <small>(선택)</small></label>
-                      <input id="cgDeliverDetail" type="text" maxlength="40" placeholder="예: 부천시 원미구" autocomplete="off" />
-                    </div>
-                    <div class="cg-sub-label">등록지 (차량 등록 지역)</div>
-                    <label class="cg-sub-check" for="cgRegSame">
-                      <input type="checkbox" id="cgRegSame" checked />
-                      <span>탁송지와 동일</span>
-                    </label>
-                    <div class="cg-sub-sub" id="cgRegWrap" hidden>
-                      <div class="cg-field" style="margin-top:0;">
-                        <label for="cgRegRegionSub">등록지 시·도</label>
-                        <select id="cgRegRegionSub">
-                          <option value="">선택</option>
-                          <option value="서울">서울</option>
-                          <option value="경기">경기</option>
-                          <option value="인천">인천</option>
-                          <option value="부산">부산</option>
-                          <option value="대구">대구</option>
-                          <option value="광주">광주</option>
-                          <option value="대전">대전</option>
-                          <option value="울산">울산</option>
-                          <option value="세종">세종</option>
-                          <option value="강원">강원</option>
-                          <option value="충북">충북</option>
-                          <option value="충남">충남</option>
-                          <option value="전북">전북</option>
-                          <option value="전남">전남</option>
-                          <option value="경북">경북</option>
-                          <option value="경남">경남</option>
-                          <option value="제주">제주</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="cg-sub-note">※ 지역별 공채할인율·탁송료 계산에 반영됩니다.</div>
-                  </div>
-
                   <div class="cg-field" style="margin-top:2px;">
                     <label for="cgTyWhen">희망 출고 시기 <small>(선택)</small></label>
                     <input id="cgTyWhen" type="text" maxlength="40" placeholder="예: 2027년 2월 / 가능하면 빨리" autocomplete="off" />
@@ -4053,100 +4132,17 @@
               <ul class="cg-type-give-list" id="cgTypeGiveList"></ul>
             </div>
           </div>
-
-          <div class="inq-fields" style="margin-top:6px;">
-            <div class="inq-field">
-              <label for="cgName">신청자 성함</label>
-              <input id="cgName" type="text" placeholder="예: 홍길동" />
-            </div>
-            <div class="inq-field">
-              <label for="cgPhone">회신받을 연락처 (전화/문자)</label>
-              <input id="cgPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" />
-            </div>
-            <div class="inq-field">
-              <label for="cgKakao">카카오톡 ID (선택 · 카톡으로 받으실 때)</label>
-              <input id="cgKakao" type="text" placeholder="예: kakaoid" autocomplete="off" autocapitalize="none" />
-            </div>
-            <div class="inq-field">
-              <label for="cgEmailId">회신받을 이메일 (도메인 선택 · 직접입력)</label>
-              <div class="email-picker">
-                <input id="cgEmailId" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="이메일 아이디" />
-                <span class="email-at" aria-hidden="true">@</span>
-                <select id="cgEmailDomainSel" aria-label="카고수 이메일 도메인 선택">
-                  <option value="">도메인 선택</option>
-                  <option value="naver.com">naver.com</option>
-                  <option value="gmail.com">gmail.com</option>
-                  <option value="hanmail.net">hanmail.net</option>
-                  <option value="daum.net">daum.net</option>
-                  <option value="kakao.com">kakao.com</option>
-                  <option value="nate.com">nate.com</option>
-                  <option value="icloud.com">icloud.com</option>
-                  <option value="outlook.com">outlook.com</option>
-                  <option value="yahoo.com">yahoo.com</option>
-                  <option value="__custom__">직접입력</option>
-                </select>
-              </div>
-              <div class="email-custom-wrap" id="cgEmailCustomWrap">
-                <input id="cgEmailDomainCustom" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="도메인 직접입력 (예: company.co.kr)" />
-              </div>
-              <div class="email-preview" id="cgEmailPreview" aria-live="polite"></div>
-            </div>
-          </div>
-          <div class="cg-receipt" id="cgReceipt" aria-label="자료 수령 방법">
-            <div class="cg-receipt-title">자료 수령 방법</div>
-            <div class="cg-receipt-default" id="cgReceiptDefault">
-              <span>📄 자료 발송: <strong>PDF 이메일·카톡 영업일 접수분 당일 발송</strong> <em>(기본 무료)</em>
-                <small>영업일(09:00~18:00) 접수분은 당일 발송, 영업시간 외·주말 접수분은 다음 영업일 순차 발송됩니다. 입력하신 이메일(또는 아래 카카오톡 ID)로 PDF 파일을 보내드립니다. 종이 인쇄본을 원하시면 아래를 선택해 주세요. (우체국 등기 · 발송비 포함 · 도서산간 추가금 없음 · 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 2~3일 추가 · 요금은 ⑤가격 메뉴 참고)</small></span>
-            </div>
-            <label class="cg-check cg-receipt-paper" for="cgPaperOpt">
-              <input type="checkbox" id="cgPaperOpt" />
-              <span><strong>종이 인쇄본 우체국 등기 발송 추가 (발송비 포함 · VAT 포함 · 전국 동일 · 도서산간 추가금 없음 · 요금은 ⑤가격 메뉴 참고)</strong>
-                <span class="cg-receipt-sub">PDF 먼저 발송 후, 종이 인쇄본 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일 추가 소요 · 현장 동행 시 현장 직접 전달(무료) · 인쇄·발송 착수 후 취소 시 실비 제외</span></span>
-            </label>
-            <div class="cg-addr" id="cgAddrBox" hidden>
-              <div>
-                <label for="cgZip">우편번호</label>
-                <div class="cg-addr-zip-line">
-                  <input id="cgZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="예: 14545" />
-                  <button type="button" class="cg-addr-search" id="cgAddrSearchBtn">주소 검색</button>
-                </div>
-              </div>
-              <div>
-                <label for="cgAddr1">기본 주소</label>
-                <input id="cgAddr1" type="text" autocomplete="street-address" placeholder="예: 경기도 부천시 길주로 000" />
-              </div>
-              <div class="cg-addr-grid">
-                <div>
-                  <label for="cgAddr2">상세 주소</label>
-                  <input id="cgAddr2" type="text" placeholder="예: 101동 1203호" />
-                </div>
-                <div>
-                  <label for="cgReceiver">수령인(선택)</label>
-                  <input id="cgReceiver" type="text" placeholder="미입력 시 신청자 성함" />
-                </div>
-              </div>
-              <div class="cg-addr-note" id="cgAddrNote">※ 종이 인쇄본 우체국 등기 발송 (발송비 포함 · 도서산간 추가금 없음 · 내륙 1~2영업일 · 제주 2~3영업일 · 도서지역 2~3일 추가 · 요금은 ⑤가격 메뉴 참고) · 현장 동행 시 현장 직접 전달(무료) · 인쇄·발송 착수 후 취소 시 실비 제외</div>
-            </div>
-          </div>
-          <div class="attach-box">
-            <div class="attach-head">
-              <span class="attach-title">사진 · 문서 첨부 (선택)</span>
-              <label class="attach-btn">+ 파일 선택<input type="file" id="cgFileInput" multiple accept="image/*,.pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" /></label>
-            </div>
-            <div class="attach-list" id="cgFileList"></div>
-            <div class="attach-note">현장·차량 사진, 견적서·계약서 초안 등을 선택하면 아래 신청 문구에 첨부 목록이 자동 표시됩니다. *(전송 시 문자·이메일에 해당 파일을 함께 첨부해 보내 주세요.)*</div>
-          </div>
         </div>
 
-        <div class="cg-block">
-          <div class="cg-label">3. 운전 면허 · 구매자금 · 현재 차량</div>
+        <div class="cg-block" id="cgBaseCondBlock">
+          <div class="cg-label">2-3. 운전 면허 · 구매자금 · 보유 차량</div>
 
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">3-1. 운전 자격 기준 (본인 면허 · 도로교통법 시행규칙 별표 18)</div>
+          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">1-3-1. 운전 자격 기준 (본인 면허 · 도로교통법 시행규칙 별표 18)</div>
           <div class="cg-opts" id="cgLicenses"></div>
           <div class="cg-cal-note" id="cgLicenseInfo" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--line);"></div>
           <div class="cg-warn" id="cgLicenseWarn" style="margin-top:6px;"></div>
 
-          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">3-2. 자동차 구매자금 방식</div>
+          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">1-3-2. 자동차 구매자금 방식</div>
           <div class="cg-opts" id="cgFunds"></div>
           <div class="cg-inputs" style="margin-top:8px;">
             <div class="cg-field" id="cgCashWrap" style="display:none;">
@@ -4173,16 +4169,11 @@
           <div class="cg-warn" id="cgOldCarWarn">
             ※ 중고차 매각 알선은 자동차매매업 등록 영역이라 대행하지 않습니다. 매매상사·주요 중고차 플랫폼 등으로 직접 처분하시도록 일정 조율·절차 안내만 도와드립니다.
           </div>
-          <details class="cg-fold" id="cgOptionalFold">
-            <summary class="cg-fold-head">
-              <span class="cg-fold-title">➕ 선택 추가 안내 (중고차·보험·세금 감면·탁송/등록)</span>
-              <span class="cg-fold-meta">
-                <span class="cg-fold-badge">필요할 때만 눌러 펼치기</span>
-                <span class="cg-fold-count" id="cgFoldCount" hidden></span>
-              </span>
-            </summary>
-            <div class="cg-fold-body">
-              <div class="cg-checks" style="margin-top:10px;">
+        </div>
+
+        <div class="cg-block" id="cgUsedCarBlock">
+          <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">1-3-3. 보유 차량 상세 · 등록원부 확인 (선택)</div>
+          <div class="cg-checks">
                 <label class="cg-check"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
                 <div class="cg-usedcar" id="cgUsedCarBox" style="display:none;">
                   <div class="cg-usedcar-row">
@@ -4216,13 +4207,95 @@
                   </div>
                   <div class="cg-usedcar-note">※ 공개 시세·기본 정보 참고용이며, 입력하신 정보는 상담 외 용도로 사용하지 않습니다.</div>
                 </div>
+          </div>
+        </div>
+
+        <div class="cg-block">
+          <div class="cg-label">2-4. 자동차 용도 · 유지비 계산용 주행 정보</div>
+          <div class="cg-opts" id="cgUsages"></div>
+          <div class="cg-inputs" style="margin-top:8px;">
+            <div class="cg-field" id="cgCommuteWrap">
+              <label for="cgCommuteKm">평일 출퇴근 왕복 거리 (집↔회사, km)</label>
+              <input id="cgCommuteKm" type="number" min="0" max="500" step="1" placeholder="예: 30" value="30" />
+            </div>
+            <div class="cg-field" id="cgWeekendFreqWrap">
+              <label for="cgWeekendFreq">주말 여행 빈도 (월 기준)</label>
+              <select id="cgWeekendFreq">
+                <option value="0">월 0회 (여행 없음)</option>
+                <option value="1">월 1회</option>
+                <option value="2" selected>월 2회</option>
+                <option value="3">월 3회</option>
+                <option value="4">월 4회 (매주 1회 기준)</option>
+              </select>
+            </div>
+            <div class="cg-field" id="cgWeekendDistWrap">
+              <label for="cgWeekendDist">주말 여행 1회 평균 왕복 거리 (10~1,000km)</label>
+              <select id="cgWeekendDist">
+                <option value="10">10km 이내</option>
+                <option value="30">30km 이내</option>
+                <option value="50">50km 이내</option>
+                <option value="100">100km 이내</option>
+                <option value="200">200km 이내</option>
+                <option value="300" selected>300km 이내</option>
+                <option value="400">400km 이내</option>
+                <option value="500">500km 이내</option>
+                <option value="700">700km 이내</option>
+                <option value="1000">1,000km 이내</option>
+              </select>
+            </div>
+          </div>
+          <div class="cg-cal-note" style="margin-top:8px;">
+            ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
+          </div>
+        </div>
+
+        <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
+          <div class="cg-label">2-5. 동행 미팅 장소 · 일정 안내 (현장 동행 시)</div>
+          <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
+            <label class="cg-meet-opt on" for="cgMeetHome">
+              <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
+              <span>집 주소(수령지)와 동일</span>
+            </label>
+            <label class="cg-meet-opt" for="cgMeetCustom">
+              <input type="radio" name="cgMeetMode" id="cgMeetCustom" value="custom" />
+              <span>별도 장소 입력 (특정 지점·시승센터·역 등)</span>
+            </label>
+            <label class="cg-meet-opt" for="cgMeetLater">
+              <input type="radio" name="cgMeetMode" id="cgMeetLater" value="later" />
+              <span>협의 후 결정</span>
+            </label>
+          </div>
+          <div class="cg-meet-field" id="cgMeetField" hidden>
+            <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
+            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
+          </div>
+            <div class="cg-flow-sub" aria-label="동행 일정·영업소 안내">
+              <div class="cg-flow-title">동행 일정·영업소 안내 (현장 동행)</div>
+              <ul class="cg-flow-list cg-flow-bullets">
+                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>영업소·시승센터 선택</strong>: 고객님이 원하시는 곳을 직접 선택 <em>(필요 시 후보 2~3곳 추천 · 특정 영업소 편중 없음)</em></span></li>
+                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>날짜·시간 조율</strong>: 희망 일정 1·2순위 접수 후 상호 가능 일정으로 확정 <em>(이미 잡아 둔 영업소 약속이 있으면 담당자·시승차 유무만 알려 주세요)</em></span></li>
+                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>사전 확인</strong>: 전시차·시승차 유무는 동행 전 미리 확인해 헛걸음을 막아 드립니다</span></li>
+              </ul>
+            </div>
+        </div>
+
+        <details class="cg-fold" id="cgOptionalFold">
+          <summary class="cg-fold-head">
+            <span class="cg-fold-title">➕ 선택 추가 안내 (보험료 참고 · 취득세 감면 · 탁송/등록)</span>
+            <span class="cg-fold-meta">
+              <span class="cg-fold-badge">필요할 때만 눌러 펼치기</span>
+              <span class="cg-fold-count" id="cgFoldCount" hidden></span>
+            </span>
+          </summary>
+          <div class="cg-fold-body">
+            <div class="cg-checks" style="margin-top:10px;">
                 <label class="cg-check"><input type="checkbox" id="cgInsConsult" /> <span>(선택) <strong>자동차 보험료 참고 안내 희망</strong> <small style="color:var(--muted);">— 일반 비교 기준·참고 안내만 제공 (보험모집·계약 대행 아님)</small></span></label>
                 <div class="cg-inslink" id="cgInsLinkBox" style="display:none;">
                   <p class="cg-inslink-guide">보험료는 조건별로 달라지므로, 신청하시면 <strong>동일 조건 체크리스트</strong>와 함께 조건별 공식 다이렉트 보험료 비교 방법을 정식 리포트에 포함해 안내해 드립니다.</p>
                   <div class="cg-inslink-note" style="font-size:12px;color:#475569;">※ 정식 리포트에서 조건별 공식 다이렉트 보험료 비교 방법을 함께 안내해 드립니다.</div>
                   <div class="cg-inslink-note">※ 카고수는 보험모집·계약 대행을 하지 않으며, 고객님의 비교 편의를 위한 참고 안내만 제공합니다.</div>
                 </div>
-              </div>
+            </div>
               <div class="cg-tax" id="cgTaxExemptBox" aria-label="(선택) 취득세 감면·면세 해당 여부">
                 <div class="cg-tax-title">(선택) 취득세 감면·면세 해당 여부</div>
                 <div class="cg-tax-note">※ 세금 감면·면세 가능성 참고 확인용이며, 체크하지 않으셔도 됩니다. 증빙 서류는 홈페이지로 받지 않으며 상담 시 직접 안내해 드립니다.</div>
@@ -4268,8 +4341,7 @@
                   </div>
                 </div>
               </div>
-
-              <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">3-3. 탁송 · 등록 희망 지역 (선택 · 미입력 가능)</div>
+              <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:14px 0 6px;">탁송 · 등록 희망 지역 (선택 · 미입력 가능)</div>
               <div class="cg-inputs">
                 <div class="cg-field">
                   <label for="cgDeliveryRegion">탁송 희망 지역 <small>※ 탁송료 참고 산출용</small></label>
@@ -4299,74 +4371,78 @@
                   </select>
                 </div>
               </div>
+          </div>
+        </details>
+
+          <div class="attach-box">
+            <div class="attach-head">
+              <span class="attach-title">사진 · 문서 첨부 (선택)</span>
+              <label class="attach-btn">+ 파일 선택<input type="file" id="cgFileInput" multiple accept="image/*,.pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" /></label>
+            </div>
+            <div class="attach-list" id="cgFileList"></div>
+            <div class="attach-note">현장·차량 사진, 견적서·계약서 초안 등은 접수 후 담당자가 안내드리는 문자·카톡·이메일로 보내 주세요. (파일 자체는 자동 접수에 포함되지 않으며, 선택하신 파일 이름 목록만 접수 내용에 함께 표시됩니다.)</div>
+          </div>
+
+        <div class="cg-block" id="cgSummaryBlock">
+          <div class="cg-est sy-anchor" id="cgEstimate" aria-live="polite" aria-label="선택한 서비스 · 예상 금액 요약">
+            <div class="cg-est-head">
+              <span class="cg-est-label">선택하신 서비스 · 예상 금액</span>
+              <span class="cg-est-tag">VAT 포함 · 만 원 단위 · 전액 일시불</span>
+            </div>
+            <div class="cg-est-amount" id="cgEstAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
+            <div class="cg-est-detail" id="cgEstDetail"></div>
+            <div class="cg-est-split" id="cgEstSplit" hidden></div>
+            <div class="cg-est-extra" id="cgEstExtra" hidden>+ 장거리 실비 별도 협의 (⑤가격 메뉴 참고)</div>
+            <div class="cg-est-sendline">📄 자료 발송: <strong>PDF 이메일·카톡 · 영업일(09:00~18:00) 접수분 당일 발송 · 기본 무료</strong></div>
+            <div class="cg-est-editlink"><a href="#cgPlanBlock">↺ 서비스·옵션을 바꾸시려면 서비스 선택에서 변경</a></div>
+          </div>
+
+          <details class="cg-fold" id="cgSumEditFold">
+            <summary class="cg-fold-head">
+              <span class="cg-fold-title">✏️ 변경이 필요할 때만 — 종이 인쇄본 추가 (발송비 포함 · 우체국 등기 · 요금은 ⑤가격 메뉴 참고)</span>
+              <span class="cg-fold-meta"><span class="cg-fold-badge">기본: PDF·카톡 무료</span></span>
+            </summary>
+            <div class="cg-fold-body">
+          <div class="cg-receipt" id="cgReceipt" aria-label="자료 수령 방법">
+            <div class="cg-receipt-title">종이 인쇄본 추가 (선택) — 기본은 PDF 이메일·카톡 무료</div>
+            <label class="cg-check cg-receipt-paper" for="cgPaperOpt">
+              <input type="checkbox" id="cgPaperOpt" />
+              <span><strong>종이 인쇄본 우체국 등기 발송 추가 (발송비 포함 · VAT 포함 · 전국 동일 · 도서산간 추가금 없음 · 요금은 ⑤가격 메뉴 참고)</strong>
+                <span class="cg-receipt-sub">PDF 먼저 발송 후, 종이 인쇄본 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일 추가 소요 · 현장 동행 시 현장 직접 전달(무료) · 인쇄·발송 착수 후 취소 시 실비 제외</span></span>
+            </label>
+            <div class="cg-addr" id="cgAddrBox" hidden>
+              <div>
+                <label for="cgZip">우편번호</label>
+                <div class="cg-addr-zip-line">
+                  <input id="cgZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="예: 14545" />
+                  <button type="button" class="cg-addr-search" id="cgAddrSearchBtn">주소 검색</button>
+                </div>
+              </div>
+              <div>
+                <label for="cgAddr1">기본 주소</label>
+                <input id="cgAddr1" type="text" autocomplete="street-address" placeholder="예: 경기도 부천시 길주로 000" />
+              </div>
+              <div class="cg-addr-grid">
+                <div>
+                  <label for="cgAddr2">상세 주소</label>
+                  <input id="cgAddr2" type="text" placeholder="예: 101동 1203호" />
+                </div>
+                <div>
+                  <label for="cgReceiver">수령인(선택)</label>
+                  <input id="cgReceiver" type="text" placeholder="미입력 시 신청자 성함" />
+                </div>
+              </div>
+              <div class="cg-addr-note" id="cgAddrNote">※ 종이 인쇄본 우체국 등기 발송 (발송비 포함 · 도서산간 추가금 없음 · 내륙 1~2영업일 · 제주 2~3영업일 · 도서지역 2~3일 추가 · 요금은 ⑤가격 메뉴 참고) · 현장 동행 시 현장 직접 전달(무료) · 인쇄·발송 착수 후 취소 시 실비 제외</div>
+            </div>
+          </div>
             </div>
           </details>
         </div>
 
-        <div class="cg-block">
-          <div class="cg-label">4. 자동차 용도 · 유지비 계산용 주행 정보</div>
-          <div class="cg-opts" id="cgUsages"></div>
-          <div class="cg-inputs" style="margin-top:8px;">
-            <div class="cg-field" id="cgCommuteWrap">
-              <label for="cgCommuteKm">평일 출퇴근 왕복 거리 (집↔회사, km)</label>
-              <input id="cgCommuteKm" type="number" min="0" max="500" step="1" placeholder="예: 30" value="30" />
-            </div>
-            <div class="cg-field" id="cgWeekendFreqWrap">
-              <label for="cgWeekendFreq">주말 여행 빈도 (월 기준)</label>
-              <select id="cgWeekendFreq">
-                <option value="0">월 0회 (여행 없음)</option>
-                <option value="1">월 1회</option>
-                <option value="2" selected>월 2회</option>
-                <option value="3">월 3회</option>
-                <option value="4">월 4회 (매주 1회 기준)</option>
-              </select>
-            </div>
-            <div class="cg-field" id="cgWeekendDistWrap">
-              <label for="cgWeekendDist">주말 여행 1회 평균 왕복 거리 (10~1,000km)</label>
-              <select id="cgWeekendDist">
-                <option value="10">10km 이내</option>
-                <option value="30">30km 이내</option>
-                <option value="50">50km 이내</option>
-                <option value="100">100km 이내</option>
-                <option value="200">200km 이내</option>
-                <option value="300" selected>300km 이내</option>
-                <option value="400">400km 이내</option>
-                <option value="500">500km 이내</option>
-                <option value="700">700km 이내</option>
-                <option value="1000">1,000km 이내</option>
-              </select>
-            </div>
-          </div>
-          <div class="cg-cal-note" style="margin-top:8px;">
-            ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
-          </div>
-        </div>
-
-        <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
-          <div class="cg-label">5. 동행 미팅 장소 (현장 동행 시)</div>
-          <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
-            <label class="cg-meet-opt on" for="cgMeetHome">
-              <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
-              <span>집 주소(수령지)와 동일</span>
-            </label>
-            <label class="cg-meet-opt" for="cgMeetCustom">
-              <input type="radio" name="cgMeetMode" id="cgMeetCustom" value="custom" />
-              <span>별도 장소 입력 (특정 지점·시승센터·역 등)</span>
-            </label>
-            <label class="cg-meet-opt" for="cgMeetLater">
-              <input type="radio" name="cgMeetMode" id="cgMeetLater" value="later" />
-              <span>협의 후 결정</span>
-            </label>
-          </div>
-          <div class="cg-meet-field" id="cgMeetField" hidden>
-            <label for="cgMeetPlace">미팅 희망 장소 / 지점명</label>
-            <input id="cgMeetPlace" type="text" placeholder="예: 기아 부천송내지점 / OO시승센터 / 부천역 1번 출구" />
-          </div>
-        </div>
-
-        <div class="cg-ticket" id="cgStep2"><span class="cg-ticket-no">②</span><div><strong>약관·계약 조건 확인 · 접수</strong><span class="t-sub">필수 5항목 확인·동의 후 아래 신청 문구를 보내 접수해 주세요</span></div></div>
+        <!-- ── STEP 3: 약관·계약서 동의 체크 (1회) ─────────────────────── -->
+        <div class="cg-ticket" id="cgStep2"><span class="cg-ticket-no">③</span><div><strong>계약서 내용 확인 · 동의(OK)</strong><span class="t-sub">필수 5항목 확인·동의 후 접수해 주세요 · 접수 후 계약서 PDF를 이메일·카카오톡으로 보내드립니다</span></div></div>
 <div class="cg-block" style="margin-top:16px;">
-          <div class="cg-label">약관·계약 조건 동의 체크 — 계약 핵심 조건 및 개인정보 제공·활용 동의 (필수 5항목)</div>
+          <div class="cg-label">③ 계약서 동의 체크 — 계약 핵심 조건 및 개인정보 제공·활용 동의 (필수 5항목 · 1회)</div>
           <div class="cg-checks">
             <label class="cg-check" style="background:rgba(216,180,80,0.12); border:1px solid rgba(216,180,80,0.45); border-radius:10px; padding:10px 12px; margin-bottom:4px;">
               <input type="checkbox" id="cgAgreeAll" />
@@ -4380,41 +4456,11 @@
           </div>
         </div>
 
-        <div class="cg-block" id="cgOutputBlock" style="margin-top:8px;">
-          <div class="cg-label">신청 문구 — 복사해서 문자·이메일로 보내 주세요 (접수)</div>
-          <div class="template-out" id="cgOutput" style="margin-top:10px;"></div>
-          <div class="cg-hours" id="cgHoursNote">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
-          <div class="send-btns">
-            <a class="btn-send btn-sms" id="cgSmsBtn" href="sms:01055908204">문자 보내기</a>
-            <a class="btn-send btn-mail" id="cgMailBtn" href="mailto:lsy1116236@naver.com">이메일 보내기</a>
-          </div>
-          <div class="action-btns">
-            <button type="button" class="btn-copy" id="cgCopyBtn">신청 문구 복사하기</button>
-            <button type="button" class="btn-save" id="cgSaveBtn">파일(.txt)로 저장</button>
-          </div>
-          <div class="template-hint" id="cgOutputHint"><strong>[문자 보내기]</strong> 또는 <strong>[이메일 보내기]</strong>를 누르면 작성하신 신청 내용이 채워진 채로 앱이 바로 열립니다. *(첨부파일이 있다면 전송 시 함께 첨부해 주세요.)*</div>
-        </div>
+        <!-- ── STEP 4: 신청 접수 · 결제 ───────────────────────────────── -->
+        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>결제 완료 → 최종 계약 확정</strong><span class="t-sub">확인(OK)·결제가 모두 완료되면 최종 계약 확정 · ⑧접수현황에서 본인 전화번호로 조회</span></div></div>
 
-        <div class="cg-ticket" id="cgStep3"><span class="cg-ticket-no">③</span><div><strong>계약서 PDF 발송 · 내용 확인(OK)</strong><span class="t-sub">접수해 주시면 계약서 PDF를 이메일·카카오톡으로 보내드립니다</span></div></div>
-
-        <div class="cg-block" id="cgContractBlock" style="margin-top:8px;">
-          <div class="cg-label">③ 계약서 PDF 발송 · 내용 확인(OK)</div>
-          <div class="cg-contract-desc">접수해 주시면 <strong>선택하신 서비스·금액·조건으로 작성한 계약서 PDF</strong>를 <strong>이메일·카카오톡</strong>으로 보내드립니다. 계약서 내용을 확인하시고 <strong>확인(OK)</strong>로 응답해 주세요.</div>
-        </div>
-
-        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>결제 완료 → 최종 계약 확정</strong><span class="t-sub">확인(OK)과 결제가 모두 완료되면 최종 계약이 확정됩니다</span></div></div>
-
-        <div class="cg-est sy-anchor" id="cgEstimate" aria-live="polite" aria-label="결제 금액 확인 · 결제 방식">
-          <div class="cg-est-head">
-            <span class="cg-est-label">결제 금액 확인 · 결제 방식</span>
-            <span class="cg-est-tag">선택 조건 즉시 반영 · VAT 포함 · 만 원 단위</span>
-          </div>
-          <div class="cg-est-amount" id="cgEstAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
-          <div class="cg-est-extra" id="cgEstExtra" hidden>+ 장거리 실비 별도 협의 (⑤가격 메뉴 참고)</div>
-          <div class="cg-est-detail" id="cgEstDetail"></div>
-          <div class="cg-est-split" id="cgEstSplit" hidden></div>
-          <div class="cg-est-nonface" id="cgEstNonface" hidden>전국 비대면 진행 · 출장비 무료</div>
-          <div class="cg-est-paper-note" id="cgEstPaperNote" hidden>📮 종이 인쇄본 우체국 등기 발송 (발송비 포함 · 전국 동일 · 도서산간 추가금 없음 · 요금은 ⑤가격 메뉴 참고): PDF 먼저 발송 후, 종이 인쇄본 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일 추가 소요 · 인쇄·발송 착수 후 취소 시 실비 제외 · 현장 동행 시 현장 직접 전달(무료)</div>
+        <div class="cg-block" id="cgPayBlock">
+          <div class="cg-label">4-1. 결제 안내 — 미리 골라 두시면 접수 완료 카드에 바로 안내됩니다</div>
           <div class="cg-pay-select" id="cgPaySelect" role="radiogroup" aria-label="결제 방식 선택">
             <div class="cg-pay-select-title">결제 방식 선택</div>
             <div class="cg-pay-opts">
@@ -4432,7 +4478,7 @@
               </div>
               <button type="button" class="cg-acct-copy" id="cgAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215">계좌 복사</button>
             </div>
-            <div class="cg-est-acct-note">※ 이메일 주소 입력 시 접수 확인 메일을 보내드립니다. · 입금 시 고객명·희망 일자를 적어 주세요.</div>
+            <div class="cg-est-acct-note">※ 입금 시 입금자명 또는 메모란에 접수번호(CG-…)를 적어 주세요. · 금액은 위 ②의 예상 금액(VAT 포함)입니다.</div>
           </div>
           <div class="cg-est-card" id="cgEstCard" aria-label="카드 · 간편결제 · 실시간 계좌이체 결제 안내 · 전액 일시불" hidden>
             <div class="cg-est-card-head">카드 · 간편결제 · 실시간 계좌이체 안내 <span>· 페이앱 보안결제 · 전액 일시불</span></div>
@@ -4448,10 +4494,49 @@
             <div class="cg-est-card-note" id="cgCardExtraNote">페이앱 공식 보안 결제창에서 국내 신용·체크카드 · 간편결제 · 실시간 계좌이체(은행 선택·본인인증·송금) 지원 · 카드사별 할부 가능 · 별도 추가 수수료 없음</div>
             <div class="cg-est-acct-note" id="cgCardAcctNote">※ 기본가 단독 신청은 위 버튼으로 페이앱 결제창에서 바로 결제하실 수 있고, 추가 시간·조합·종이 인쇄본·장거리 실비가 더해지면 접수 후 맞춤 금액 결제 링크로 안내해 드립니다. 무통장 입금을 선택하시면 카카오뱅크 계좌로 바로 입금하실 수 있습니다.</div>
           </div>
-          <div class="cg-est-stepnote" id="cgEstStepNote" hidden>※ 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다.</div>
-          <div class="cg-est-adjust" id="cgEstAdjust" hidden>※ 장거리 실비·추가 시간은 상담에서 확정 금액을 안내해 드립니다.</div>
           <div class="cg-est-assure">무통장 입금(카카오뱅크 3333-38-8980215) 기본 · 카드·간편결제·실시간 계좌이체(페이앱)는 기본가 바로 결제 · 그 외 금액은 접수 후 맞춤 링크 안내 · 전액 일시불 · 착수 전 3영업일 100% 환불</div>
         </div>
+
+        <div class="cg-block" id="cgOutputBlock" style="margin-top:8px;">
+          <div class="cg-submit-box" id="cgSubmitBox">
+            <div class="cg-submit-title">④-2. 신청 내용 확인 후 버튼 한 번으로 접수해 주세요</div>
+            <button type="button" class="cg-submit-btn" id="cgSubmitBtn">📨 신청 접수하기</button>
+            <div class="cg-submit-note" id="cgSubmitNote">※ 버튼을 누르면 접수번호가 즉시 발급되고, 상담 담당자(에스와이(SY)글로벌 카고수)에게 접수 알림이 바로 전달됩니다. 입력하신 정보는 상담·견적·자료 발송 목적으로만 사용됩니다.</div>
+            <div class="cg-submit-msg" id="cgSubmitMsg" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="cg-done-card" id="cgDoneCard" role="status" aria-live="polite" hidden>
+            <div class="cg-done-head">
+              <div class="cg-done-title">✅ 접수 완료!</div>
+              <div class="cg-done-no"><span>접수번호</span><strong id="cgDoneNo">—</strong></div>
+              <div class="cg-done-meta" id="cgDoneMeta"></div>
+            </div>
+            <div class="cg-done-pay" id="cgDonePay"></div>
+            <div class="cg-done-actions">
+              <a class="cg-done-status-btn" id="cgDoneStatusBtn" href="#cargosuStatus">⑧ 접수 현황 확인하기 →</a>
+              <button type="button" class="cg-done-again" id="cgDoneAgain">＋ 새 신청 작성하기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cg-hours" id="cgHoursNote">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
+
+        <details class="cg-fallback" id="cgFallbackBox" hidden>
+          <summary>문자·이메일로 직접 보내기 (비상용 · 자동 접수가 안 될 때만)</summary>
+          <div class="cg-fallback-body">
+            <div class="cg-fallback-note">※ 자동 접수가 일시적으로 되지 않을 때만 사용해 주세요. 아래 신청 문구를 복사해 문자·이메일로 보내 주시면 똑같이 접수해 드립니다. (첨부파일이 있다면 전송 시 함께 첨부해 주세요.)</div>
+            <div class="template-out" id="cgOutput" style="margin-top:4px;"></div>
+            <div class="send-btns">
+              <a class="btn-send btn-sms" id="cgSmsBtn" href="sms:01055908204">문자 보내기</a>
+              <a class="btn-send btn-mail" id="cgMailBtn" href="mailto:lsy1116236@naver.com">이메일 보내기</a>
+            </div>
+            <div class="action-btns">
+              <button type="button" class="btn-copy" id="cgCopyBtn">신청 문구 복사하기</button>
+              <button type="button" class="btn-save" id="cgSaveBtn">파일(.txt)로 저장</button>
+            </div>
+            <div class="template-hint" id="cgOutputHint"></div>
+          </div>
+        </details>
 
         <div class="cg-contract-final" id="cgContractFinal">
           <div class="cg-contract-final-title">✅ 최종 계약 확정 안내</div>
@@ -4464,21 +4549,10 @@
           <div class="cg-contract-final-note">※ 계약서 발송·확인(OK)·접수 현황 반영은 담당자가 접수 내용을 확인해 처리합니다. 결제만 완료된 단계에서는 최종 계약이 확정되지 않습니다.</div>
         </div>
 
-          <div class="cg-flow sy-anchor" id="cgFlowBlock" aria-label="동행 일정·영업소 안내">
-            <div class="cg-flow-sub" aria-label="동행 일정·영업소 안내">
-              <div class="cg-flow-title">동행 일정·영업소 안내 (현장 동행)</div>
-              <ul class="cg-flow-list cg-flow-bullets">
-                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>영업소·시승센터 선택</strong>: 고객님이 원하시는 곳을 직접 선택 <em>(필요 시 후보 2~3곳 추천 · 특정 영업소 편중 없음)</em></span></li>
-                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>날짜·시간 조율</strong>: 희망 일정 1·2순위 접수 후 상호 가능 일정으로 확정 <em>(이미 잡아 둔 영업소 약속이 있으면 담당자·시승차 유무만 알려 주세요)</em></span></li>
-                <li><span class="cg-flow-num" aria-hidden="true">•</span><span><strong>사전 확인</strong>: 전시차·시승차 유무는 동행 전 미리 확인해 헛걸음을 막아 드립니다</span></li>
-              </ul>
-            </div>
-          </div>
-
         <div class="cg-summary">
           <div class="cg-label" style="margin-bottom:6px;">접수 · 회신 안내</div>
           <div style="font-size:14px;line-height:1.6;color:var(--text);">
-            신청 문구를 보내 주시면 <strong>카고수(에스와이(SY)글로벌)</strong>가 직접 확인하여 <strong>접수 안내와 발송 일정</strong>을 개별 회신해 드립니다. <strong>카고수 신차 풀 리포트</strong>는 영업일(09:00~18:00) 접수분 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송해 드립니다.
+            신청서를 접수해 주시면 <strong>카고수(에스와이(SY)글로벌)</strong>가 직접 확인하여 <strong>접수 안내와 발송 일정</strong>을 개별 회신해 드립니다. <strong>카고수 신차 풀 리포트</strong>는 영업일(09:00~18:00) 접수분 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송해 드립니다.
           </div>
           <div class="cg-legal">
             ※ 최종 금액은 추가 시간·장거리 실비·일정 조건에 따라 상담 후 서면으로 확정합니다.<br />
@@ -4509,6 +4583,7 @@
       <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuLegal">⑦ 법적 안전 기준 →</a></div>
     </section>
 
+
     <!-- ============ 07. 법적 안전 기준 ============ -->
     <section class="cg-sec sy-anchor" id="cargosuLegal" aria-label="법적 안전 기준">
       <div class="cg-sec-head">
@@ -4529,45 +4604,93 @@
       <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuStatus">⑧ 접수 현황 확인 →</a></div>
     </section>
 
-    <!-- ============ 08. 접수 현황 확인 ============ -->
+    <!-- ============ 08. 접수 현황 확인 — 고객 본인 조회 / 운영자 전체 보드(PIN) 분리 ============ -->
     <section class="cg-sec sy-anchor" id="cargosuStatus" aria-label="접수 현황 확인">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="08">접수 현황 확인</h2>
-        <p>접수번호·상태를 한눈에 확인하세요. 상태 탭을 누르거나 접수번호·이름 끝자리·차종으로 검색할 수 있습니다.</p>
+        <p>접수하실 때 입력한 <strong>휴대폰 번호 전체</strong>와 <strong>성함(또는 접수번호)</strong>으로 본인 접수 건의 진행 상태를 확인하세요.</p>
       </div>
 
-      <div class="cg-status-card" id="cgStatusBoard" aria-label="카고수 접수 현황 보드">
+      <!-- 고객 본인 조회 (기본 화면 · 전체 건수/목록/타인 이름 비노출) -->
+      <div class="cg-status-card cg-lookup-card" id="cgLookupCard" aria-label="내 접수 현황 조회">
+        <div class="cg-lookup-head">
+          <span class="cg-lookup-icon" aria-hidden="true">🔍</span>
+          <div><strong>내 접수 현황 조회</strong><small>본인 확인 후 내 접수 건만 보여 드립니다</small></div>
+        </div>
+        <div class="cg-lookup-field">
+          <label for="cgLookupPhone">휴대폰 번호 전체</label>
+          <input id="cgLookupPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-1234-5678" autocomplete="off" />
+        </div>
+        <div class="cg-lookup-field">
+          <label for="cgLookupKey">성함 또는 접수번호</label>
+          <input id="cgLookupKey" type="text" maxlength="30" placeholder="예: 홍길동 또는 CG-261230-01" autocomplete="off" autocapitalize="characters" />
+        </div>
+        <button type="button" class="cg-lookup-btn" id="cgLookupBtn">내 진행 현황 조회</button>
+        <div class="cg-lookup-msg" id="cgLookupMsg" hidden role="alert"></div>
+        <div class="cg-lookup-note">※ 본인 확인을 위해 접수 시 입력한 휴대폰 번호와 성함(또는 접수번호)이 모두 일치해야 표시됩니다.</div>
+        <div class="cg-lookup-result" id="cgLookupResult" hidden aria-live="polite"></div>
+
+        <!-- 준비 모드(자동 접수 서버 미연동)에서만 보이는 로컬 시연용 등록 -->
+        <div class="cg-status-actions" id="cgDemoRegBlock" hidden>
+          <button type="button" class="cg-status-reg-btn" id="cgDemoRegToggle" aria-expanded="false" aria-controls="cgDemoReg">＋ 내 접수 건 등록 <small>(준비 모드 시연용 · 이 기기에만 저장)</small></button>
+          <div class="cg-status-reg" id="cgDemoReg" hidden>
+            <div class="cg-status-reg-title">내 접수 건 등록 <small>(준비 모드 시연용 · 이 기기에만 저장)</small></div>
+            <div class="cg-field"><label for="cgDemoRegName">신청자 성함</label><input id="cgDemoRegName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="off" /></div>
+            <div class="cg-field"><label for="cgDemoRegPhone">휴대폰 번호 전체</label><input id="cgDemoRegPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-1234-5678" autocomplete="off" /></div>
+            <div class="cg-field"><label for="cgDemoRegCar">차종 <small>(선택)</small></label><input id="cgDemoRegCar" type="text" maxlength="40" placeholder="예: 카니발 하이리무진 9인승" autocomplete="off" /></div>
+            <div class="cg-field"><label for="cgDemoRegService">서비스 <small>(선택)</small></label>
+              <select id="cgDemoRegService">
+                <option value="카고수 신차 풀 리포트">카고수 신차 풀 리포트</option>
+                <option value="현장 동행 · 평일 주간">현장 동행 · 평일 주간</option>
+                <option value="현장 동행 · 야간·주말">현장 동행 · 야간·주말</option>
+              </select>
+            </div>
+            <div class="cg-field"><label for="cgDemoRegMemo">안내 메모 <small>(선택)</small></label><input id="cgDemoRegMemo" type="text" maxlength="100" placeholder="예: 접수 내용 확인 중입니다" autocomplete="off" /></div>
+            <div class="cg-status-reg-row">
+              <button type="button" class="cg-status-reg-submit" id="cgDemoRegSubmit">내 접수 건 등록하기</button>
+              <button type="button" class="cg-status-reg-cancel" id="cgDemoRegCancel">닫기</button>
+            </div>
+            <div class="cg-status-reg-note">※ 등록한 내역은 이 브라우저(localStorage)에만 저장되며 실제 접수·발송되지 않습니다. 성함은 마스킹(예: 홍○동)으로, 휴대폰 번호는 해시값으로만 저장됩니다.</div>
+          </div>
+          <div class="cg-status-reg-msg" id="cgDemoRegMsg" hidden></div>
+        </div>
+      </div>
+
+      <!-- 운영자 전용: 작은 자물쇠 토글 -->
+      <div class="cg-admin-entry">
+        <button type="button" class="cg-admin-toggle" id="cgAdminToggle" aria-expanded="false" aria-controls="cgAdminGate">🔒 운영자 전체 현황 보기</button>
+      </div>
+
+      <!-- 운영자 PIN 입력 (인증 전에는 보드가 절대 열리지 않음) -->
+      <div class="cg-status-card cg-admin-gate" id="cgAdminGate" hidden>
+        <div class="cg-admin-gate-title">🔒 운영자 전체 현황</div>
+        <p class="cg-admin-gate-desc">운영자 비밀번호(PIN)를 입력하면 전체 접수 현황 보드가 열립니다.</p>
+        <div class="cg-admin-gate-row">
+          <input id="cgAdminPin" type="password" inputmode="numeric" maxlength="32" placeholder="운영자 비밀번호(PIN)" autocomplete="off" aria-label="운영자 비밀번호(PIN)" />
+          <button type="button" class="cg-admin-login-btn" id="cgAdminLoginBtn">확인</button>
+        </div>
+        <div class="cg-lookup-msg" id="cgAdminMsg" hidden role="alert"></div>
+        <button type="button" class="cg-admin-cancel" id="cgAdminCancel">닫기</button>
+        <div class="cg-status-reg-note">※ 비밀번호는 이 화면 메모리에만 잠시 머물고 브라우저에 저장하지 않습니다. 페이지를 닫으면 자동으로 로그아웃됩니다.</div>
+      </div>
+
+      <!-- 운영자 전체 보드 (PIN 인증 통과 후에만 표시 · 기존 보드와 동일한 구성) -->
+      <div class="cg-status-card cg-admin-board" id="cgAdminBoard" hidden aria-label="운영자 전체 접수 현황 보드">
+        <div class="cg-admin-board-head">
+          <span class="cg-admin-board-title">🔐 운영자 전체 접수 현황</span>
+          <button type="button" class="cg-admin-logout" id="cgAdminLogout">로그아웃</button>
+        </div>
+        <div class="cg-admin-toast" id="cgAdminToast" hidden role="status"></div>
         <div class="cg-status-top">
           <div class="cg-status-total"><span>전체 접수</span><strong id="cgStatusTotal">0</strong><small>건</small></div>
           <div class="cg-status-search-wrap">
-            <input id="cgStatusSearch" type="search" placeholder="접수번호 · 끝자리 · 차종" autocomplete="off" aria-label="접수 내역 검색 (접수번호 · 이름 끝자리 · 차종)" />
+            <input id="cgStatusSearch" type="search" placeholder="접수번호 · 성함 · 차종" autocomplete="off" aria-label="접수 내역 검색 (접수번호 · 성함 · 차종)" />
           </div>
         </div>
         <div class="cg-status-tabs" id="cgStatusTabs" role="tablist" aria-label="접수 상태 필터"></div>
-        <div class="cg-status-note">※ 현재는 정적 페이지 기반이라 본인이 이 기기에서 접수한 내역(브라우저 저장)과 운영 예시 건이 표시됩니다. 실시간 전체 조회는 접수 확인 문자로 안내드립니다.</div>
+        <div class="cg-status-note"><span id="cgStatusNoteText">※ 운영자 전체 접수 현황입니다.</span><button type="button" class="cg-status-refresh" id="cgStatusRefreshBtn">↻ 새로고침</button></div>
         <div class="cg-status-list" id="cgStatusList" aria-live="polite"></div>
         <div class="cg-status-more-wrap"><button type="button" class="cg-status-more" id="cgStatusMore" hidden>더보기</button></div>
-        <div class="cg-status-actions">
-          <button type="button" class="cg-status-reg-btn" id="cgStatusRegToggle" aria-expanded="false" aria-controls="cgStatusReg">＋ 내 접수 건 등록 <small>(시뮬레이션/본인 확인용)</small></button>
-        </div>
-        <div class="cg-status-reg-msg" id="cgStatusRegMsg" hidden></div>
-        <div class="cg-status-reg" id="cgStatusReg" hidden>
-          <div class="cg-status-reg-title">내 접수 건 등록 <small>(시뮬레이션 · 본인 확인용 · 이 기기에만 저장)</small></div>
-          <div class="cg-field"><label for="cgStatusRegName">신청자 성함</label><input id="cgStatusRegName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="off" /></div>
-          <div class="cg-field"><label for="cgStatusRegCar">차종 <small>(선택)</small></label><input id="cgStatusRegCar" type="text" maxlength="40" placeholder="예: 카니발 하이리무진 9인승" autocomplete="off" /></div>
-          <div class="cg-field"><label for="cgStatusRegService">서비스 <small>(선택)</small></label>
-            <select id="cgStatusRegService">
-              <option value="카고수 신차 풀 리포트">카고수 신차 풀 리포트</option>
-              <option value="현장 동행 · 평일 주간">현장 동행 · 평일 주간</option>
-              <option value="현장 동행 · 야간·주말">현장 동행 · 야간·주말</option>
-            </select>
-          </div>
-          <div class="cg-status-reg-row">
-            <button type="button" class="cg-status-reg-submit" id="cgStatusRegSubmit">내 접수 건 등록하기</button>
-            <button type="button" class="cg-status-reg-cancel" id="cgStatusRegCancel">닫기</button>
-          </div>
-          <div class="cg-status-reg-note">※ 등록하신 내역은 이 브라우저에만 저장되며 실명·전화번호·주민번호는 저장하지 않습니다. 표시 이름은 자동 마스킹(예: 김○수)됩니다.</div>
-        </div>
       </div>
 
       <div class="cg-next"><a class="cg-next-btn" href="#top">① 처음으로 돌아가기 ↑</a></div>
@@ -4589,6 +4712,12 @@
     </footer>
   </main>
 
+  <script>
+    // ── 카고수 v24: 무료 자동 접수(Google Sheets + Apps Script) 웹앱 URL ──────────────
+    //    Apps Script 배포 후 나온 https://script.google.com/macros/s/.../exec 주소를
+    //    아래 빈 따옴표 안에 붙여넣기만 하면 자동 접수와 실시간 접수 현황이 켜집니다.
+    const CARGOSU_API_URL = 'https://script.google.com/macros/s/AKfycbzzEDy2cv52tB4UIHDG46RU_rUfkHaU5qwmRnh_07VopIfo8Fp7Yr29lDinaEp9hiDm/exec'; // Apps Script 웹앱 URL 입력 시 자동 접수 활성화
+  </script>
   <script>
     // ── 카고수 전용 페이지: 헤더 높이 반영 · 현재 섹션 메뉴 강조 ─────────
     (function () {
@@ -5329,7 +5458,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     }
 
     function populateMakers() {
-      if (!cgOriginEl || !cgMakerEl) return;
+      if (!cgOriginEl || !cgMakerEl || !cgModelEl) return;
       const origin = cgOriginEl.value;
       const list = CG_MAKERS.filter((m) => origin === "all" || m.origin === origin);
       const prev = cgMakerEl.value;
@@ -5579,19 +5708,20 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       if (q.accFee > 0) partsNoAmt.push("현장 동행(" + (q.plan.id === "accNight" ? "야간·주말" : "평일 주간") + " 기본 " + CG_BASE_HOURS + "시간)");
       if (q.extraFee > 0) partsNoAmt.push("추가 " + q.extraHours + "시간");
       if (q.paperFee > 0) partsNoAmt.push("종이 인쇄본 우체국 등기 발송");
-      if (cgEstDetailEl) cgEstDetailEl.textContent = partsNoAmt.join(" + ");
+      if (cgEstDetailEl) cgEstDetailEl.textContent = partsNoAmt.length > 1 ? partsNoAmt.join(" + ") : "";
       const cgQuickAmountEl = document.getElementById("cgQuickAmount");
       const cgQuickDetailEl = document.getElementById("cgQuickDetail");
       if (cgQuickAmountEl) cgQuickAmountEl.innerHTML = "예상 비용: 약 <strong>" + fmtMan(q.total) + "</strong> <small>(VAT 포함)</small>";
       if (cgQuickDetailEl) cgQuickDetailEl.textContent = parts.join(" + ") + (q.far ? " + 장거리 실비 별도 협의" : "");
       if (cgEstSplitEl) {
-        cgEstSplitEl.hidden = false;
         if (q.isAcc) {
+          cgEstSplitEl.hidden = false;
           cgEstSplitEl.innerHTML = "현장 동행 기본 " + CG_BASE_HOURS + "시간 포함" +
             (q.extraHours > 0 ? " + 추가 " + q.extraHours + "시간 = 총 " + (CG_BASE_HOURS + q.extraHours) + "시간" : " (총 " + CG_BASE_HOURS + "시간)") +
             (q.far ? " · 장거리 실비 별도 협의" : "") + " · 전액 일시불";
         } else {
-          cgEstSplitEl.innerHTML = "전국 비대면 · 출장비 무료 · PDF 영업일 접수분 당일 발송(기본 무료) · 전액 일시불";
+          cgEstSplitEl.hidden = true;
+          cgEstSplitEl.innerHTML = "";
         }
       }
       if (cgEstNonfaceEl) {
@@ -5611,7 +5741,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         items.forEach((label) => {
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "cg-chip" + (current === label ? " active" : "");
+          b.className = "cg-chip" + (el.classList.contains("cg-sub-chips") ? " cg-type-chip" : "") + (current === label ? " active" : "");
           b.textContent = label;
           b.addEventListener("click", () => { onPick(label); renderCg(); });
           el.appendChild(b);
@@ -5653,10 +5783,24 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       const wkFreq = hasWeekend ? Number(cgWeekendFreqEl.value) || 0 : 0;
       const wkDist = hasWeekend ? Number(cgWeekendDistEl.value) || 0 : 0;
 
-      const makerLabel = cgSub.maker === "__custom__" ? (cgSubVal("cgVehMakerCustom") || "미정") : (cgSub.maker || "미정");
-      const modelLabel = cgSub.model === "__custom__" ? (cgSubVal("cgVehModelCustom") || "미정") : (cgSub.model || "미정");
-      const extraCar = cgSubVal("cgVehTrim");
-      const carSummary = ((CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "차종") + " / " + makerLabel + " · " + modelLabel + (extraCar ? " (" + extraCar + ")" : "");
+      // v24: 차종은 '고객 유형 → 하부 질문' 한 곳에서만 입력받는다 (중복 차종 선택 제거)
+      const subVclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
+      const subMakerName = cgSub.maker === "__custom__" ? cgSubVal("cgVehMakerCustom") : (cgSub.maker || "");
+      const subModelName = cgSub.model === "__custom__" ? cgSubVal("cgVehModelCustom") : (cgSub.model || "");
+      const subTrimName = cgSub.trimTbd ? "트림 미정" : cgSubVal("cgVehTrim");
+      let carSummary = "";
+      if (cgState.type === "decided") {
+        carSummary = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subTrimName].filter(Boolean).join(" / ");
+        const optNames = cgSub.opts.filter((o) => o !== "해당 없음/미정").slice();
+        if (cgSubVal("cgVehOptCustom")) optNames.push(cgSubVal("cgVehOptCustom"));
+        if (optNames.length) carSummary += " · 옵션: " + optNames.join(", ");
+        if (cgSub.owner) carSummary += " · 명의: " + cgSub.owner;
+      } else if (cgState.type === "undecided") {
+        carSummary = [cgSubVal("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : "", cgState.tyPurpose || ""].filter(Boolean).join(" / ");
+      } else {
+        carSummary = [cgSubVal("cgTyBudget") ? "예산 " + cgSubVal("cgTyBudget") : "차종 미정", cgSubVal("cgTyYearKm") ? "연 " + cgSubVal("cgTyYearKm") : ""].filter(Boolean).join(" / ");
+      }
+      if (!carSummary) carSummary = "미정";
       const fundSummary = cgState.fund === "현금 + 일부 할부"
         ? cgState.fund + " (준비 현금: " + (cgCashAmountEl.value.trim() || "미입력") + ")"
         : cgState.fund;
@@ -5689,7 +5833,6 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       const cgDeliveryVal = cgDeliveryRegionEl ? (cgDeliveryRegionEl.value || "").trim() : "";
       const cgRegVal = cgRegRegionEl ? (cgRegRegionEl.value || "").trim() : "";
       const cgFoldCount =
-        (usedConsultOn ? 1 : 0) +
         (insConsultOn ? 1 : 0) +
         cgTaxParts.length +
         (cgDeliveryVal ? 1 : 0) +
@@ -5882,7 +6025,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         "• 결제 방식: " + (cgState.pay === "card" ? (cgPayBaseLink(q) ? "카드·간편결제·실시간 계좌이체(페이앱 · 바로 결제 링크: " + cgPayBaseLink(q).url + ")" : "카드·간편결제·실시간 계좌이체(페이앱 · 접수 후 맞춤 금액 결제 링크 안내)") : "무통장 입금 (입금 계좌: 카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤)") + " · 전액 일시불\n" +
         "• 접수 안내: 이메일 주소 입력 시 접수 확인 메일을 보내드립니다." + (q.isAcc ? " 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다." : "") + "\n" +
         ((q.far || q.extraHours > 0) ? "• 차액 안내: 장거리 실비·추가 시간은 상담에서 확정 금액을 안내해 드립니다.\n" : "") +
-        (cgState.type === "decided" ? "" : "• 차량 정보: " + carSummary + "\n") +
+        "• 차량 정보: " + carSummary + "\n" +
         "• 운전 면허: " + cgState.license + "\n" +
         "• 구매자금(차량대금·등록비·종합보험료 포함): " + fundSummary + "\n" +
         "• 총 예산/시기: " + (cgBudgetEl.value.trim() || "상담 시 안내") + "\n" +
@@ -5905,8 +6048,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
       if (cgOutputHintEl) {
         cgOutputHintEl.innerHTML = allAgreed
-          ? "계약·개인정보 필수 5항목 동의가 표시됐어요! <strong>[문자 보내기]</strong> 또는 <strong>[이메일 보내기]</strong>를 누르면 작성 내용이 채워진 채로 앱이 열립니다."
-          : "② 계약서 동의(필수 5항목)에 체크하면 신청 문구에 <strong>동의 완료</strong>로 표시됩니다. <strong>[문자 보내기]</strong>·<strong>[이메일 보내기]</strong>는 바로 누르실 수 있어요.";
+          ? "비상용입니다. <strong>[문자 보내기]</strong> 또는 <strong>[이메일 보내기]</strong>를 누르면 작성하신 내용이 채워진 채로 앱이 열립니다."
+          : "③ 약관 동의(필수 5항목)에 체크하면 신청 문구에 <strong>동의 완료</strong>로 표시됩니다.";
       }
     }
 
@@ -6088,45 +6231,263 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       });
     });
 
-    // ── 카고수 v23: 접수 현황 보드 (이 기기 저장 + 운영 예시 건 · 실명/전화/주민번호 미표시) ──
+    // ════════════════════════════════════════════════════════════════════════
+    // 카고수 v24 — 원클릭 자동 접수 (Google Sheets + Apps Script 웹앱)
+    //   · CARGOSU_API_URL 이 비어 있으면 [신청 접수하기] 클릭 시 비상용(문자·이메일) 안내로 폴백
+    //   · POST는 CORS preflight 회피를 위해 Content-Type: text/plain 으로 JSON 전송
+    // ════════════════════════════════════════════════════════════════════════
+    const CG_API_READY = typeof CARGOSU_API_URL === "string" && /^https?:\/\//.test(CARGOSU_API_URL.trim());
+
+    function cgServiceShort(q) {
+      let s = q.plan.label;
+      if (q.isAcc && q.includeReport) s = "카고수 신차 풀 리포트 + " + q.plan.label;
+      if (q.extraHours > 0) s += " (+" + q.extraHours + "시간)";
+      if (q.paperFee > 0) s += " + 종이 인쇄본";
+      return s;
+    }
+
+    function cgBuildPayload() {
+      const q = computeCgQuote();
+      const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+      const tyOpt = CG_TYPE_OPTS.find((o) => o.id === cgState.type) || CG_TYPE_OPTS[0];
+      const emailRaw = typeof cgEmailPicker !== "undefined" ? cgEmailPicker.getEmail() : "";
+      const email = emailRaw && !emailRaw.endsWith("@") ? emailRaw : "";
+      let car = "";
+      if (cgState.type === "decided") {
+        const subVclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
+        const subMakerName = cgSub.maker === "__custom__" ? val("cgVehMakerCustom") : (cgSub.maker || "");
+        const subModelName = cgSub.model === "__custom__" ? val("cgVehModelCustom") : (cgSub.model || "");
+        const subTrimName = cgSub.trimTbd ? "트림 미정" : val("cgVehTrim");
+        car = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subTrimName].filter(Boolean).join(" ");
+      } else if (cgState.type === "undecided") {
+        car = [val("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : "", cgState.tyPurpose || ""].filter(Boolean).join(" / ");
+      } else {
+        car = [val("cgTyBudget") ? "예산 " + val("cgTyBudget") : "차종 미정", val("cgTyYearKm") ? "연 " + val("cgTyYearKm") : ""].filter(Boolean).join(" / ");
+      }
+      if (!car) car = "미정";
+      return {
+        name: val("cgName"),
+        phone: val("cgPhone"),
+        email: email,
+        kakao: val("cgKakao"),
+        customerType: tyOpt.label,
+        car: car.slice(0, 80),
+        service: cgServiceShort(q).slice(0, 120),
+        amount: q.total,
+        paper: q.paperFee > 0 ? "종이 인쇄본 우체국 등기 신청 (발송비 포함 · 요금은 ⑤가격 메뉴 참고)" : "미신청 (PDF 이메일·카톡)",
+        oldCar: val("cgOldCar") || "-",
+        detail: (cgOutputEl ? cgOutputEl.textContent : "").slice(0, 8000),
+        agree: cgAgrees.every((c) => c.checked) ? "동의 5항목 모두 확인" : "미체크",
+        pay: cgState.pay === "card" ? "card" : "bank",
+        hopeWhen: val("cgHopeWhen")
+      };
+    }
+
+    function cgShowSubmitMsg(html, cls) {
+      const el = document.getElementById("cgSubmitMsg");
+      if (!el) return;
+      if (!html) { el.hidden = true; el.innerHTML = ""; return; }
+      el.hidden = false;
+      el.className = "cg-submit-msg" + (cls ? " " + cls : "");
+      el.innerHTML = html;
+    }
+    function cgRevealFallback(open) {
+      const fb = document.getElementById("cgFallbackBox");
+      if (!fb) return;
+      fb.hidden = false;
+      if (open) fb.open = true;
+    }
+
+    function cgShowDoneCard(res) {
+      const q = computeCgQuote();
+      const card = document.getElementById("cgDoneCard");
+      const box = document.getElementById("cgSubmitBox");
+      const payBlock = document.getElementById("cgPayBlock");
+      const noEl = document.getElementById("cgDoneNo");
+      const metaEl = document.getElementById("cgDoneMeta");
+      const payEl = document.getElementById("cgDonePay");
+      if (noEl) noEl.textContent = res.id;
+      if (metaEl) metaEl.textContent = "성함 " + (res.maskedName || "") + " · 상태 " + (res.status || "접수중") + " · 접수일 " + (res.date || "") + " · 예상 금액 약 " + fmtMan(q.total) + " (VAT 포함)";
+      if (payEl) {
+        let html = "";
+        if (cgState.pay === "card") {
+          const pl = cgPayBaseLink(q);
+          html += '<strong>💳 결제 방식: 카드 · 간편결제 · 실시간 계좌이체 (페이앱)</strong><br>';
+          if (pl) {
+            html += '기본가 단독 신청입니다. 아래 버튼을 누르면 <strong>페이앱(PayApp) 공식 보안 결제창</strong>에서 ' + pl.amount.toLocaleString("en-US") + '원을 바로 결제하실 수 있습니다.';
+            html += '<a class="cg-done-payapp" href="' + pl.url + '" target="_blank" rel="noopener noreferrer">💳 페이앱 결제창으로 바로 결제하기 (' + pl.amount.toLocaleString("en-US") + '원)</a>';
+            html += '<small>※ 페이앱 결제 링크는 기본가 3종에 정확히 일치하는 금액에만 열리도록 안전장치를 걸어 두었습니다. 결제하시면 접수 현황 상태가 "접수완료"로 바뀝니다.</small>';
+          } else {
+            html += '선택하신 옵션(추가 시간·조합·종이 인쇄본·장거리 실비 등)이 포함된 금액입니다. <strong>접수 확인 후 최종 금액에 맞는 페이앱 결제 링크</strong>를 휴대폰·이메일로 보내드립니다. (별도 추가 수수료 없음)';
+            html += '<small>※ 기본가 3종 외 금액은 잘못된 금액 결제를 막기 위해 바로 결제 링크를 열지 않습니다.</small>';
+          }
+        } else {
+          html += '<strong>🏦 결제 방식: 무통장 입금 (카카오뱅크 · 전액 일시불)</strong>';
+          html += '<span class="cg-done-acct">카카오뱅크 3333-38-8980215 (예금주: 에스와이(SY)글로벌 이상윤)</span>';
+          html += '예상 금액 <strong>약 ' + fmtMan(q.total) + '</strong>(VAT 포함)을 입금하시고, <strong>입금자명 또는 메모란에 접수번호 ' + res.id + '</strong>를 적어 주세요.';
+          html += '<small>※ 추가 시간·장거리 실비 등으로 금액이 달라지면 유선 안내 후 확정 정산합니다. · 착수 전 취소 시 3영업일 이내 100% 환불</small>';
+        }
+        payEl.innerHTML = html;
+      }
+      if (box) box.hidden = true;
+      if (payBlock) payBlock.hidden = true;
+      if (card) card.hidden = false;
+      try { if (card && card.scrollIntoView) card.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    }
+
+    function cgResetSubmit() {
+      const card = document.getElementById("cgDoneCard");
+      const box = document.getElementById("cgSubmitBox");
+      const payBlock = document.getElementById("cgPayBlock");
+      if (card) card.hidden = true;
+      if (box) box.hidden = false;
+      if (payBlock) payBlock.hidden = false;
+      cgShowSubmitMsg("", "");
+      const btn = document.getElementById("cgSubmitBtn");
+      if (btn) { btn.disabled = false; btn.textContent = "📨 신청 접수하기"; }
+      try { if (box && box.scrollIntoView) box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    }
+
+    let cgSubmitting = false;
+    async function cgSubmitApplication() {
+      if (cgSubmitting) return;
+      const nameEl = document.getElementById("cgName");
+      const phoneEl = document.getElementById("cgPhone");
+      const name = (nameEl && nameEl.value || "").trim();
+      const phone = (phoneEl && phoneEl.value || "").trim();
+      const phoneDigits = phone.replace(/[^0-9]/g, "");
+      if (!name) { cgShowSubmitMsg("① 연락처의 <strong>신청자 성함</strong>을 입력해 주세요.", "is-err"); if (nameEl) { nameEl.focus(); nameEl.scrollIntoView({ block: "center" }); } return; }
+      if (!phone) { cgShowSubmitMsg("① 연락처의 <strong>회신받을 연락처</strong>를 입력해 주세요.", "is-err"); if (phoneEl) { phoneEl.focus(); phoneEl.scrollIntoView({ block: "center" }); } return; }
+      if (phoneDigits.length < 8 || phoneDigits.length > 14) { cgShowSubmitMsg("연락처 형식을 확인해 주세요. (예: 010-1234-5678)", "is-err"); if (phoneEl) { phoneEl.focus(); phoneEl.scrollIntoView({ block: "center" }); } return; }
+      const missingAgree = cgAgrees.filter((c) => !c.checked).length;
+      if (missingAgree > 0) {
+        cgShowSubmitMsg("③ 약관·계약서 동의(필수 5항목)를 모두 체크해 주세요. (남은 항목 " + missingAgree + "개)", "is-err");
+        const t = document.getElementById("cgStep2"); if (t) t.scrollIntoView({ block: "center" });
+        return;
+      }
+      if (cgState.paper) {
+        const zipEl = document.getElementById("cgZip");
+        const addr1El = document.getElementById("cgAddr1");
+        const zip = (zipEl && zipEl.value || "").trim();
+        const addr1 = (addr1El && addr1El.value || "").trim();
+        if (!zip || !addr1) {
+          cgShowSubmitMsg("종이 인쇄본을 신청하셨습니다. ②의 <strong>변경이 필요할 때만</strong>을 펼쳐 우편번호와 기본 주소를 입력해 주세요.", "is-err");
+          const d = document.getElementById("cgSumEditFold"); if (d) d.open = true;
+          if (zipEl) { zipEl.focus(); zipEl.scrollIntoView({ block: "center" }); }
+          return;
+        }
+      }
+      if (!CG_API_READY) {
+        cgShowSubmitMsg("지금은 자동 접수 서버가 연결되지 않아 바로 접수할 수 없습니다. 아래 <strong>[문자·이메일로 직접 보내기]</strong>를 펼쳐 신청 문구를 보내 주세요.", "is-err");
+        cgRevealFallback(true);
+        return;
+      }
+      const btn = document.getElementById("cgSubmitBtn");
+      cgSubmitting = true;
+      if (btn) { btn.disabled = true; btn.textContent = "접수 중…"; }
+      cgShowSubmitMsg("접수 내용을 보내고 있습니다… 잠시만 기다려 주세요.", "is-ok");
+      const payload = cgBuildPayload();
+      let res = null;
+      try {
+        const resp = await fetch(CARGOSU_API_URL.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        res = await resp.json();
+      } catch (err) { res = null; }
+      cgSubmitting = false;
+      if (btn) { btn.disabled = false; btn.textContent = "📨 신청 접수하기"; }
+      if (!res || res.ok !== true || !res.id) {
+        const errMsg = res && res.error ? String(res.error) : "";
+        cgShowSubmitMsg((errMsg ? "접수하지 못했습니다: " + errMsg + "<br>" : "접수 중 일시적인 네트워크 오류가 발생했습니다.<br>") + "잠시 후 다시 시도하시거나, 아래 <strong>[문자·이메일로 직접 보내기]</strong>로 보내 주세요.", "is-err");
+        cgRevealFallback(true);
+        return;
+      }
+      cgShowSubmitMsg("", "");
+      cgShowDoneCard(res);
+      if (typeof cgStatusAddMine === "function") {
+        cgStatusAddMine({ no: res.id, name: res.maskedName || "", rawName: payload.name || "", phone: payload.phone || "", tail: (payload.name || "").replace(/\s+/g, "").slice(-1), car: payload.car, service: payload.service, status: res.status || "접수중", date: res.date || "" });
+      }
+      if (typeof cgStatusRefresh === "function") cgStatusRefresh(true);
+    }
+
+    (function initCgSubmit() {
+      const btn = document.getElementById("cgSubmitBtn");
+      if (btn) btn.addEventListener("click", cgSubmitApplication);
+      const again = document.getElementById("cgDoneAgain");
+      if (again) again.addEventListener("click", cgResetSubmit);
+      if (!CG_API_READY) {
+        const note = document.getElementById("cgSubmitNote");
+        if (note) note.innerHTML = "※ 지금은 자동 접수 서버가 연결되기 전입니다. [신청 접수하기]를 누르면 <strong>문자·이메일로 직접 보내기</strong> 안내가 열립니다.";
+        cgRevealFallback(false);
+      }
+    })();
+
+    // ── 카고수 v24.1: ⑧ 접수 현황 — 고객 본인 조회(기본) / 운영자 전체 보드(PIN 인증 후) ──
     (function () {
       const ST = ["접수중", "접수완료", "자료발송", "동행대기", "완료"];
-      const ST_CLASS = { "접수중": "st-wait", "접수완료": "st-done", "자료발송": "st-sent", "동행대기": "st-acc", "완료": "st-final" };
+      const ST_CLASS = { "접수중": "st-wait", "접수완료": "st-done", "자료발송": "st-sent", "동행대기": "st-acc", "완료": "st-final", "취소": "st-cancel" };
       const LS_KEY = "cargosu_my_inbox_v1";
       const PAGE = 5;
-      const EXAMPLES = [
-        { no: "CG-261229-01", name: "김○수", tail: "수", car: "카니발 하이리무진 9인승", service: "카고수 신차 풀 리포트", status: "접수중", date: "2026-12-29", ex: true },
-        { no: "CG-261229-02", name: "박○영", tail: "영", car: "GV90 스탠다드 7인승", service: "카고수 신차 풀 리포트", status: "접수완료", date: "2026-12-29", ex: true },
-        { no: "CG-261228-03", name: "이○훈", tail: "훈", car: "쏘렌토 5인승", service: "현장 동행 · 평일 주간", status: "자료발송", date: "2026-12-28", ex: true },
-        { no: "CG-261228-02", name: "최○아", tail: "아", car: "카니발 하이리무진 9인승", service: "카고수 신차 풀 리포트", status: "동행대기", date: "2026-12-28", ex: true },
-        { no: "CG-261228-01", name: "정○호", tail: "호", car: "팰리세이드 9인승", service: "현장 동행 · 야간·주말", status: "완료", date: "2026-12-28", ex: true },
-        { no: "CG-261227-03", name: "강○민", tail: "민", car: "스타리아 9인승", service: "카고수 신차 풀 리포트", status: "접수중", date: "2026-12-27", ex: true },
-        { no: "CG-261227-02", name: "조○진", tail: "진", car: "아이오닉 9", service: "카고수 신차 풀 리포트", status: "접수완료", date: "2026-12-27", ex: true },
-        { no: "CG-261227-01", name: "한○우", tail: "우", car: "투싼", service: "현장 동행 · 평일 주간", status: "자료발송", date: "2026-12-27", ex: true },
-        { no: "CG-261226-02", name: "윤○서", tail: "서", car: "그랜저", service: "카고수 신차 풀 리포트", status: "동행대기", date: "2026-12-26", ex: true },
-        { no: "CG-261226-01", name: "오○택", tail: "택", car: "EV9", service: "현장 동행 · 야간·주말", status: "완료", date: "2026-12-26", ex: true }
-      ];
+
+      const lookupCard = document.getElementById("cgLookupCard");
+      const phoneEl = document.getElementById("cgLookupPhone");
+      const keyEl = document.getElementById("cgLookupKey");
+      const lookupBtn = document.getElementById("cgLookupBtn");
+      const lookupMsg = document.getElementById("cgLookupMsg");
+      const lookupResult = document.getElementById("cgLookupResult");
+
+      const adminToggle = document.getElementById("cgAdminToggle");
+      const adminGate = document.getElementById("cgAdminGate");
+      const adminPinEl = document.getElementById("cgAdminPin");
+      const adminLoginBtn = document.getElementById("cgAdminLoginBtn");
+      const adminCancel = document.getElementById("cgAdminCancel");
+      const adminMsg = document.getElementById("cgAdminMsg");
+      const adminBoard = document.getElementById("cgAdminBoard");
+      const adminLogout = document.getElementById("cgAdminLogout");
+      const adminToast = document.getElementById("cgAdminToast");
 
       const tabsEl = document.getElementById("cgStatusTabs");
       const listEl = document.getElementById("cgStatusList");
       const moreEl = document.getElementById("cgStatusMore");
       const totalEl = document.getElementById("cgStatusTotal");
       const searchEl = document.getElementById("cgStatusSearch");
-      const regToggle = document.getElementById("cgStatusRegToggle");
-      const regPanel = document.getElementById("cgStatusReg");
-      const regName = document.getElementById("cgStatusRegName");
-      const regCar = document.getElementById("cgStatusRegCar");
-      const regService = document.getElementById("cgStatusRegService");
-      const regSubmit = document.getElementById("cgStatusRegSubmit");
-      const regCancel = document.getElementById("cgStatusRegCancel");
-      const regMsg = document.getElementById("cgStatusRegMsg");
-      if (!tabsEl || !listEl) return;
+      const noteTextEl = document.getElementById("cgStatusNoteText");
+      const refreshBtn = document.getElementById("cgStatusRefreshBtn");
+
+      // 준비 모드(자동 접수 서버 미연동) 시연용 등록
+      const demoBlock = document.getElementById("cgDemoRegBlock");
+      const demoToggle = document.getElementById("cgDemoRegToggle");
+      const demoPanel = document.getElementById("cgDemoReg");
+      const demoName = document.getElementById("cgDemoRegName");
+      const demoPhone = document.getElementById("cgDemoRegPhone");
+      const demoCar = document.getElementById("cgDemoRegCar");
+      const demoService = document.getElementById("cgDemoRegService");
+      const demoMemo = document.getElementById("cgDemoRegMemo");
+      const demoSubmit = document.getElementById("cgDemoRegSubmit");
+      const demoCancel = document.getElementById("cgDemoRegCancel");
+      const demoMsg = document.getElementById("cgDemoRegMsg");
+
+      if (!lookupCard || !phoneEl || !keyEl || !lookupBtn) return;
+
+      // 운영자 PIN 은 메모리에만 보관 (localStorage·sessionStorage 저장 금지)
+      let adminPin = "";
+      let adminItems = null;
+      let adminCounts = null;
+      let adminSummary = null;
+      let adminFilter = "전체";
+      let adminQuery = "";
+      let adminVisible = PAGE;
+      let adminLoading = false;
 
       function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
         });
       }
+      function digitsOf(s) { return String(s == null ? "" : s).replace(/[^0-9]/g, ""); }
+      function normName(s) { return String(s == null ? "" : s).replace(/\s+/g, "").toLowerCase(); }
       function maskName(raw) {
         const s = String(raw || "").replace(/\s+/g, "");
         if (!s) return "(이름 없음)";
@@ -6134,6 +6495,18 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         if (s.length === 2) return s[0] + "○";
         return s[0] + "○".repeat(s.length - 2) + s[s.length - 1];
       }
+      // 시연용 로컬 조회 전용 해시 — 휴대폰 번호·성함 원문 대신 해시값으로만 저장한다
+      function hashStr(s) {
+        let h1 = 0x811c9dc5, h2 = 0x01000193;
+        for (let i = 0; i < s.length; i++) {
+          const c = s.charCodeAt(i);
+          h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+          h2 ^= c; h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return (h1 >>> 0).toString(16) + "-" + (h2 >>> 0).toString(16);
+      }
+
+      // ── 이 기기 저장(준비 모드 본인 등록 시연용 · 타인 실데이터 없음) ──
       function loadMine() {
         try {
           const arr = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
@@ -6144,51 +6517,300 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       function saveMine() {
         try { localStorage.setItem(LS_KEY, JSON.stringify(mineArr)); } catch (e) {}
       }
-      let filter = "전체";
-      let query = "";
-      let visible = PAGE;
 
-      function allItems() {
-        return mineArr.map(function (x) { return Object.assign({}, x, { mine: true }); }).concat(EXAMPLES);
+      // ── 고객 본인 조회 ───────────────────────────────────────────────
+      function showLookupMsg(text, isOk) {
+        if (!lookupMsg) return;
+        lookupMsg.hidden = false;
+        lookupMsg.textContent = text;
+        lookupMsg.classList.toggle("is-ok", !!isOk);
       }
-      function matches(it, q) {
+      function hideLookupMsg() { if (lookupMsg) lookupMsg.hidden = true; }
+
+      function renderSteps(status) {
+        const idx = ST.indexOf(status);
+        if (idx < 0) return "";
+        let h = '<div class="cg-steps" aria-label="진행 단계">';
+        ST.forEach(function (s, i) {
+          const cls = i < idx ? " is-done" : (i === idx ? " is-current" : "");
+          const mark = i < idx ? "✓" : String(i + 1);
+          h += '<div class="cg-step' + cls + '"><span class="cg-step-dot">' + mark + '</span><span class="cg-step-label">' + esc(s) + '</span></div>';
+        });
+        h += "</div>";
+        return h;
+      }
+
+      function renderLookupItem(item) {
+        if (!lookupResult) return;
+        const status = item.status || "접수중";
+        const cls = ST_CLASS[status] || "st-wait";
+        let h = '<div class="cg-lookup-result-top"><div><span class="cg-lookup-label">접수번호</span><span class="cg-lookup-no">' + esc(item.receiptId || "") + '</span></div>' +
+          '<span class="cg-status-badge ' + cls + '">' + esc(status) + '</span></div>';
+        h += '<div class="cg-lookup-meta">' +
+          '<div class="cg-lookup-meta-row"><span>성함</span><strong>' + esc(item.maskedName || "") + '</strong></div>' +
+          '<div class="cg-lookup-meta-row"><span>차종</span><strong>' + esc(item.car || "차종 미입력") + '</strong></div>' +
+          '<div class="cg-lookup-meta-row"><span>서비스</span><strong>' + esc(item.service || "서비스 미입력") + '</strong></div>' +
+          '</div>';
+        if (status === "취소") {
+          h += '<div class="cg-lookup-cancel">이 접수 건은 취소되었습니다. 궁금하신 점은 대표전화 010-5590-8204로 문의해 주세요.</div>';
+        } else {
+          h += renderSteps(status);
+        }
+        if (item.memo) {
+          h += '<div class="cg-lookup-memo"><strong>📋 안내 메모</strong>' + esc(item.memo) + '</div>';
+        }
+        if (item.updatedAt) {
+          h += '<div class="cg-lookup-updated">최근 업데이트 ' + esc(item.updatedAt) + '</div>';
+        }
+        lookupResult.innerHTML = h;
+        lookupResult.hidden = false;
+      }
+
+      function isReceiptKey(k) { return /^cg-\d{6}-\d+$/i.test(String(k || "").trim()); }
+
+      async function doLookup() {
+        hideLookupMsg();
+        if (lookupResult) { lookupResult.hidden = true; lookupResult.innerHTML = ""; }
+        const digits = digitsOf(phoneEl.value);
+        const key = (keyEl.value || "").trim();
+        if (digits.length < 10) { showLookupMsg("전체 휴대폰 번호를 입력해 주세요. (예: 010-1234-5678)", false); phoneEl.focus(); return; }
+        if (!key) { showLookupMsg("성함 또는 접수번호를 입력해 주세요.", false); keyEl.focus(); return; }
+
+        const useReceipt = isReceiptKey(key);
+        let item = null;
+        let errMsg = "";
+
+        if (CG_API_READY) {
+          lookupBtn.disabled = true;
+          lookupBtn.textContent = "조회 중…";
+          try {
+            const payload = { action: "lookup", phone: digits };
+            if (useReceipt) payload.receiptId = key; else payload.name = key;
+            const resp = await fetch(CARGOSU_API_URL.trim(), {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+            const res = await resp.json();
+            if (res && res.ok === true && res.item) item = res.item;
+            else errMsg = (res && res.error) ? String(res.error) : "일치하는 접수 내역을 찾을 수 없습니다.";
+          } catch (err) {
+            errMsg = "일시적인 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+          }
+          lookupBtn.disabled = false;
+          lookupBtn.textContent = "내 진행 현황 조회";
+        } else {
+          // 준비 모드: 이 기기(localStorage)에 본인이 등록한 테스트 건만 조회
+          const pHash = hashStr("p:" + digits);
+          const nHash = hashStr("n:" + normName(key));
+          const found = mineArr.find(function (x) {
+            if (!x || x.phoneHash !== pHash) return false;
+            if (useReceipt) return String(x.no || "").toUpperCase() === key.toUpperCase();
+            return x.nameHash === nHash;
+          });
+          if (found) {
+            item = { receiptId: found.no, maskedName: found.name, car: found.car, service: found.service, status: found.status, updatedAt: found.updatedAt || found.date, memo: found.memo || "" };
+          } else {
+            errMsg = "일치하는 접수 내역을 찾을 수 없습니다.";
+          }
+        }
+
+        if (item) renderLookupItem(item);
+        else showLookupMsg(errMsg || "일치하는 접수 내역을 찾을 수 없습니다.", false);
+      }
+
+      lookupBtn.addEventListener("click", doLookup);
+      phoneEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doLookup(); } });
+      keyEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doLookup(); } });
+
+      // ── 준비 모드 시연용: 내 접수 건 등록(이 기기에만 저장) ─────────────
+      if (CG_API_READY) {
+        if (demoBlock) demoBlock.hidden = true;
+      } else {
+        if (demoBlock) demoBlock.hidden = false;
+        if (demoToggle && demoPanel) {
+          demoToggle.addEventListener("click", function () {
+            const open = demoPanel.hidden;
+            demoPanel.hidden = !open;
+            demoToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            if (open) {
+              try {
+                if (demoName && !demoName.value.trim()) { const n = document.getElementById("cgName"); if (n && n.value.trim()) demoName.value = n.value.trim(); }
+                if (demoPhone && !demoPhone.value.trim()) { const p = document.getElementById("cgPhone"); if (p && p.value.trim()) demoPhone.value = p.value.trim(); }
+              } catch (e) {}
+              if (demoName) demoName.focus();
+            }
+          });
+        }
+        if (demoCancel && demoPanel && demoToggle) {
+          demoCancel.addEventListener("click", function () {
+            demoPanel.hidden = true;
+            demoToggle.setAttribute("aria-expanded", "false");
+          });
+        }
+        if (demoSubmit) {
+          demoSubmit.addEventListener("click", function () {
+            const rawName = demoName ? demoName.value.trim() : "";
+            const phoneRaw = demoPhone ? demoPhone.value.trim() : "";
+            const pDigits = digitsOf(phoneRaw);
+            const showDemoMsg = function (text, isErr) {
+              if (!demoMsg) return;
+              demoMsg.hidden = false;
+              demoMsg.textContent = text;
+              demoMsg.classList.toggle("is-err", !!isErr);
+            };
+            if (!rawName) { showDemoMsg("신청자 성함을 입력해 주세요.", true); if (demoName) demoName.focus(); return; }
+            if (pDigits.length < 10) { showDemoMsg("전체 휴대폰 번호를 입력해 주세요. (예: 010-1234-5678)", true); if (demoPhone) demoPhone.focus(); return; }
+            const now = new Date();
+            const yy = String(now.getFullYear()).slice(2);
+            const mm = String(now.getMonth() + 1).padStart(2, "0");
+            const dd = String(now.getDate()).padStart(2, "0");
+            const prefix = "CG-" + yy + mm + dd + "-";
+            const todayCount = mineArr.filter(function (x) { return String(x.no || "").indexOf(prefix) === 0; }).length;
+            const no = prefix + String(todayCount + 1).padStart(2, "0");
+            const clean = rawName.replace(/\s+/g, "");
+            const memo = (demoMemo && demoMemo.value.trim()) || "접수하신 내용을 확인 중입니다. 진행 상태가 바뀌면 이 화면에 바로 반영됩니다.";
+            const entry = {
+              no: no,
+              name: maskName(rawName),
+              tail: clean.slice(-1),
+              car: (demoCar && demoCar.value.trim()) || "차종 미입력",
+              service: (demoService && demoService.value) || "카고수 신차 풀 리포트",
+              status: "접수중",
+              date: now.getFullYear() + "-" + mm + "-" + dd,
+              updatedAt: now.getFullYear() + "-" + mm + "-" + dd + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0"),
+              memo: memo,
+              phoneHash: hashStr("p:" + pDigits),
+              nameHash: hashStr("n:" + normName(rawName))
+            };
+            mineArr = mineArr.filter(function (x) { return x.no !== no; });
+            mineArr.unshift(entry);
+            saveMine();
+            if (demoPanel) demoPanel.hidden = true;
+            if (demoToggle) demoToggle.setAttribute("aria-expanded", "false");
+            if (demoName) demoName.value = "";
+            if (demoPhone) demoPhone.value = "";
+            if (demoCar) demoCar.value = "";
+            if (demoMemo) demoMemo.value = "";
+            // 바로 조회해 볼 수 있게 입력창에 채워 준다
+            phoneEl.value = phoneRaw;
+            keyEl.value = rawName;
+            showDemoMsg("✅ 접수번호 " + no + " (" + entry.name + " · 접수중)이(가) 이 기기에 등록되었습니다. 위 [내 진행 현황 조회]를 눌러 확인해 보세요.", false);
+          });
+        }
+      }
+
+      // ── 운영자 전체 보드 (PIN 인증 후에만 표시) ────────────────────────
+      function showAdminGateMsg(text) {
+        if (!adminMsg) return;
+        adminMsg.hidden = !text;
+        adminMsg.textContent = text || "";
+      }
+      function showAdminToast(text, isErr) {
+        if (!adminToast) return;
+        adminToast.hidden = !text;
+        adminToast.textContent = text || "";
+        adminToast.classList.toggle("is-err", !!isErr);
+      }
+      function setAdminGateOpen(open) {
+        if (!adminGate) return;
+        adminGate.hidden = !open;
+        if (adminToggle) adminToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && adminPinEl) { adminPinEl.value = ""; adminPinEl.focus(); }
+        showAdminGateMsg("");
+      }
+
+      function applyAdminData(data) {
+        adminItems = (Array.isArray(data.items) ? data.items : []).map(function (x) {
+          const fullName = String(x.name || "");
+          return {
+            no: String(x.receiptId || ""),
+            name: String(x.maskedName || maskName(fullName)),
+            nameFull: fullName,
+            tail: fullName.replace(/\s+/g, "").slice(-1),
+            phone: String(x.phone || ""),
+            phoneDigits: digitsOf(x.phone),
+            email: String(x.email || ""),
+            car: String(x.car || ""),
+            service: String(x.service || ""),
+            status: String(x.status || "접수중"),
+            date: String(x.date || ""),
+            updatedAt: String(x.updatedAt || "")
+          };
+        });
+        adminCounts = data.counts || {};
+        adminSummary = data.summary || {};
+      }
+
+      function adminNoteText() {
+        const s = adminSummary || {};
+        const parts = ["※ 운영자 전체 접수 현황입니다. (성함 마스킹 표시 · 상태 변경 시 고객 이메일 안내 발송 가능)"];
+        if (typeof s.today === "number") parts.push("오늘 접수 " + s.today + "건");
+        if (typeof s.active === "number") parts.push("취소 제외 진행 " + s.active + "건");
+        return parts.join(" · ");
+      }
+
+      function adminMatches(it, q) {
         if (!q) return true;
-        const hay = (it.no + " " + it.name + " " + (it.tail || "") + " " + (it.car || "") + " " + (it.service || "") + " " + (it.status || "")).toLowerCase();
+        const hay = (it.no + " " + it.name + " " + it.nameFull + " " + (it.tail || "") + " " + (it.phoneDigits || "") + " " + (it.car || "") + " " + (it.service || "") + " " + (it.status || "")).toLowerCase();
         return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
       }
-      function renderTabs(all) {
+
+      function adminTabList() {
+        const all = adminItems || [];
+        const cancelCount = all.filter(function (i) { return i.status === "취소"; }).length;
+        return ["전체"].concat(ST).concat(cancelCount > 0 ? ["취소"] : []);
+      }
+
+      function renderAdminTabs(all) {
+        if (!tabsEl) return;
         const counts = { "전체": all.length };
         ST.forEach(function (s) { counts[s] = all.filter(function (i) { return i.status === s; }).length; });
+        counts["취소"] = all.filter(function (i) { return i.status === "취소"; }).length;
         tabsEl.innerHTML = "";
-        ["전체"].concat(ST).forEach(function (s) {
+        adminTabList().forEach(function (s) {
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "cg-status-tab" + (filter === s ? " active" : "");
+          b.className = "cg-status-tab" + (adminFilter === s ? " active" : "");
           b.setAttribute("data-st", s);
           b.setAttribute("role", "tab");
-          b.setAttribute("aria-selected", filter === s ? "true" : "false");
-          b.innerHTML = esc(s) + ' <span class="cnt">' + counts[s] + "</span>";
-          b.addEventListener("click", function () { filter = s; visible = PAGE; render(); });
+          b.setAttribute("aria-selected", adminFilter === s ? "true" : "false");
+          b.innerHTML = esc(s) + ' <span class="cnt">' + (counts[s] || 0) + "</span>";
+          b.addEventListener("click", function () { adminFilter = s; adminVisible = PAGE; renderAdmin(); });
           tabsEl.appendChild(b);
         });
       }
-      function renderList(all) {
-        const filtered = all.filter(function (i) { return (filter === "전체" || i.status === filter) && matches(i, query); });
+
+      function statusOptions(selected) {
+        return ST.concat(["취소"]).map(function (s) {
+          return '<option value="' + esc(s) + '"' + (s === selected ? " selected" : "") + '>' + esc(s) + "</option>";
+        }).join("");
+      }
+
+      function renderAdminList(all) {
+        if (!listEl) return;
+        const filtered = all.filter(function (i) { return (adminFilter === "전체" || i.status === adminFilter) && adminMatches(i, adminQuery); });
         if (totalEl) totalEl.textContent = String(all.length);
         if (!filtered.length) {
           listEl.innerHTML = '<div class="cg-status-empty">조건에 맞는 접수 내역이 없습니다. 검색어를 지우거나 다른 상태 탭을 눌러 보세요.</div>';
           if (moreEl) moreEl.hidden = true;
           return;
         }
-        const shown = filtered.slice(0, visible);
+        const shown = filtered.slice(0, adminVisible);
         listEl.innerHTML = shown.map(function (it) {
           const cls = ST_CLASS[it.status] || "st-wait";
-          return '<div class="cg-status-item' + (it.mine ? " is-mine" : "") + '">' +
+          return '<div class="cg-status-item">' +
             '<div class="cg-status-item-top"><span class="cg-status-no">' + esc(it.no) + '</span>' +
             '<span class="cg-status-badge ' + cls + '">' + esc(it.status) + '</span></div>' +
             '<div class="cg-status-main">' + esc(it.name) + '<span class="dot">·</span>' + esc(it.car || "차종 미입력") + '</div>' +
             '<div class="cg-status-sub"><span>' + esc(it.service || "서비스 미입력") + '</span><span>' + esc(it.date || "") + '</span>' +
-            '<span class="cg-status-tag' + (it.mine ? " mine" : "") + '">' + (it.mine ? "내 접수" : "운영 예시") + '</span></div>' +
+            '<span class="cg-status-tag live">실시간</span>' +
+            (it.email ? '' : '<span class="cg-status-tag">이메일 없음</span>') + '</div>' +
+            '<div class="cg-admin-ops">' +
+            '<select data-op="status" data-id="' + esc(it.no) + '" aria-label="' + esc(it.no) + ' 상태 변경">' + statusOptions(it.status) + '</select>' +
+            '<label><input type="checkbox" data-op="notify" data-id="' + esc(it.no) + '"' + (it.email ? ' checked' : ' disabled') + ' />이메일 알림</label>' +
+            '<button type="button" class="cg-admin-apply" data-op="apply" data-id="' + esc(it.no) + '">변경</button>' +
+            '</div>' +
             '</div>';
         }).join("");
         const remain = filtered.length - shown.length;
@@ -6197,96 +6819,169 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
           moreEl.textContent = "더보기 (남은 " + remain + "건)";
         }
       }
-      function render() {
-        const all = allItems();
-        renderTabs(all);
-        renderList(all);
+
+      function renderAdmin() {
+        const all = adminItems || [];
+        if (noteTextEl) noteTextEl.textContent = adminNoteText();
+        renderAdminTabs(all);
+        renderAdminList(all);
       }
-      function showMsg(text, isErr) {
-        if (!regMsg) return;
-        regMsg.hidden = false;
-        regMsg.textContent = text;
-        regMsg.classList.toggle("is-err", !!isErr);
-      }
-      function prefillReg() {
-        if (!regName || !regCar) return;
+
+      async function adminLoad(silent) {
+        if (!adminPin || adminLoading) return;
+        adminLoading = true;
         try {
-          if (!regName.value.trim()) {
-            const nameEl = document.getElementById("cgName");
-            if (nameEl && nameEl.value.trim()) regName.value = nameEl.value.trim();
+          const resp = await fetch(CARGOSU_API_URL.trim(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "admin_list", pin: adminPin })
+          });
+          const data = await resp.json();
+          if (!data || data.ok !== true) {
+            if (!silent) showAdminToast((data && data.error) ? String(data.error) : "운영자 전체 현황을 불러오지 못했습니다.", true);
+            return;
           }
-          if (!regCar.value.trim()) {
-            let car = "";
-            const add = function (id) { const el = document.getElementById(id); if (el && el.value && el.value.trim() && el.value !== "미정" && el.value !== "__custom__" && el.value.indexOf("선택") !== 0) car += (car ? " " : "") + el.value.trim(); };
-            add("cgVehModel"); add("cgModel");
-            const trimEl = document.getElementById("cgTyTrim");
-            if (trimEl && trimEl.value.trim()) car += (car ? " " : "") + trimEl.value.trim();
-            if (!car) { const carEl = document.getElementById("cgCar"); if (carEl && carEl.value.trim()) car = carEl.value.trim(); }
-            regCar.value = car;
+          applyAdminData(data);
+          renderAdmin();
+        } catch (err) {
+          if (!silent) showAdminToast("일시적인 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", true);
+        } finally {
+          adminLoading = false;
+        }
+      }
+
+      async function adminLogin() {
+        const pin = adminPinEl ? adminPinEl.value.trim() : "";
+        if (!pin) { showAdminGateMsg("운영자 비밀번호(PIN)를 입력해 주세요."); return; }
+        if (!CG_API_READY) { showAdminGateMsg("지금은 운영자 전체 현황을 사용할 수 없습니다. 자동 접수 서버(Apps Script)를 연결한 뒤 열립니다."); return; }
+        if (adminLoginBtn) adminLoginBtn.disabled = true;
+        try {
+          const resp = await fetch(CARGOSU_API_URL.trim(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "admin_list", pin: pin })
+          });
+          const data = await resp.json();
+          if (!data || data.ok !== true) {
+            showAdminGateMsg((data && data.error) ? String(data.error) : "운영자 비밀번호가 일치하지 않습니다.");
+            return;
           }
-          if (regService && typeof cgState !== "undefined" && cgState && cgState.plan) {
-            regService.value = cgState.plan === "accDay" ? "현장 동행 · 평일 주간" : (cgState.plan === "accNight" ? "현장 동행 · 야간·주말" : "카고수 신차 풀 리포트");
-          }
-        } catch (e) {}
-      }
-      if (searchEl) {
-        searchEl.addEventListener("input", function () { query = searchEl.value.trim(); visible = PAGE; render(); });
-      }
-      if (moreEl) {
-        moreEl.addEventListener("click", function () { visible += PAGE; renderList(allItems()); });
-      }
-      if (regToggle && regPanel) {
-        regToggle.addEventListener("click", function () {
-          const open = regPanel.hidden;
-          regPanel.hidden = !open;
-          regToggle.setAttribute("aria-expanded", open ? "true" : "false");
-          if (open) { prefillReg(); if (regName) regName.focus(); }
-        });
-      }
-      if (regCancel && regPanel && regToggle) {
-        regCancel.addEventListener("click", function () {
-          regPanel.hidden = true;
-          regToggle.setAttribute("aria-expanded", "false");
-        });
-      }
-      if (regSubmit) {
-        regSubmit.addEventListener("click", function () {
-          const rawName = regName ? regName.value.trim() : "";
-          if (!rawName) { showMsg("신청자 성함을 입력해 주세요.", true); if (regName) regName.focus(); return; }
-          const now = new Date();
-          const yy = String(now.getFullYear()).slice(2);
-          const mm = String(now.getMonth() + 1).padStart(2, "0");
-          const dd = String(now.getDate()).padStart(2, "0");
-          const prefix = "CG-" + yy + mm + dd + "-";
-          const all = allItems();
-          const todayCount = all.filter(function (x) { return String(x.no || "").indexOf(prefix) === 0; }).length;
-          const no = prefix + String(todayCount + 1).padStart(2, "0");
-          const clean = rawName.replace(/\s+/g, "");
-          const entry = {
-            no: no,
-            name: maskName(rawName),
-            tail: clean.slice(-1),
-            car: (regCar && regCar.value.trim()) || "차종 미입력",
-            service: (regService && regService.value) || "카고수 신차 풀 리포트",
-            status: "접수중",
-            date: now.getFullYear() + "-" + mm + "-" + dd
-          };
-          mineArr.unshift(entry);
-          saveMine();
-          filter = "전체"; query = ""; visible = PAGE;
+          adminPin = pin;
+          adminFilter = "전체"; adminQuery = ""; adminVisible = PAGE;
           if (searchEl) searchEl.value = "";
-          render();
-          if (regPanel) regPanel.hidden = true;
-          if (regToggle) regToggle.setAttribute("aria-expanded", "false");
-          if (regName) regName.value = "";
-          if (regCar) regCar.value = "";
-          showMsg("✅ 접수번호 " + no + " (" + entry.name + " · 접수중)이(가) 등록되었습니다. 이 기기에만 저장되며, 실시간 전체 조회는 접수 확인 문자로 안내드립니다.", false);
+          applyAdminData(data);
+          if (adminPinEl) adminPinEl.value = "";
+          if (adminGate) adminGate.hidden = true;
+          if (adminToggle) adminToggle.hidden = true;
+          if (adminBoard) adminBoard.hidden = false;
+          showAdminGateMsg("");
+          showAdminToast("");
+          renderAdmin();
+        } catch (err) {
+          showAdminGateMsg("일시적인 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+        } finally {
+          if (adminLoginBtn) adminLoginBtn.disabled = false;
+        }
+      }
+
+      function adminLogoutFn() {
+        adminPin = "";
+        adminItems = null; adminCounts = null; adminSummary = null;
+        adminFilter = "전체"; adminQuery = ""; adminVisible = PAGE;
+        if (adminBoard) adminBoard.hidden = true;
+        if (adminGate) adminGate.hidden = true;
+        if (adminToggle) { adminToggle.hidden = false; adminToggle.setAttribute("aria-expanded", "false"); }
+        if (tabsEl) tabsEl.innerHTML = "";
+        if (listEl) listEl.innerHTML = "";
+        if (totalEl) totalEl.textContent = "0";
+        if (searchEl) searchEl.value = "";
+        if (moreEl) moreEl.hidden = true;
+        if (adminPinEl) adminPinEl.value = "";
+        showAdminGateMsg("");
+        showAdminToast("");
+      }
+
+      async function adminApplyStatus(receiptId, newStatus, notify, btn) {
+        if (!adminPin || !receiptId) return;
+        if (btn) { btn.disabled = true; btn.textContent = "변경 중…"; }
+        try {
+          const resp = await fetch(CARGOSU_API_URL.trim(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "admin_update", pin: adminPin, receiptId: receiptId, status: newStatus, notifyCustomer: !!notify })
+          });
+          const data = await resp.json();
+          if (!data || data.ok !== true) {
+            showAdminToast((data && data.error) ? String(data.error) : "상태를 변경하지 못했습니다.", true);
+            if (btn) { btn.disabled = false; btn.textContent = "변경"; }
+            return;
+          }
+          let msg = "접수번호 " + receiptId + " 상태를 [" + newStatus + "]로 변경했습니다.";
+          if (data.notifyResult === "sent") msg += " 고객 이메일로 변경 안내를 보냈습니다.";
+          else if (data.notifyResult === "no_email") msg += " 고객 이메일이 없어 메일은 보내지 않았습니다.";
+          else if (data.notifyResult === "failed") msg += " 상태는 바뀌었지만 이메일 발송에는 실패했습니다.";
+          await adminLoad(true);
+          showAdminToast(msg, data.notifyResult === "failed");
+        } catch (err) {
+          showAdminToast("일시적인 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", true);
+          if (btn) { btn.disabled = false; btn.textContent = "변경"; }
+        }
+      }
+
+      if (adminToggle) {
+        adminToggle.addEventListener("click", function () {
+          if (!adminGate) return;
+          setAdminGateOpen(adminGate.hidden);
         });
       }
-      // '신청 문구 복사하기'를 누르면 등록 폼이 열릴 때 성함·차종이 자동으로 채워지도록 준비
-      const copyBtn = document.getElementById("cgCopyBtn");
-      if (copyBtn) copyBtn.addEventListener("click", function () { prefillReg(); });
-      render();
+      if (adminCancel) adminCancel.addEventListener("click", function () { setAdminGateOpen(false); });
+      if (adminLoginBtn) adminLoginBtn.addEventListener("click", adminLogin);
+      if (adminPinEl) adminPinEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); adminLogin(); } });
+      if (adminLogout) adminLogout.addEventListener("click", adminLogoutFn);
+      if (refreshBtn) refreshBtn.addEventListener("click", function () { adminLoad(false); });
+      if (searchEl) searchEl.addEventListener("input", function () { adminQuery = searchEl.value.trim(); adminVisible = PAGE; renderAdmin(); });
+      if (moreEl) moreEl.addEventListener("click", function () { adminVisible += PAGE; renderAdminList(adminItems || []); });
+      if (listEl) {
+        listEl.addEventListener("click", function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest(".cg-admin-apply") : null;
+          if (!btn) return;
+          const itemEl = btn.closest(".cg-status-item");
+          const sel = itemEl ? itemEl.querySelector('select[data-op="status"]') : null;
+          const chk = itemEl ? itemEl.querySelector('input[data-op="notify"]') : null;
+          if (!sel) return;
+          adminApplyStatus(btn.getAttribute("data-id"), sel.value, chk && chk.checked, btn);
+        });
+      }
+
+      // 접수 완료 직후 이 기기에 본인 기록(해시) 남기기 — 준비 모드 시연 조회용
+      window.cgStatusAddMine = function (entry) {
+        if (!entry || !entry.no) return;
+        const rec = {
+          no: entry.no,
+          name: entry.name || "",
+          tail: entry.tail || "",
+          car: entry.car || "",
+          service: entry.service || "",
+          status: entry.status || "접수중",
+          date: entry.date || "",
+          memo: entry.memo || "",
+          updatedAt: entry.date || "",
+          phoneHash: entry.phone ? hashStr("p:" + digitsOf(entry.phone)) : "",
+          nameHash: entry.rawName ? hashStr("n:" + normName(entry.rawName)) : ""
+        };
+        mineArr = mineArr.filter(function (x) { return x.no !== entry.no; });
+        mineArr.unshift(rec);
+        saveMine();
+      };
+      // 접수 직후 호출 — 운영자 보드가 열려 있을 때만 새로고침 (고객 화면은 아무것도 자동 요청하지 않음)
+      window.cgStatusRefresh = function () {
+        if (adminPin && adminBoard && !adminBoard.hidden) return adminLoad(true);
+        return Promise.resolve();
+      };
+      // ⑧ 접수현황 링크를 누를 때: 운영자 로그인 상태면 최신 목록 새로고침
+      document.querySelectorAll('a[href="#cargosuStatus"]').forEach(function (a) {
+        a.addEventListener("click", function () { if (adminPin && adminBoard && !adminBoard.hidden) adminLoad(true); });
+      });
     })();
 
 
