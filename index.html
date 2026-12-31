@@ -4546,6 +4546,19 @@
     .cg-stepflow-d { color: #1E293B; font-weight: 500; }
     .cg-stepflow-foot { margin: 0; padding: 10px 0 0; border-top: 1px solid #BFDBFE; font-size: 14px; font-weight: 600; line-height: 1.62; color: #1E3A8A; word-break: keep-all; }
     .cg-contract-note .cg-stepflow-foot strong { color: #1D4ED8; font-weight: 800; }
+    /* 카고수 2027-01-01: ⑥ 흐름도 6박스 · 1~6 번호 목록 = 클릭 이동 버튼 */
+    .cg-apply-step { font-family: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, transform .08s ease; }
+    .cg-apply-step:hover:not(.on) { background: #DBEAFE; }
+    .cg-apply-step:active { transform: translateY(1px); }
+    .cg-apply-step:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+    .cg-stepflow-item { padding: 0; }
+    .cg-stepflow-btn { display: flex; align-items: flex-start; gap: 9px; width: 100%; margin: 0; padding: 11px 2px; border: 0; border-radius: 9px; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease; }
+    .cg-stepflow-btn:hover { background: #DBEAFE; }
+    .cg-stepflow-btn:active { background: #BFDBFE; }
+    .cg-stepflow-btn:focus-visible { outline: 2px solid #1D4ED8; outline-offset: -2px; }
+    .cg-stepflow-btn .cg-stepflow-txt { flex: 1 1 auto; min-width: 0; display: block; }
+    .cg-stepflow-go { flex: 0 0 auto; align-self: center; font-size: 12px; font-weight: 800; color: #1D4ED8; white-space: nowrap; letter-spacing: -0.02em; }
+    .cg-contract-final { scroll-margin-top: calc(var(--sy-hdr-h, 190px) + 12px); }
     @media (min-width: 481px) { .cg-apply-steps.cg-apply-steps-6 { gap: 6px; } }
 
     /* ── 카고수 2027-01-01: 고객 주소 · 출고·방문 희망 지역 — 주소 찾기 + 지도·주변·내비 원터치 ── */
@@ -5190,21 +5203,21 @@
       </div>
 
       <div class="cg-apply-steps cg-apply-steps-6" aria-label="신청·계약·결제 6단계 흐름">
-        <div class="cg-apply-step on"><b>①</b>기본자료 입력</div>
-        <div class="cg-apply-step"><b>②</b>서비스 선택</div>
-        <div class="cg-apply-step"><b>③</b>약관 동의</div>
-        <div class="cg-apply-step"><b>④</b>신청 접수</div>
-        <div class="cg-apply-step"><b>⑤</b>결제</div>
-        <div class="cg-apply-step"><b>⑥</b>계약서 발송</div>
+        <button type="button" class="cg-apply-step on" data-cg-jump="1" aria-label="1 기본자료 입력 위치로 이동"><b aria-hidden="true">①</b>기본자료 입력</button>
+        <button type="button" class="cg-apply-step" data-cg-jump="2" aria-label="2 서비스 선택 위치로 이동"><b aria-hidden="true">②</b>서비스 선택</button>
+        <button type="button" class="cg-apply-step" data-cg-jump="3" aria-label="3 약관 동의 위치로 이동"><b aria-hidden="true">③</b>약관 동의</button>
+        <button type="button" class="cg-apply-step" data-cg-jump="4" aria-label="4 신청 접수 위치로 이동"><b aria-hidden="true">④</b>신청 접수</button>
+        <button type="button" class="cg-apply-step" data-cg-jump="5" aria-label="5 결제 위치로 이동"><b aria-hidden="true">⑤</b>결제</button>
+        <button type="button" class="cg-apply-step" data-cg-jump="6" aria-label="6 계약서 발송 위치로 이동"><b aria-hidden="true">⑥</b>계약서 발송</button>
       </div>
       <div class="cg-contract-note cg-stepflow" id="cgContractFlowNote" aria-label="신청·계약·결제 6단계 안내">
         <ol class="cg-stepflow-ol">
-          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">1</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">기본자료 입력</strong></p></li>
-          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">2</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">서비스 선택</strong><span class="cg-stepflow-d"> — 풀(Full) 리포트·계약 동행·출고 동행·예상 금액 VAT 포함</span></p></li>
-          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">3</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">약관 동의</strong><span class="cg-stepflow-d"> — 취소·환불·유효기간 등 주요 조건 확인</span></p></li>
-          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">4</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">신청 접수</strong><span class="cg-stepflow-d"> — 신청 접수하기 누르면 접수번호 즉시 발급</span></p></li>
-          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">5</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">결제</strong><span class="cg-stepflow-d"> — 접수번호 확인 후 카드·간편결제(페이앱) 또는 무통장 입금 (장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내)</span></p></li>
-          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">6</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">계약서 발송</strong><span class="cg-stepflow-d"> — 결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 발송</span></p></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="1" aria-label="1 기본자료 입력 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">1</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">기본자료 입력</strong></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="2" aria-label="2 서비스 선택 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">2</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">서비스 선택</strong><span class="cg-stepflow-d"> — 풀(Full) 리포트·계약 동행·출고 동행·예상 금액 VAT 포함</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="3" aria-label="3 약관 동의 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">3</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">약관 동의</strong><span class="cg-stepflow-d"> — 취소·환불·유효기간 등 주요 조건 확인</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="4" aria-label="4 신청 접수 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">4</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">신청 접수</strong><span class="cg-stepflow-d"> — 신청 접수하기 누르면 접수번호 즉시 발급</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="5" aria-label="5 결제 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">5</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">결제</strong><span class="cg-stepflow-d"> — 접수번호 확인 후 카드·간편결제(페이앱) 또는 무통장 입금 (장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내)</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="6" aria-label="6 계약서 발송 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">6</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">계약서 발송</strong><span class="cg-stepflow-d"> — 결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 발송</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
         </ol>
         <p class="cg-stepflow-foot">※ ④ 신청 접수 시 입력하신 이메일로 <strong>접수 확인 안내(접수번호·신청 서비스·발송 일정)</strong>가 자동 발송되며, 진행 상황은 <strong>⑧접수현황</strong>에서 본인 전화번호로 실시간 확인하실 수 있습니다.</p>
       </div>
@@ -10956,6 +10969,35 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       window.addEventListener("hashchange", function () {
         jumpTo((location.hash || "").slice(1));
       });
+    })();
+  </script>
+  <script>
+    // ── 카고수 2027-01-01: ⑥ 신청·계약·결제 흐름도 6박스 · 1~6 번호 목록 클릭 시 해당 섹션으로 부드럽게 이동 ──
+    (function () {
+      const CG_JUMP_MAP = { "1": "cgStep1", "2": "cgStep0", "3": "cgStep2", "4": "cgStep4", "5": "cgStep5", "6": "cgContractFinal" };
+      const steps = Array.from(document.querySelectorAll(".cg-apply-steps-6 .cg-apply-step"));
+      function setActiveStep(n) {
+        steps.forEach(function (b, i) {
+          const on = (i + 1) === n;
+          b.classList.toggle("on", on);
+          if (on) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+        });
+      }
+      function cgJumpToStep(n) {
+        const target = document.getElementById(CG_JUMP_MAP[String(n)] || "");
+        if (!target) return;
+        setActiveStep(Number(n));
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      document.querySelectorAll("[data-cg-jump]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          cgJumpToStep(btn.getAttribute("data-cg-jump"));
+        });
+      });
+      const initIdx = steps.findIndex(function (b) { return b.classList.contains("on"); });
+      if (initIdx >= 0) setActiveStep(initIdx + 1);
     })();
   </script>
 </body>
