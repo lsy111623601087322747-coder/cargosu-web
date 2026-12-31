@@ -3429,6 +3429,12 @@
     .cg-status-actions[hidden] { display: none; }
 
 
+    /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 5단계 흐름 배지(기본자료 입력 → 서비스 선택 → 약관 동의 → 결제 → 계약서 발송) ── */
+    .cg-apply-steps.cg-apply-steps-5 { gap: 2px; }
+    .cg-apply-steps.cg-apply-steps-5 .cg-apply-step { font-size: 10px; padding: 7px 1px; gap: 2px; letter-spacing: -0.03em; }
+    .cg-apply-steps.cg-apply-steps-5 > em { font-size: 10px; }
+    @media (max-width: 360px) { .cg-apply-steps.cg-apply-steps-5 .cg-apply-step { font-size: 9.2px; letter-spacing: -0.045em; } .cg-apply-steps.cg-apply-steps-5 > em { font-size: 9px; } }
+
     /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 메뉴 폭 맞춤 · 계약 흐름 안내 · 계산기 추가 시간 그리드 ── */
     .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 10.2px; letter-spacing: -0.055em; }
     @media (max-width: 360px) { .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 9.2px; letter-spacing: -0.06em; } }
@@ -4248,54 +4254,28 @@
     <section class="cg-sec sy-anchor" id="cargosuApply" aria-label="신청·계약·결제">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
-        <p>① 서비스 선택·예상 비용 계산 → ② 기본 정보 입력·접수 → ③ 계약서 PDF 확인(OK) → ④ 결제 완료 → <strong>최종 계약 확정</strong></p>
+        <p>① 기본자료 입력 → ② 서비스 선택 → ③ 약관 동의 → ④ 결제 → ⑤ <strong>계약서 발송</strong></p>
       </div>
 
-      <div class="cg-apply-steps" aria-label="신청·계약·결제 4단계 흐름">
-        <div class="cg-apply-step on"><b>①</b>서비스 선택·계산</div>
+      <div class="cg-apply-steps cg-apply-steps-5" aria-label="신청·계약·결제 5단계 흐름">
+        <div class="cg-apply-step on"><b>①</b>기본자료 입력</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>②</b>기본 정보 입력·접수</div>
+        <div class="cg-apply-step"><b>②</b>서비스 선택</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>③</b>계약서 PDF 확인(OK)</div>
+        <div class="cg-apply-step"><b>③</b>약관 동의</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>④</b>결제 → 최종 계약</div>
+        <div class="cg-apply-step"><b>④</b>결제</div>
+        <em aria-hidden="true">→</em>
+        <div class="cg-apply-step"><b>⑤</b>계약서 발송</div>
       </div>
-      <div class="cg-contract-note" id="cgContractFlowNote">선택하신 내용으로 <strong>계약서 PDF를 발송(이메일·카카오톡)</strong>해 드리며, <strong>내용 확인(OK)과 결제</strong>가 모두 완료되면 <strong>최종 계약이 확정</strong>되고 <strong>⑧접수현황</strong>에서 본인 전화번호로 조회하실 수 있습니다.</div>
+      <div class="cg-contract-note" id="cgContractFlowNote">① <strong>기본자료 입력</strong> → ② <strong>서비스 선택</strong>(풀(Full) 리포트 · 계약 동행 · 출고 동행 · 예상 금액 VAT 포함) → ③ <strong>약관 동의</strong>(취소·환불·유효기간 등 주요 조건 확인) → ④ <strong>결제</strong>(무통장 입금 또는 페이앱 보안결제 · 장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내) → ⑤ <strong>계약서 발송</strong>. 결제가 완료되면 <strong>결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 보내드리고</strong>, 진행 상황은 <strong>⑧접수현황</strong>에서 본인 전화번호로 실시간 확인하실 수 있습니다.</div>
 
       <div class="cg-wrap">
-        <!-- ── STEP 1: 서비스 선택 · 예상 비용 계산 ───────────────────── -->
-        <div class="cg-ticket" id="cgStep0"><span class="cg-ticket-no">①</span><div><strong>서비스 선택 · 예상 비용 계산</strong><span class="t-sub">서비스를 고르시면 예상 비용이 바로 계산됩니다</span></div></div>
-        <div class="cg-block cg-course-block" id="cgPlanBlock" aria-label="서비스 선택 계산기">
-          <div class="cg-label">1. 서비스 선택 (VAT 포함 · 전액 일시불)</div>
-          <div class="cg-plan-opts" id="cgPlans"></div>
-          <div class="cg-combo-row" id="cgComboWrap" hidden>
-            <label class="cg-check" for="cgComboReport">
-              <input type="checkbox" id="cgComboReport" />
-              <span><strong>＋ 카고수 신차 풀 리포트 함께 받기 (+10만 원)</strong>
-                <small>현장 동행 전에 풀 리포트를 먼저 받아 두시면 매장에서 비교·질문이 훨씬 쉬워집니다.</small></span>
-            </label>
-          </div>
-          <div id="cgAccExtra" hidden>
-            <div class="cg-sublabel">현장 동행 추가 시간 <small>— 기본 2시간 · 시간당 +3만 원</small></div>
-            <div class="cg-hours-opts" id="cgExtraHours"></div>
-            <label class="cg-check cg-far-opt" for="cgFar">
-              <input type="checkbox" id="cgFar" />
-              <span><strong>장거리 방문 동행 (실비 별도 협의)</strong> <small>왕복 2시간 이상 지방 방문 시 선택</small></span>
-            </label>
-          </div>
-          <div class="cg-quick-calc" id="cgQuickCalc" aria-live="polite" aria-label="예상 비용">
-            <div class="cg-quick-head"><span>예상 비용</span><small>선택 즉시 반영 · VAT 포함 · 만 원 단위 · 전액 일시불</small></div>
-            <div class="cg-quick-amount" id="cgQuickAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
-            <div class="cg-quick-detail" id="cgQuickDetail"></div>
-          </div>
-          <div class="cg-cal-note">※ 종이 인쇄본 우체국 등기 발송(+20,000원 · 발송비 포함)은 아래 <strong>자료 수령 방법</strong>에서 추가하실 수 있습니다. 자세한 요금은 <a href="#cargosuPricing">⑤가격 메뉴</a>를 확인해 주세요.</div>
-        </div>
-
-        <!-- ── STEP 2: 기본 정보 입력·접수 ─────────────────────────── -->
-        <div class="cg-ticket" id="cgStep1"><span class="cg-ticket-no">②</span><div><strong>기본 정보 입력 · 접수</strong><span class="t-sub">성함·연락처 → 고객 유형 → 면허·구매자금·용도·미팅 장소까지 입력해 주세요</span></div></div>
+        <!-- ── STEP 1: 기본자료 입력 ─────────────────────────────────── -->
+        <div class="cg-ticket" id="cgStep1"><span class="cg-ticket-no">①</span><div><strong>기본자료 입력</strong><span class="t-sub">성함·연락처·희망 차종/예산·용도 등 기본 정보를 입력해 주세요</span></div></div>
 
         <div class="cg-block" id="cgContactBlock">
-          <div class="cg-label">2-1. 연락처 — 성함 · 회신받을 연락처 · 이메일 · 카카오톡 ID</div>
+          <div class="cg-label">1-1. 연락처 — 성함 · 회신받을 연락처 · 이메일 · 카카오톡 ID</div>
           <div class="inq-fields" style="margin-top:6px;">
             <div class="inq-field">
               <label for="cgName">신청자 성함</label>
@@ -4338,7 +4318,7 @@
         </div>
 
         <div class="cg-block sy-anchor" id="cgApplyBlock">
-          <div class="cg-label">2-2. 고객 유형 — 내 상황에 맞춰 고르세요 (30초)</div>
+          <div class="cg-label">1-2. 고객 유형 — 내 상황에 맞춰 고르세요 (30초)</div>
           <div class="cg-type-card" id="cgTypeCard" aria-label="고객 유형별 스마트 맞춤 신청서">
             <div class="cg-type-head">
               <div class="cg-type-title">내 상황에 맞춰 고르세요 <em>(30초)</em></div>
@@ -4515,7 +4495,7 @@
         </div>
 
         <div class="cg-block" id="cgBaseCondBlock">
-          <div class="cg-label">2-3. 운전 면허 · 구매자금 · 보유 차량</div>
+          <div class="cg-label">1-3. 운전 면허 · 구매자금 · 보유 차량</div>
 
           <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">1-3-1. 운전 자격 기준 (본인 면허 · 도로교통법 시행규칙 별표 18)</div>
           <div class="cg-opts" id="cgLicenses"></div>
@@ -4591,7 +4571,7 @@
         </div>
 
         <div class="cg-block">
-          <div class="cg-label">2-4. 자동차 용도 · 유지비 계산용 주행 정보</div>
+          <div class="cg-label">1-4. 자동차 용도 · 유지비 계산용 주행 정보</div>
           <div class="cg-opts" id="cgUsages"></div>
           <div class="cg-inputs" style="margin-top:8px;">
             <div class="cg-field" id="cgCommuteWrap">
@@ -4634,7 +4614,7 @@
         </div>
 
         <div class="cg-block" id="cgMeetBox" aria-label="동행 미팅 장소" hidden>
-          <div class="cg-label">2-5. 동행 미팅 장소 · 일정 안내 (현장 동행 시)</div>
+          <div class="cg-label">1-5. 동행 미팅 장소 · 일정 안내 (현장 동행 시)</div>
           <div class="cg-meet-opts" role="radiogroup" aria-label="동행 미팅 장소 선택">
             <label class="cg-meet-opt on" for="cgMeetHome">
               <input type="radio" name="cgMeetMode" id="cgMeetHome" value="home" checked />
@@ -4767,6 +4747,34 @@
             <div class="attach-note">현장·차량 사진, 견적서·계약서 초안 등은 접수 후 담당자가 안내드리는 문자·카톡·이메일로 보내 주세요. (파일 자체는 자동 접수에 포함되지 않으며, 선택하신 파일 이름 목록만 접수 내용에 함께 표시됩니다.)</div>
           </div>
 
+        <!-- ── STEP 2: 서비스 선택 · 예상 금액 확인 ───────────────────── -->
+        <div class="cg-ticket" id="cgStep0"><span class="cg-ticket-no">②</span><div><strong>서비스 선택</strong><span class="t-sub">풀(Full) 리포트 · 계약 동행 · 출고 동행 · 예상 금액(VAT 포함)이 바로 계산됩니다</span></div></div>
+        <div class="cg-block cg-course-block" id="cgPlanBlock" aria-label="서비스 선택 계산기">
+          <div class="cg-label">2-1. 서비스 선택 (VAT 포함 · 전액 일시불)</div>
+          <div class="cg-plan-opts" id="cgPlans"></div>
+          <div class="cg-combo-row" id="cgComboWrap" hidden>
+            <label class="cg-check" for="cgComboReport">
+              <input type="checkbox" id="cgComboReport" />
+              <span><strong>＋ 카고수 신차 풀 리포트 함께 받기 (+10만 원)</strong>
+                <small>현장 동행 전에 풀 리포트를 먼저 받아 두시면 매장에서 비교·질문이 훨씬 쉬워집니다.</small></span>
+            </label>
+          </div>
+          <div id="cgAccExtra" hidden>
+            <div class="cg-sublabel">현장 동행 추가 시간 <small>— 기본 2시간 · 시간당 +3만 원</small></div>
+            <div class="cg-hours-opts" id="cgExtraHours"></div>
+            <label class="cg-check cg-far-opt" for="cgFar">
+              <input type="checkbox" id="cgFar" />
+              <span><strong>장거리 방문 동행 (실비 별도 협의)</strong> <small>왕복 2시간 이상 지방 방문 시 선택</small></span>
+            </label>
+          </div>
+          <div class="cg-quick-calc" id="cgQuickCalc" aria-live="polite" aria-label="예상 비용">
+            <div class="cg-quick-head"><span>예상 비용</span><small>선택 즉시 반영 · VAT 포함 · 만 원 단위 · 전액 일시불</small></div>
+            <div class="cg-quick-amount" id="cgQuickAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
+            <div class="cg-quick-detail" id="cgQuickDetail"></div>
+          </div>
+          <div class="cg-cal-note">※ 종이 인쇄본 우체국 등기 발송(+20,000원 · 발송비 포함)은 아래 <strong>자료 수령 방법</strong>에서 추가하실 수 있습니다. 자세한 요금은 <a href="#cargosuPricing">⑤가격 메뉴</a>를 확인해 주세요.</div>
+        </div>
+
         <div class="cg-block" id="cgSummaryBlock">
           <div class="cg-est sy-anchor" id="cgEstimate" aria-live="polite" aria-label="선택한 서비스 · 예상 금액 요약">
             <div class="cg-est-head">
@@ -4823,10 +4831,10 @@
           </details>
         </div>
 
-        <!-- ── STEP 3: 약관·계약서 동의 체크 (1회) ─────────────────────── -->
-        <div class="cg-ticket" id="cgStep2"><span class="cg-ticket-no">③</span><div><strong>계약서 내용 확인 · 동의(OK)</strong><span class="t-sub">필수 5항목 확인·동의 후 접수해 주세요 · 접수 후 계약서 PDF를 이메일·카카오톡으로 보내드립니다</span></div></div>
+        <!-- ── STEP 3: 약관 동의 (1회) ───────────────────────────────── -->
+        <div class="cg-ticket" id="cgStep2"><span class="cg-ticket-no">③</span><div><strong>약관 동의</strong><span class="t-sub">취소·환불·유효기간 등 주요 조건을 확인하고 체크해 주세요 (필수 5항목)</span></div></div>
 <div class="cg-block" style="margin-top:16px;">
-          <div class="cg-label">③ 계약서 동의 체크 — 계약 핵심 조건 및 개인정보 제공·활용 동의 (필수 5항목 · 1회)</div>
+          <div class="cg-label">3-1. 약관 동의 체크 — 취소·환불·유효기간 등 계약 핵심 조건 및 개인정보 제공·활용 동의 (필수 5항목 · 1회)</div>
           <div class="cg-checks">
             <label class="cg-check" style="background:rgba(216,180,80,0.12); border:1px solid rgba(216,180,80,0.45); border-radius:10px; padding:10px 12px; margin-bottom:4px;">
               <input type="checkbox" id="cgAgreeAll" />
@@ -4840,8 +4848,8 @@
           </div>
         </div>
 
-        <!-- ── STEP 4: 신청 접수 · 결제 ───────────────────────────────── -->
-        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>결제 완료 → 최종 계약 확정</strong><span class="t-sub">확인(OK)·결제가 모두 완료되면 최종 계약 확정 · ⑧접수현황에서 본인 전화번호로 조회</span></div></div>
+        <!-- ── STEP 4: 결제 · 신청 접수 ───────────────────────────────── -->
+        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>결제</strong><span class="t-sub">무통장 입금 또는 페이앱 보안결제 · 변동 건은 접수 후 확정 금액 안내 · 접수 후 결제 완료 직후 계약서 PDF 발송</span></div></div>
 
         <div class="cg-block" id="cgPayBlock">
           <div class="cg-label">4-1. 결제 안내 — 미리 골라 두시면 접수 완료 카드에 바로 안내됩니다</div>
@@ -4883,7 +4891,7 @@
 
         <div class="cg-block" id="cgOutputBlock" style="margin-top:8px;">
           <div class="cg-submit-box" id="cgSubmitBox">
-            <div class="cg-submit-title">④-2. 신청 내용 확인 후 버튼 한 번으로 접수해 주세요</div>
+            <div class="cg-submit-title">4-2. 신청 내용 확인 후 버튼 한 번으로 접수해 주세요</div>
             <button type="button" class="cg-submit-btn" id="cgSubmitBtn">📨 신청 접수하기</button>
             <div class="cg-submit-note" id="cgSubmitNote">※ 버튼을 누르면 접수번호가 즉시 발급되고, 상담 담당자(에스와이(SY)글로벌 카고수)에게 접수 알림이 바로 전달됩니다. 입력하신 정보는 상담·견적·자료 발송 목적으로만 사용됩니다.</div>
             <div class="cg-submit-msg" id="cgSubmitMsg" role="status" aria-live="polite" hidden></div>
@@ -4923,14 +4931,13 @@
         </details>
 
         <div class="cg-contract-final" id="cgContractFinal">
-          <div class="cg-contract-final-title">✅ 최종 계약 확정 안내</div>
+          <div class="cg-contract-final-title">✅ ⑤ 계약서 발송 안내</div>
           <ol>
-            <li>신청 내용이 접수되면, 선택하신 서비스·금액·조건으로 작성한 <strong>계약서 PDF</strong>를 이메일·카카오톡으로 보내드립니다.</li>
-            <li>계약서 내용을 확인하시고 <strong>확인(OK)</strong>로 응답해 주세요.</li>
-            <li>이용료를 <strong>결제</strong>(무통장 입금 또는 페이앱)해 주세요.</li>
-            <li><strong>확인(OK) + 결제</strong>가 모두 완료되면 <strong>최종 계약 확정</strong> — <strong>⑧접수현황</strong>에서 <strong>본인 전화번호</strong>로 조회하실 수 있습니다.</li>
+            <li>신청 접수와 <strong>결제</strong>(무통장 입금 또는 페이앱 보안결제)가 완료되면, 선택하신 서비스·금액·조건으로 작성한 <strong>계약서 PDF</strong>를 <strong>결제 완료 직후 이메일·카카오톡으로 보내드립니다.</strong></li>
+            <li>계약서는 결제하신 내용 그대로 작성되어 발송되며, 내용에 문의가 있으시면 언제든 연락 주시면 안내해 드립니다.</li>
+            <li>진행 상황(접수·결제·계약서 발송)은 <strong>⑧접수현황</strong>에서 <strong>본인 전화번호</strong>로 실시간 조회하실 수 있습니다.</li>
           </ol>
-          <div class="cg-contract-final-note">※ 계약서 발송·확인(OK)·접수 현황 반영은 담당자가 접수 내용을 확인해 처리합니다. 결제만 완료된 단계에서는 최종 계약이 확정되지 않습니다.</div>
+          <div class="cg-contract-final-note">※ 계약서 발송과 접수 현황 반영은 담당자가 접수 내용을 확인해 처리하며, 영업일(09:00~18:00) 접수분은 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다.</div>
         </div>
 
         <div class="cg-summary">
