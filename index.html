@@ -4652,6 +4652,56 @@
       .cg-tabnav-btn { min-height: 60px; padding: 8px 10px; }
       .cg-tabnav-name { font-size: 15px; letter-spacing: -0.03em; }
     }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       카고수 v48 (2027-01-01) — 저작권 · 무단 복제 법적 고지 + 웹 복제 방어
+       · 화면 복제·우클릭·드래그·복사·단축키·인쇄 억제(최선 노력)
+       · 고객 입력칸·복사 허용 영역(input/textarea/select/contenteditable/#cgOutput/.cg-allow-copy/pre/code/tel·mailto)은 100% 예외
+       ══════════════════════════════════════════════════════════════════════ */
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, textarea, select, [contenteditable="true"], .cg-allow-copy, #cgOutput, pre, code,
+    a[href^="tel:"], a[href^="mailto:"] {
+      -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important;
+    }
+    img { pointer-events: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+    .lightbox img { pointer-events: auto; } /* 확대 보기(cert 라이트박스) 이미지는 기존 닫힘 동작 유지 */
+
+    /* ⑦법적안전 — 저작권 · 무단 복제 금지 안내 박스 */
+    .cg-copy-legal { margin-top: 14px; border: 1.5px solid #FDE68A; border-radius: 16px; background: #FFFBEB; padding: 15px 15px 16px; }
+    .cg-copy-legal-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: #92400E; word-break: keep-all; }
+    .cg-copy-legal p { margin: 0; font-size: 15px; line-height: 1.68; color: #1E293B; word-break: keep-all; }
+
+    /* ⑧접수현황 footer — © 줄 바로 아래 1줄 경고 */
+    .cg-foot-copywarn { margin-top: 4px; font-size: 13.5px; font-weight: 800; color: #B45309; word-break: keep-all; }
+
+    /* ③풀 리포트 28쪽 샘플 영역 — 옅은 대각선 워터마크 오버레이(클릭·스크롤 방해 0) */
+    #cgSampleBox { position: relative; }
+    #cgSampleBox::after {
+      content: "";
+      position: absolute; inset: 0; z-index: 2;
+      pointer-events: none;
+      border-radius: 14px;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27132%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2772%27%20text-anchor%3D%27middle%27%20font-family%3D%27Pretendard%2CApple%20SD%20Gothic%20Neo%2CMalgun%20Gothic%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27800%27%20fill%3D%27%231D4ED8%27%20letter-spacing%3D%270.5%27%20transform%3D%27rotate%28-24%20120%2066%29%27%3ECARGOSU%20%C2%B7%20%EB%AC%B4%EB%8B%A8%20%EB%B3%B5%EC%A0%9C%20%EA%B8%88%EC%A7%80%3C%2Ftext%3E%3C%2Fsvg%3E");
+      background-repeat: repeat;
+      background-size: 240px 132px;
+      opacity: 0.07;
+    }
+
+    /* 인쇄(@media print) 방어 — 본문 숨기고 경고 문구만 중앙 표시 */
+    @media print {
+      body * { visibility: hidden !important; }
+      body::after {
+        content: "© 2026 CARGOSU · 에스와이(SY)글로벌 — 본 페이지의 무단 인쇄·복제·배포는 금지됩니다. (민·형사상 법적 책임)";
+        visibility: visible !important;
+        position: fixed; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        padding: 24mm 16mm;
+        text-align: center;
+        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15pt; font-weight: 800; line-height: 1.7; letter-spacing: -0.01em;
+        color: #111827; word-break: keep-all;
+      }
+    }
   </style>
 </head>
 <body>
@@ -6129,6 +6179,11 @@
         </ul>
       </div>
 
+      <div class="cg-copy-legal" role="note" aria-label="저작권 · 무단 복제 금지 안내">
+        <h3 class="cg-copy-legal-title">저작권 · 무단 복제 금지 안내</h3>
+        <p>본 사이트(카고수 CARGOSU · cargosu.sy-global.kr)의 모든 문구, 리포트 구성·표·디자인·이미지·샘플 자료는 에스와이(SY)글로벌에 저작권이 있습니다. 사전 서면 동의 없는 무단 복제·캡처 배포·전송·변형·상업적 도용 시 저작권법 및 부정경쟁방지법 등 관계 법령에 따라 민·형사상 법적 책임을 질 수 있습니다.</p>
+      </div>
+
       <nav class="cg-tabnav" aria-label="⑦ 법적 안전 기준 하단 이동">
         <a class="cg-tabnav-btn is-prev" href="#cargosuApply"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">⑥ 신청·계약·결제</span></a>
         <a class="cg-tabnav-btn is-next is-primary" href="#cargosuStatus"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">⑧ 접수 현황</span></a>
@@ -6253,6 +6308,7 @@
       <div>경기도 부천시 오정구 신흥로441번길 46, 4층 (삼정동)</div>
       <div class="cg-foot-hours">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
       <div>© 2026 CARGOSU · 에스와이(SY)글로벌. All rights reserved.</div>
+      <div class="cg-foot-copywarn">무단 복제·배포·상업적 도용 금지 (민·형사상 법적 책임)</div>
       <a class="cg-foot-link" href="https://sy-global.kr">에스와이(SY)글로벌 전체 사업 보기 (sy-global.kr) →</a>
     </footer>
   </main>
@@ -11230,6 +11286,40 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       });
       const initIdx = steps.findIndex(function (b) { return b.classList.contains("on"); });
       if (initIdx >= 0) setActiveStep(initIdx + 1);
+    })();
+  </script>
+  <script>
+    // ── 카고수 v48 (2027-01-01): 웹 복제 방어 (우클릭·드래그·복사·단축키 차단 · 입력칸/복사 허용 영역은 예외) ──
+    //    · contextmenu/dragstart/copy/cut: input·textarea·select·contenteditable·.cg-allow-copy·#cgOutput·pre·code·tel/mailto 밖에서만 차단
+    //    · keydown: F12 · Ctrl/Cmd+Shift+I/J/C · Ctrl/Cmd+U/S/P 차단 (입력칸 안 Ctrl+C/V/A/X는 절대 막지 않음)
+    (function () {
+      var CG_COPY_ALLOW = 'input, textarea, select, [contenteditable="true"], .cg-allow-copy, #cgOutput, pre, code, a[href^="tel:"], a[href^="mailto:"]';
+      function cgIsAllowedCopy(el) {
+        if (!el) return false;
+        if (el.nodeType === 3) el = el.parentElement;
+        if (!el || !el.closest) return false;
+        return !!el.closest(CG_COPY_ALLOW);
+      }
+      function cgBlockIfNotAllowed(ev) {
+        if (cgIsAllowedCopy(ev.target)) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      document.addEventListener("contextmenu", cgBlockIfNotAllowed, true);
+      document.addEventListener("dragstart", cgBlockIfNotAllowed, true);
+      document.addEventListener("copy", cgBlockIfNotAllowed, true);
+      document.addEventListener("cut", cgBlockIfNotAllowed, true);
+      document.addEventListener("keydown", function (ev) {
+        var k = (ev.key || "").toLowerCase();
+        if (k === "f12" || ev.keyCode === 123) { ev.preventDefault(); ev.stopPropagation(); return; }
+        if (!(ev.ctrlKey || ev.metaKey)) return;
+        var editable = cgIsAllowedCopy(ev.target);
+        if (ev.shiftKey) {
+          if ((k === "i" || k === "j" || k === "c") && !editable) { ev.preventDefault(); ev.stopPropagation(); }
+          return;
+        }
+        if (k === "u" || k === "s" || k === "p") { ev.preventDefault(); ev.stopPropagation(); }
+      }, true);
     })();
   </script>
 </body>
