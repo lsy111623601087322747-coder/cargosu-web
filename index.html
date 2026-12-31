@@ -3431,7 +3431,7 @@
     .cg-hours-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .cg-hours-opts .cg-chip { min-width: 0; padding: 7px 3px; text-align: center; font-size: 12px; white-space: nowrap; }
     .cg-hours-opts .cg-chip small { font-size: 10.5px; margin-top: 1px; }
-    /* ── 2026-12-31 카고수 ②자주 묻는 질문 · ③뭘 해주나 가독성 대개편 (색상 박스·항목 구분) ── */
+    /* ── 2026-12-31 카고수 ②자주 묻는 질문 · ③풀 리포트 가독성 대개편 (색상 박스·항목 구분) ── */
     .cg-faq-a .faq-lead,
     .cg-faq-a .faq-text { font-size: 13px; line-height: 1.65; color: #334155; margin: 0 0 6px; word-break: keep-all; }
     .cg-faq-a .faq-lead:last-child, .cg-faq-a .faq-text:last-child { margin-bottom: 0; }
@@ -3470,7 +3470,7 @@
     .faq-facts .ff strong { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 900; color: #0F172A; line-height: 1.4; word-break: keep-all; }
     .faq-facts .ff small { display: block; margin-top: 1px; font-size: 10.5px; color: #475569; line-height: 1.4; }
 
-    /* ③ 뭘 해주나 — 풀 리포트 카드 · 4단계 여정 · 샘플 박스 */
+    /* ③ 풀 리포트 — 4단계 여정 · 추가 구성 · 샘플 박스 */
     .cg-svc-card.is-featured .svc-lead { font-size: 13px; line-height: 1.65; color: #334155; margin: 0 0 9px; word-break: keep-all; }
     .cg-svc-card.is-featured .svc-lead strong { color: #1D4ED8; font-weight: 800; }
     .cg-svc-card .svc-parts { margin: 0 0 4px; }
@@ -3490,6 +3490,13 @@
     .cg-stage .offer-list strong { font-size: 12.5px; }
     .cg-stage .offer-list .rsub { font-size: 11.5px; line-height: 1.45; }
     .cg-journey > .faq-box { margin-top: 8px; }
+    /* 2026-12-31 ③풀 리포트 — 여정 상단 1줄 배지 + 여정 아래 추가 구성 박스 묶음 */
+    .cg-journey-tag { display: block; width: fit-content; max-width: 100%; margin: 0 0 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid #BFDBFE; background: #FFFFFF; font-size: 10.5px; font-weight: 700; color: #1D4ED8; line-height: 1.5; white-space: nowrap; box-sizing: border-box; }
+    .cg-svc-more { margin: 0 0 14px; padding: 12px 11px; border-radius: 16px; border: 1px solid #BFDBFE; background: #FFFFFF; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .cg-svc-more-head { margin-bottom: 7px; }
+    .cg-svc-more-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 999px; padding: 2px 9px; }
+    .cg-svc-more .faq-parts { margin: 0; }
+    .cg-svc-more .faq-box { margin-top: 6px; }
     .sample-box .sample-lead { font-size: 12.5px; line-height: 1.6; color: #334155; margin: 0 0 8px; word-break: keep-all; }
     .sample-box .sample-lead strong { color: #1D4ED8; font-weight: 800; }
     .sample-box .sample-guide { margin: 0 0 8px; }
@@ -3510,7 +3517,7 @@
       <nav class="cg-nav" aria-label="카고수 메뉴 (8단 순서)">
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuIntro"><span class="m-ko">①소개</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn cg-nav-btn-faq" href="#cargosuFaq"><span class="m-ko">②자주 묻는 질문</span></a>
-        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuService"><span class="m-ko">③뭘 해주나</span></a>
+        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuService"><span class="m-ko">③풀 리포트</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuAccompany"><span class="m-ko">④동행</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuPricing"><span class="m-ko">⑤가격</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn cg-nav-btn-apply" href="#cargosuApply"><span class="m-ko">⑥신청·계약·결제</span></a>
@@ -3870,40 +3877,20 @@
           </div>
         </details>
       </div>
-      <div class="cg-next"><a class="cg-next-btn" href="#cargosuService">③ 뭘 해주나? 보기 →</a></div>
+      <div class="cg-next"><a class="cg-next-btn" href="#cargosuService">③ 풀 리포트 보기 →</a></div>
     </section>
 
-    <!-- ============ 03. 뭘 해주나? ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuService" aria-label="뭘 해주나? — 카고수 신차 풀 리포트">
+    <!-- ============ 03. 풀 리포트 ============ -->
+    <section class="cg-sec sy-anchor" id="cargosuService" aria-label="풀 리포트 — 카고수 신차 풀 리포트">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="03">뭘 해주나?</h2>
+        <h2 class="cg-sec-title" data-num="03">풀 리포트</h2>
         <p>카고수 신차 풀 리포트 — 13가지 맞춤 항목을 고객님이 결정하는 4단계 순서 그대로 담았습니다.</p>
       </div>
-
-        <article class="cg-svc-card is-featured">
-          <div class="svc-top"><span class="svc-no">①</span><span class="svc-tag">전국 비대면 · 출장비 무료 · CARGOSU Full Report</span></div>
-          <h3>카고수 신차 풀 리포트</h3>
-          <div class="svc-price">정액 자문료 <small>VAT 포함 · 전액 일시불 · 자세한 요금은 ⑤가격 메뉴</small></div>
-          <p class="svc-lead">카마스터·세일즈 컨설턴트를 만나기 전에 “내 예산·용도에 맞는 기준”을 세워 주는 <strong>13가지 맞춤 리포트</strong>와, 받아 오신 견적서를 뜯어보는 <strong>숨은 비용·금리 X-Ray 점검</strong>까지 하나로 묶은 패키지입니다.</p>
-          <div class="svc-parts">
-            <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉠</span><div class="fp-body"><strong class="fp-title">13가지 맞춤 리포트</strong><span class="fp-sub">트림별 차이 · 경쟁 차종 · 옵션 추천(꼭 넣기/선택 고려/빼도 됨) · 유지비 시산표 · 이달의 판매조건 · 공식 자료 링크</span></div></div>
-            <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉡</span><div class="fp-body"><strong class="fp-title">유사차종 제원 · 할부·렌트·리스 조건 · 납기 비교</strong><span class="fp-sub">경쟁 차종을 같은 기준으로 나란히</span></div></div>
-            <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉢</span><div class="fp-body"><strong class="fp-title">복붙용 표준 견적 요청 문구</strong><span class="fp-sub">영업소에 그대로 복사해 보내는 표준 문구</span></div></div>
-            <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉣</span><div class="fp-body"><strong class="fp-title">수령 견적서 3장 숨은 비용·금리 X-Ray</strong><span class="fp-sub">할인·부대비용·서비스 등급·할부 금리·중도상환수수료율까지 같은 기준으로 비교</span></div></div>
-          </div>
-          <div class="faq-box is-green">
-            <div class="fb-title"><span aria-hidden="true">📄</span> PDF 발송 안내</div>
-            <p>발송: 영업일(09:00~18:00) 접수분 <strong>당일 발송</strong> (영업시간 외·주말 접수분은 다음 영업일 순차 발송) · <strong>PDF 이메일·카톡 발송 (기본 무료)</strong></p>
-          </div>
-          <div class="faq-box is-amber">
-            <div class="fb-title"><span aria-hidden="true">📮</span> 종이 인쇄본 옵션</div>
-            <p>종이 인쇄본 <strong>우체국 등기 발송 선택 가능</strong> (발송비 포함 · 전국 동일 · 도서산간 추가금 없음 · 내륙 1~2영업일 / 제주 2~3영업일 · 요금은 ⑤가격 메뉴 참고)</p>
-          </div>
-        </article>
 
       <div class="cg-journey" id="cgJourney" aria-label="카고수 신차 풀 리포트 13가지 맞춤 항목 — 4단계 고객 여정">
         <div class="cg-journey-head">
           <span class="cg-journey-badge">카고수 신차 풀 리포트 · 13가지 맞춤 항목</span>
+          <span class="cg-journey-tag">전국 비대면 · 출장비 무료 · CARGOSU Full Report</span>
           <strong>고객님이 결정하는 순서 그대로 — ① 차 확정 → ② 고르기 → ③ 돈·조건 → ④ 출고 후 관리</strong>
         </div>
         <div class="cg-stage cg-stage-1">
@@ -3940,6 +3927,23 @@
           </ol>
         </div>
         <div class="faq-box is-blue cg-journey-note"><p>※ 11번 ‘공식 비교공시 금리 비교표’는 공개 비교공시 기준의 할부 금리·중도상환수수료율 비교표입니다. 특정 금융사 권유·중개가 아닙니다.</p></div>
+      </div>
+
+      <div class="cg-svc-more" id="cgSvcMore" aria-label="풀 리포트 추가 구성 — 유사차종 비교·견적 요청 문구·견적서 X-Ray·PDF 발송·종이 인쇄본">
+        <div class="cg-svc-more-head"><span class="cg-svc-more-badge">추가로 함께 받는 것</span></div>
+        <div class="faq-parts">
+          <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉡</span><div class="fp-body"><strong class="fp-title">유사차종 제원 · 할부·렌트·리스 조건 · 납기 비교</strong><span class="fp-sub">경쟁 차종을 같은 기준으로 나란히</span></div></div>
+          <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉢</span><div class="fp-body"><strong class="fp-title">복붙용 표준 견적 요청 문구</strong><span class="fp-sub">영업소에 그대로 복사해 보내는 표준 문구</span></div></div>
+          <div class="faq-part"><span class="fp-badge" aria-hidden="true">㉣</span><div class="fp-body"><strong class="fp-title">수령 견적서 3장 숨은 비용·금리 X-Ray</strong><span class="fp-sub">할인·부대비용·서비스 등급·할부 금리·중도상환수수료율까지 같은 기준으로 비교</span></div></div>
+        </div>
+        <div class="faq-box is-green">
+          <div class="fb-title"><span aria-hidden="true">📄</span> PDF 발송 안내</div>
+          <p>발송: 영업일(09:00~18:00) 접수분 <strong>당일 발송</strong> (영업시간 외·주말 접수분은 다음 영업일 순차 발송) · <strong>PDF 이메일·카톡 발송 (기본 무료)</strong></p>
+        </div>
+        <div class="faq-box is-amber">
+          <div class="fb-title"><span aria-hidden="true">📮</span> 종이 인쇄본 옵션</div>
+          <p>종이 인쇄본 <strong>우체국 등기 발송 선택 가능</strong> (발송비 포함 · 전국 동일 · 도서산간 추가금 없음 · 내륙 1~2영업일 / 제주 2~3영업일 · 요금은 ⑤가격 메뉴 참고)</p>
+        </div>
       </div>
 
       <div class="sample-box sy-anchor" id="cgSampleBox" aria-label="카고수 신차 풀 리포트 샘플과 구성 미리보기">
