@@ -736,6 +736,20 @@
       accent-color: var(--gold);
       flex: 0 0 auto;
     }
+    /* 중고차 매매 절차·시세 안내 컨설팅 희망 — 눈에 띄는 금색 바탕 박스 (2026-12-31) */
+    .cg-check.cg-check-used {
+      background: rgba(216,180,80,0.10);
+      border: 1px solid rgba(216,180,80,0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--muted);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .cg-check.cg-check-used strong { color: var(--text); font-weight: 800; }
+    .cg-check.cg-check-used.is-on {
+      background: rgba(216,180,80,0.20);
+      border-color: rgba(216,180,80,0.72);
+    }
     /* (선택) 취득세 감면·면세 해당 여부 — 감면 참고 확인용, 미체크 가능 */
     .cg-tax {
       margin-top: 10px;
@@ -1710,6 +1724,72 @@
     }
     .cg-pay-btn.active small { color: var(--gold-bright); }
     .cg-pay-btn:active { transform: scale(0.98); }
+    /* ── 결제 방법: 카드·간편결제 주 행동 버튼 + 무통장 계좌번호 복사 박스 (2026-12-31) ── */
+    .cg-pay-btn-card {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 64px;
+      padding: 11px 14px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+      color: var(--gold-bright);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.18);
+    }
+    .cg-pay-card-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .cg-pay-card-main { display: block; line-height: 1.3; }
+    .cg-pay-btn-card small { color: var(--muted); font-weight: 700; font-size: 11.5px; }
+    .cg-pay-card-chevron { flex: 0 0 auto; font-size: 26px; font-weight: 800; line-height: 1; color: var(--gold-bright); margin-left: 4px; }
+    .cg-pay-btn-card.active {
+      border-color: #1D4ED8;
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.34);
+    }
+    .cg-pay-btn-card.active small { color: #DBEAFE; }
+    .cg-pay-btn-card.active .cg-pay-card-chevron { color: #FFFFFF; }
+    .cg-pay-bank {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(5,150,105,0.08);
+      border: 1.5px solid rgba(5,150,105,0.45);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .cg-pay-bank.active { border-color: #059669; background: rgba(5,150,105,0.16); box-shadow: 0 3px 10px rgba(5,150,105,0.18); }
+    .cg-pay-bank:active { transform: scale(0.995); }
+    .cg-pay-bank:focus-visible { box-shadow: 0 0 0 3px rgba(5,150,105,0.28); }
+    .cg-est-acct-info .cg-pay-acct-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 42px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1.5px dashed #059669;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(5,150,105,0.18);
+      text-align: left;
+      word-break: keep-all;
+    }
+    .cg-est-acct-info .cg-pay-acct-copy:active { transform: scale(0.98); }
+    .cg-est-acct-info .cg-pay-acct-copy.done { background: rgba(5,150,105,0.20); border-color: #059669; color: #065F46; }
+    .cg-est-acct-info .cg-pay-acct-copy-ico { font-size: 14px; color: #059669; flex: 0 0 auto; }
     .cg-est-card {
       margin-top: 10px;
       padding: 10px 12px;
@@ -2891,6 +2971,26 @@
     .cg-pay-btn { background: #FFFFFF; border-color: #CBD5E1; color: #334155; }
     .cg-pay-btn.active { background: #EFF6FF; border-color: #2563EB; color: #1D4ED8; }
     .cg-pay-btn.active small { color: #1D4ED8; }
+    /* v27 결제 방법 강조 (라이트 테마 재정의 뒤 · 카드=주 행동 버튼 / 계좌=복사 박스) */
+    .cg-pay-select .cg-pay-btn-card {
+      width: 100%;
+      background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 2px solid var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.20);
+    }
+    .cg-pay-select .cg-pay-btn-card.active {
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.34);
+    }
+    .cg-pay-select .cg-pay-btn-card.active small { color: #DBEAFE; }
+    .cg-pay-select .cg-pay-btn-card.active .cg-pay-card-chevron { color: #FFFFFF; }
+    .cg-pay-select .cg-pay-bank { background: rgba(5,150,105,0.08); border: 1.5px solid rgba(5,150,105,0.45); }
+    .cg-pay-select .cg-pay-bank.active { background: rgba(5,150,105,0.16); border-color: #059669; box-shadow: 0 3px 10px rgba(5,150,105,0.18); }
+    .cg-pay-select .cg-est-account .cg-est-acct-info .cg-pay-acct-copy { background: #FFFFFF; border: 1.5px dashed #059669; color: var(--text); }
+    .cg-pay-select .cg-est-account .cg-est-acct-info .cg-pay-acct-copy.done { background: #DCFCE7; border-color: #059669; color: #065F46; }
     .cg-est { background: linear-gradient(180deg, rgba(37,99,235,0.10), #FFFFFF 62%); border-color: #2563EB; box-shadow: 0 6px 18px rgba(37,99,235,0.10); }
     .cg-est-account { background: #F0FDF4; border-color: #86EFAC; }
     .cg-est-card { background: #EFF6FF; border-color: #93C5FD; }
@@ -3429,11 +3529,15 @@
     .cg-status-actions[hidden] { display: none; }
 
 
-    /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 5단계 흐름 배지(기본자료 입력 → 서비스 선택 → 약관 동의 → 결제 → 계약서 발송) ── */
+    /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 6단계 흐름 배지(기본자료 입력 → 서비스 선택 → 약관 동의 → 신청 접수 → 결제 → 계약서 발송) ── */
     .cg-apply-steps.cg-apply-steps-5 { gap: 2px; }
     .cg-apply-steps.cg-apply-steps-5 .cg-apply-step { font-size: 10px; padding: 7px 1px; gap: 2px; letter-spacing: -0.03em; }
     .cg-apply-steps.cg-apply-steps-5 > em { font-size: 10px; }
-    @media (max-width: 360px) { .cg-apply-steps.cg-apply-steps-5 .cg-apply-step { font-size: 9.2px; letter-spacing: -0.045em; } .cg-apply-steps.cg-apply-steps-5 > em { font-size: 9px; } }
+    .cg-apply-steps.cg-apply-steps-6 { gap: 1px; flex-wrap: nowrap; }
+    .cg-apply-steps.cg-apply-steps-6 .cg-apply-step { font-size: 9.5px; padding: 7px 0; gap: 2px; letter-spacing: -0.04em; border-radius: 9px; }
+    .cg-apply-steps.cg-apply-steps-6 .cg-apply-step b { width: 17px; height: 17px; font-size: 10px; }
+    .cg-apply-steps.cg-apply-steps-6 > em { font-size: 9px; }
+    @media (max-width: 360px) { .cg-apply-steps.cg-apply-steps-6 .cg-apply-step { font-size: 8.8px; letter-spacing: -0.05em; } .cg-apply-steps.cg-apply-steps-6 > em { font-size: 8.5px; } }
 
     /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 메뉴 폭 맞춤 · 계약 흐름 안내 · 계산기 추가 시간 그리드 ── */
     .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 10.2px; letter-spacing: -0.055em; }
@@ -3538,6 +3642,7 @@
 
     .cg-bigbtn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .cg-bigbtn-row-sec { margin: 16px 0 6px; }
+    .cg-bigbtn-row.cg-bigbtn-row-single { grid-template-columns: 1fr; }
     .cg-bigbtn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-width: 0; min-height: 62px; padding: 10px 8px; border-radius: 15px; font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, box-shadow .12s ease; }
     .cg-bigbtn:active { transform: scale(0.98); }
     .cg-bigbtn-apply { background: #FFFFFF; color: #1E3A8A; border: 2px solid #1E3A8A; box-shadow: 0 4px 12px rgba(30,58,138,0.12); }
@@ -3947,7 +4052,7 @@
               <li><strong>무통장 입금(카카오뱅크 직접 이체)을 기본</strong>으로 안내해 드리고, <strong>카드·간편결제·실시간 계좌이체(페이앱)</strong>를 원하시면 <strong>⑥신청·계약·결제</strong>의 결제 방식 선택에서 고르시면 됩니다.</li>
               <li>페이앱(PayApp) 공식 보안 결제창에서 은행 선택·본인인증·송금까지 한 번에 진행되며, 기본가 단독 신청은 바로 결제 링크가 안내됩니다.</li>
               <li>추가 시간·조합·종이 인쇄본·장거리 실비 등으로 금액이 달라지면 접수 확인 후 최종 금액에 맞는 결제 링크를 휴대폰·이메일로 발급해 드립니다.</li>
-              <li>이메일 주소를 적어 주시면 접수 확인 메일을 보내드립니다.</li>
+              <li>이메일 주소를 적어 주시면 접수 확인 메일을 자동으로 보내드립니다.</li>
             </ul>
           </div>
         </details>
@@ -4109,13 +4214,13 @@
       <p class="cg-cal-note" id="cgAccLegal" style="margin-top:8px;">※ 차량 동승 이동은 별도 운송료 없는 <strong>무상 편의</strong>입니다. 자세한 내용은 <a href="#cargosuLegal" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">⑦법적안전 · 이용약관 제7조 →</a>에서 확인하실 수 있습니다.</p>
       <p class="cg-cal-note">※ 기본시간 초과는 시간 단위로 가산하며, 야간은 평일 18:00 이후, 주말·공휴일은 토·일요일 및 공휴일 기준입니다. 자세한 요금은 ⑤가격 메뉴에서 확인하실 수 있습니다.</p>
 
-      <div class="cg-next"><a class="cg-next-btn" href="#cargosuPricing">⑤ 가격과 서비스는? 보기 →</a></div>
+      <div class="cg-next"><a class="cg-next-btn" href="#cargosuPricing">⑤ 가격과 서비스 보기 →</a></div>
     </section>
 
-    <!-- ============ 05. 가격과 서비스는? ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuPricing" aria-label="가격과 서비스는?">
+    <!-- ============ 05. 가격과 서비스 ============ -->
+    <section class="cg-sec sy-anchor" id="cargosuPricing" aria-label="가격과 서비스">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="05">가격과 서비스는?</h2>
+        <h2 class="cg-sec-title" data-num="05">가격과 서비스</h2>
         <p>① 카고수 신차 풀 리포트(정가 15만 → 런칭 특가 10만 원) · ② 현장 동행 서비스 · ③ 출고 동행 서비스. 모든 금액 VAT 포함·전액 일시불입니다.</p>
       </div>
 
@@ -4165,85 +4270,14 @@
         <p class="cg-lp-note cg-price-launch-note">※ 초기 런칭 기념 특가(정가 전환 시 사전 공지)</p>
       </div>
 
-      <!-- ── 2026-12-31 하단 큰 2버튼(📝 신청·접수 / 💳 결제하기) + 복수 선택 자동 합산 결제 (4카드) ── -->
-      <div class="cg-quickpay" id="cgQuickPay" aria-label="빠른 신청·결제">
+      <!-- ── 2026-12-31 ⑤ 가격 하단 — 📝 신청·접수 바로가기 (서비스 선택·결제는 ⑥ 신청·계약·결제에서) ── -->
+      <div class="cg-quickpay" id="cgQuickPay" aria-label="빠른 신청">
         <div class="cg-quickpay-head">
-          <span class="cg-quickpay-badge">빠른 신청 · 결제</span>
-          <strong>신청서로 바로 가거나, 원하시는 서비스를 골라 합산 결제하세요</strong>
+          <span class="cg-quickpay-badge">빠른 신청</span>
+          <strong>신청서로 바로 이동해 접수해 주세요 (서비스 선택·결제는 ⑥에서)</strong>
         </div>
-        <div class="cg-bigbtn-row" aria-label="하단 큰 버튼 — 신청·접수 / 결제">
+        <div class="cg-bigbtn-row cg-bigbtn-row-single" aria-label="신청·접수 바로가기">
           <button type="button" class="cg-bigbtn cg-bigbtn-apply js-cg-go-apply" id="cgBigBtnApply">📝 신청·접수</button>
-          <button type="button" class="cg-bigbtn cg-bigbtn-pay js-cg-go-mix" id="cgBigBtnPay">💳 결제하기</button>
-        </div>
-
-        <div class="cg-mix sy-anchor" id="cgQuickPayMix" aria-label="복수 선택 합산 결제">
-          <div class="cg-mix-head">
-            <strong>결제할 서비스를 선택하세요 <small>(복수 선택 가능)</small></strong>
-            <small>누르는 대로 합산됩니다 · VAT 포함 · 만 원 단위 · 전액 일시불</small>
-          </div>
-          <div class="cg-mix-cards" id="cgMixCards">
-            <label class="cg-mix-card" for="cgMixReport">
-              <input type="checkbox" id="cgMixReport" class="cg-mix-chk" data-mix="report" data-amt="100000" />
-              <span class="cg-mix-box" aria-hidden="true"></span>
-              <span class="cg-mix-txt">
-                <strong>풀(Full) 리포트</strong>
-                <span class="cg-mix-amt">10만 원</span>
-                <small>전국 비대면 · 13가지 맞춤 리포트 + 견적서 X-Ray</small>
-              </span>
-            </label>
-            <label class="cg-mix-card" for="cgMixAcc">
-              <input type="checkbox" id="cgMixAcc" class="cg-mix-chk" data-mix="accDay" data-amt="200000" />
-              <span class="cg-mix-box" aria-hidden="true"></span>
-              <span class="cg-mix-txt">
-                <strong>계약 동행 · 평일</strong>
-                <span class="cg-mix-amt">20만 원</span>
-                <small>평일 주간 기본 2시간 · 매장·시승·계약 현장 동행</small>
-              </span>
-            </label>
-            <label class="cg-mix-card" for="cgMixAccNight">
-              <input type="checkbox" id="cgMixAccNight" class="cg-mix-chk" data-mix="accNight" data-amt="250000" />
-              <span class="cg-mix-box" aria-hidden="true"></span>
-              <span class="cg-mix-txt">
-                <strong>계약 동행 · 야간·주말</strong>
-                <span class="cg-mix-amt">25만 원</span>
-                <small>평일 18시 이후·주말·공휴일 기본 2시간 · 별도 할증 없음</small>
-              </span>
-            </label>
-            <label class="cg-mix-card" for="cgMixDelivery">
-              <input type="checkbox" id="cgMixDelivery" class="cg-mix-chk" data-mix="delivery" data-amt="100000" />
-              <span class="cg-mix-box" aria-hidden="true"></span>
-              <span class="cg-mix-txt">
-                <strong>출고 동행</strong>
-                <span class="cg-mix-amt">10만 원</span>
-                <small>출고 당일 인수 확인 · 육안·기본 항목·자동차등록증 발급 여부</small>
-              </span>
-            </label>
-          </div>
-          <div class="cg-mix-hint">※ 계약 동행(평일 20만 · 야간·주말 25만)은 둘 중 하나만 선택됩니다. 다시 누르면 해제됩니다.</div>
-
-          <div class="cg-mix-total is-empty" id="cgMixTotal" aria-live="polite">
-            <span class="mt-label">합계</span><strong id="cgMixTotalAmt">0원</strong><small id="cgMixTotalNote">원하시는 서비스를 1개 이상 선택해 주세요</small>
-          </div>
-
-          <div class="cg-mix-pay" id="cgMixPay" hidden>
-            <div class="cg-mix-bank" id="cgMixBank">
-              <div class="cg-mix-pay-title">🏦 무통장 입금 <small>카카오뱅크 · 전액 일시불</small></div>
-              <div class="cg-mix-bank-row">
-                <div class="cg-mix-bank-info">
-                  <strong>카카오뱅크 3333-38-8980215</strong>
-                  <span>예금주 에스와이(SY)글로벌 이상윤</span>
-                </div>
-                <button type="button" class="cg-acct-copy" id="cgMixAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215" data-label="계좌번호 복사">계좌번호 복사</button>
-              </div>
-              <div class="cg-mix-bank-note">입금 금액 <strong id="cgMixBankAmt">0원</strong> <small>(VAT 포함)</small> · 입금자명은 <strong>신청하신 성함</strong>으로 입금해 주세요.</div>
-            </div>
-            <div class="cg-mix-card-pay" id="cgMixCardPay">
-              <div class="cg-mix-pay-title">💳 카드 · 간편결제 · 실시간 계좌이체 <small>페이앱 보안결제 · 전액 일시불</small></div>
-              <a class="cg-mix-paylink" id="cgMixPayLink" href="#" target="_blank" rel="noopener noreferrer" hidden>💳 페이앱 결제창 바로가기</a>
-              <div class="cg-mix-paynote" id="cgMixPayNote" hidden>조합/출고동행 결제 링크는 신청 접수 후 최종 금액에 맞춰 보내드립니다 · 또는 위 무통장 계좌로 바로 입금 가능</div>
-              <button type="button" class="cg-mix-goapply js-cg-go-apply" id="cgMixGoApply" hidden>📝 신청서로 이동해 접수하기 →</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -4254,21 +4288,23 @@
     <section class="cg-sec sy-anchor" id="cargosuApply" aria-label="신청·계약·결제">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
-        <p>① 기본자료 입력 → ② 서비스 선택 → ③ 약관 동의 → ④ 결제 → ⑤ <strong>계약서 발송</strong></p>
+        <p>① 기본자료 입력 → ② 서비스 선택 → ③ 약관 동의 → ④ 신청 접수 → ⑤ 결제 → ⑥ <strong>계약서 발송</strong></p>
       </div>
 
-      <div class="cg-apply-steps cg-apply-steps-5" aria-label="신청·계약·결제 5단계 흐름">
+      <div class="cg-apply-steps cg-apply-steps-6" aria-label="신청·계약·결제 6단계 흐름">
         <div class="cg-apply-step on"><b>①</b>기본자료 입력</div>
         <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>②</b>서비스 선택</div>
         <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>③</b>약관 동의</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>④</b>결제</div>
+        <div class="cg-apply-step"><b>④</b>신청 접수</div>
         <em aria-hidden="true">→</em>
-        <div class="cg-apply-step"><b>⑤</b>계약서 발송</div>
+        <div class="cg-apply-step"><b>⑤</b>결제</div>
+        <em aria-hidden="true">→</em>
+        <div class="cg-apply-step"><b>⑥</b>계약서 발송</div>
       </div>
-      <div class="cg-contract-note" id="cgContractFlowNote">① <strong>기본자료 입력</strong> → ② <strong>서비스 선택</strong>(풀(Full) 리포트 · 계약 동행 · 출고 동행 · 예상 금액 VAT 포함) → ③ <strong>약관 동의</strong>(취소·환불·유효기간 등 주요 조건 확인) → ④ <strong>결제</strong>(무통장 입금 또는 페이앱 보안결제 · 장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내) → ⑤ <strong>계약서 발송</strong>. 결제가 완료되면 <strong>결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 보내드리고</strong>, 진행 상황은 <strong>⑧접수현황</strong>에서 본인 전화번호로 실시간 확인하실 수 있습니다.</div>
+      <div class="cg-contract-note" id="cgContractFlowNote">① <strong>기본자료 입력</strong> → ② <strong>서비스 선택</strong>(풀(Full) 리포트 · 계약 동행 · 출고 동행 · 예상 금액 VAT 포함) → ③ <strong>약관 동의</strong>(취소·환불·유효기간 등 주요 조건 확인) → ④ <strong>신청 접수</strong>(신청 접수하기 → 접수번호 즉시 발급) → ⑤ <strong>결제</strong>(접수번호 확인 후 카드·간편결제(페이앱) 또는 무통장 입금 · 장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내) → ⑥ <strong>계약서 발송</strong>. ④ 신청 접수 시 입력하신 이메일로 <strong>접수 확인 안내(접수번호·신청 서비스·발송 일정)</strong>가 자동 발송되고, 접수 후 결제가 완료되면 <strong>결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 보내드리고</strong>, 진행 상황은 <strong>⑧접수현황</strong>에서 본인 전화번호로 실시간 확인하실 수 있습니다.</div>
 
       <div class="cg-wrap">
         <!-- ── STEP 1: 기본자료 입력 ─────────────────────────────────── -->
@@ -4367,6 +4403,10 @@
                     <div class="cg-field">
                       <label for="cgVehModel">차종 <small>(모델)</small></label>
                       <select id="cgVehModel" aria-label="차종 선택"></select>
+                    </div>
+                    <div class="cg-field" id="cgVehLineupWrap" hidden>
+                      <div class="cg-sub-label" id="cgVehLineupLabel">세부 차종 (인승·하이리무진 등 · 선택)</div>
+                      <div class="cg-sub-chips" id="cgVehLineup" role="group" aria-label="세부 차종"></div>
                     </div>
                     <div class="cg-field" id="cgVehModelCustomWrap" hidden>
                       <label for="cgVehModelCustom">차종 직접 입력 <small>(목록에 없는 신차·최신 모델)</small></label>
@@ -4534,7 +4574,7 @@
         <div class="cg-block" id="cgUsedCarBlock">
           <div class="cg-sublabel" style="font-size:13px;color:var(--gold-bright);font-weight:600;margin:8px 0 6px;">1-3-3. 보유 차량 상세 · 등록원부 확인 (선택)</div>
           <div class="cg-checks">
-                <label class="cg-check"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
+                <label class="cg-check cg-check-used"><input type="checkbox" id="cgUsedConsult" /> <span>(선택) <strong>중고차 매매 절차·시세 안내 컨설팅 희망</strong> <small style="color:var(--muted);">— 직접 매각을 위한 절차·참고 안내만 제공 (매매 알선·중개 아님)</small></span></label>
                 <div class="cg-usedcar" id="cgUsedCarBox" style="display:none;">
                   <div class="cg-usedcar-row">
                     <div class="cg-field">
@@ -4841,36 +4881,132 @@
               <span style="color:var(--gold-bright); font-weight:700;">전체 동의 (아래 필수 5항목 한 번에 동의하기)</span>
             </label>
             <label class="cg-check"><input type="checkbox" class="cg-agree" /> <span>(필수) <strong>제1·2조</strong> 매매계약 당사자가 아니며, 차량 대금·취득세는 판매점에 직접 지급함을 확인했습니다.</span></label>
-            <label class="cg-check"><input type="checkbox" class="cg-agree" /> <span>(필수) <strong>제4조</strong> <strong>전액 일시불</strong>(착수 전 입금 계좌: 카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤, 이메일 주소 입력 시 접수 확인 메일 발송) 및 세금계산서·현금영수증 발급 안내를 확인했습니다.</span></label>
+            <label class="cg-check"><input type="checkbox" class="cg-agree" /> <span>(필수) <strong>제4조</strong> <strong>전액 일시불</strong>(착수 전 입금 계좌: 카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤, 이메일 주소 입력 시 접수 확인 메일 자동 발송) 및 세금계산서·현금영수증 발급 안내를 확인했습니다.</span></label>
             <label class="cg-check"><input type="checkbox" class="cg-agree" /> <span>(필수) <strong>제5조·제6조</strong> 착수 전 취소 시 3영업일 이내 전액 환급 및 서비스별 환불·일정변경 기준을 확인했습니다.</span></label>
             <label class="cg-check"><input type="checkbox" class="cg-agree" /> <span>(필수) <strong>개인정보 수집·이용 동의</strong> (개인정보 보호법 제15조) — 항목: 연락처·희망 차종·면허·구매자금·주행 조건 / 목적: 견적·유지비 산출 및 상담 회신 / 보유기간: 상담 종료 후 1년(요청 시 즉시 파기) / 동의를 거부할 수 있으나 상담 회신이 제한됩니다.</span></label>
             <label class="cg-check"><input type="checkbox" class="cg-agree" /> <span>(필수) <strong>개인정보·구매조건 제3자 제공 동의</strong> (개인정보 보호법 제17조) — 제공받는 자: 견적 비교 대상 판매점 / 목적: 신차 견적 수집 / 항목: 희망 차종·구매 조건(성명·연락처는 고객 승인 시에만 제공) / 동의를 거부할 수 있으나 비교 견적 수집이 제한됩니다.</span></label>
           </div>
         </div>
 
-        <!-- ── STEP 4: 결제 · 신청 접수 ───────────────────────────────── -->
-        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>결제</strong><span class="t-sub">무통장 입금 또는 페이앱 보안결제 · 변동 건은 접수 후 확정 금액 안내 · 접수 후 결제 완료 직후 계약서 PDF 발송</span></div></div>
+        <!-- ── STEP 4: 신청 접수 ─────────────────────────────────── -->
+        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>신청 접수</strong><span class="t-sub">입력·동의를 마치고 [📨 신청 접수하기]를 누르면 접수번호가 바로 발급됩니다 · 접수번호 확인 후 아래 ⑤ 결제로 진행해 주세요</span></div></div>
+
+        <div class="cg-block" id="cgOutputBlock">
+          <div class="cg-submit-box" id="cgSubmitBox">
+            <div class="cg-submit-title">4-1. 신청 내용 확인 후 버튼 한 번으로 접수해 주세요</div>
+            <button type="button" class="cg-submit-btn" id="cgSubmitBtn">📨 신청 접수하기</button>
+            <div class="cg-submit-note" id="cgSubmitNote">※ 버튼을 누르면 접수번호가 즉시 발급되고, 상담 담당자(에스와이(SY)글로벌 카고수)에게 접수 알림이 바로 전달됩니다. 이메일을 입력하셨다면 접수 확인 안내가 입력하신 이메일로 자동 발송됩니다. 입력하신 정보는 상담·견적·자료 발송 목적으로만 사용됩니다.</div>
+            <div class="cg-submit-msg" id="cgSubmitMsg" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="cg-done-card" id="cgDoneCard" role="status" aria-live="polite" hidden>
+            <div class="cg-done-head">
+              <div class="cg-done-title">✅ 접수 완료!</div>
+              <div class="cg-done-no"><span>접수번호</span><strong id="cgDoneNo">—</strong></div>
+              <div class="cg-done-meta" id="cgDoneMeta"></div>
+            </div>
+            <div class="cg-done-pay" id="cgDonePay"></div>
+            <div class="cg-done-actions">
+              <a class="cg-done-status-btn" id="cgDoneStatusBtn" href="#cargosuStatus">⑧ 접수 현황 확인하기 →</a>
+              <button type="button" class="cg-done-again" id="cgDoneAgain">＋ 새 신청 작성하기</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── STEP 5: 결제 ─────────────────────────────────────── -->
+        <div class="cg-ticket" id="cgStep5"><span class="cg-ticket-no">⑤</span><div><strong>결제</strong><span class="t-sub">접수번호 확인 후 결제 — 카드·간편결제(페이앱) 또는 무통장 입금 · 결제 완료 직후 계약서 PDF 발송</span></div></div>
 
         <div class="cg-block" id="cgPayBlock">
-          <div class="cg-label">4-1. 결제 안내 — 미리 골라 두시면 접수 완료 카드에 바로 안내됩니다</div>
-          <div class="cg-pay-select" id="cgPaySelect" role="radiogroup" aria-label="결제 방식 선택">
-            <div class="cg-pay-select-title">결제 방식 선택</div>
-            <div class="cg-pay-opts">
-              <button type="button" class="cg-pay-btn active" id="cgPayBank" role="radio" aria-checked="true" data-pay="bank">🏦 무통장 입금 <small>(카카오뱅크 직접 이체 · 기본)</small></button>
-              <button type="button" class="cg-pay-btn" id="cgPayCard" role="radio" aria-checked="false" data-pay="card">💳 카드 · 간편결제 · 실시간 계좌이체 <small>(페이앱)</small></button>
-            </div>
-            <div class="cg-pay-select-note">※ 카드 · 간편결제 · 실시간 계좌이체를 고르시면 <strong>페이앱(PayApp) 공식 보안 결제창</strong>에서 은행 선택 · 본인인증 · 송금까지 한 번에 진행됩니다.</div>
+          <div class="cg-label">4-2. 결제 안내 — 접수번호 확인 후 결제해 주세요 (미리 골라 두시면 접수 완료 카드에 바로 안내됩니다)</div>
+        <div class="cg-mix sy-anchor" id="cgQuickPayMix" aria-label="복수 선택 합산 결제">
+          <div class="cg-mix-head">
+            <strong>결제할 서비스를 선택하세요 <small>(복수 선택 가능)</small></strong>
+            <small>누르는 대로 합산됩니다 · VAT 포함 · 만 원 단위 · 전액 일시불</small>
           </div>
-          <div class="cg-est-account" id="cgEstAccount" aria-label="입금 계좌 · 전액 일시불">
-            <div class="cg-est-acct-head">입금 계좌 <span>· 전액 일시불</span></div>
-            <div class="cg-est-acct-row">
-              <div class="cg-est-acct-info">
-                <strong id="cgAcctBank">카카오뱅크 3333-38-8980215</strong>
-                <span>예금주 에스와이(SY)글로벌 이상윤</span>
+          <div class="cg-mix-cards" id="cgMixCards">
+            <label class="cg-mix-card" for="cgMixReport">
+              <input type="checkbox" id="cgMixReport" class="cg-mix-chk" data-mix="report" data-amt="100000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>풀(Full) 리포트</strong>
+                <span class="cg-mix-amt">10만 원</span>
+                <small>전국 비대면 · 13가지 맞춤 리포트 + 견적서 X-Ray</small>
+              </span>
+            </label>
+            <label class="cg-mix-card" for="cgMixAcc">
+              <input type="checkbox" id="cgMixAcc" class="cg-mix-chk" data-mix="accDay" data-amt="200000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>계약 동행 · 평일</strong>
+                <span class="cg-mix-amt">20만 원</span>
+                <small>평일 주간 기본 2시간 · 매장·시승·계약 현장 동행</small>
+              </span>
+            </label>
+            <label class="cg-mix-card" for="cgMixAccNight">
+              <input type="checkbox" id="cgMixAccNight" class="cg-mix-chk" data-mix="accNight" data-amt="250000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>계약 동행 · 야간·주말</strong>
+                <span class="cg-mix-amt">25만 원</span>
+                <small>평일 18시 이후·주말·공휴일 기본 2시간 · 별도 할증 없음</small>
+              </span>
+            </label>
+            <label class="cg-mix-card" for="cgMixDelivery">
+              <input type="checkbox" id="cgMixDelivery" class="cg-mix-chk" data-mix="delivery" data-amt="100000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>출고 동행</strong>
+                <span class="cg-mix-amt">10만 원</span>
+                <small>출고 당일 인수 확인 · 육안·기본 항목·자동차등록증 발급 여부</small>
+              </span>
+            </label>
+          </div>
+          <div class="cg-mix-hint">※ 계약 동행(평일 20만 · 야간·주말 25만)은 둘 중 하나만 선택됩니다. 다시 누르면 해제됩니다.</div>
+
+          <div class="cg-mix-total is-empty" id="cgMixTotal" aria-live="polite">
+            <span class="mt-label">합계</span><strong id="cgMixTotalAmt">0원</strong><small id="cgMixTotalNote">원하시는 서비스를 1개 이상 선택해 주세요</small>
+          </div>
+
+          <div class="cg-mix-pay" id="cgMixPay" hidden>
+            <div class="cg-mix-bank" id="cgMixBank">
+              <div class="cg-mix-pay-title">🏦 무통장 입금 <small>카카오뱅크 · 전액 일시불</small></div>
+              <div class="cg-mix-bank-row">
+                <div class="cg-mix-bank-info">
+                  <strong>카카오뱅크 3333-38-8980215</strong>
+                  <span>예금주 에스와이(SY)글로벌 이상윤</span>
+                </div>
+                <button type="button" class="cg-acct-copy" id="cgMixAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215" data-label="계좌번호 복사">계좌번호 복사</button>
               </div>
-              <button type="button" class="cg-acct-copy" id="cgAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215">계좌 복사</button>
+              <div class="cg-mix-bank-note">입금 금액 <strong id="cgMixBankAmt">0원</strong> <small>(VAT 포함)</small> · 입금자명은 <strong>신청하신 성함</strong>으로 입금해 주세요.</div>
             </div>
-            <div class="cg-est-acct-note">※ 입금자명은 <strong>신청하신 성함</strong>으로 입금해 주세요. · 금액은 위 ②의 예상 금액(VAT 포함)입니다.</div>
+            <div class="cg-mix-card-pay" id="cgMixCardPay">
+              <div class="cg-mix-pay-title">💳 카드 · 간편결제 · 실시간 계좌이체 <small>페이앱 보안결제 · 전액 일시불</small></div>
+              <a class="cg-mix-paylink" id="cgMixPayLink" href="#" target="_blank" rel="noopener noreferrer" hidden>💳 페이앱 결제창 바로가기</a>
+              <div class="cg-mix-paynote" id="cgMixPayNote" hidden>조합/출고동행 결제 링크는 신청 접수 후 최종 금액에 맞춰 보내드립니다 · 또는 위 무통장 계좌로 바로 입금 가능</div>
+              <button type="button" class="cg-mix-goapply js-cg-go-apply" id="cgMixGoApply" hidden>📝 신청서로 이동해 접수하기 →</button>
+            </div>
+          </div>
+        </div>
+          <div class="cg-pay-select" id="cgPaySelect" aria-label="결제 방법 선택">
+            <div class="cg-pay-select-title" id="cgPaySelectTitle">👇 결제하실 방법을 눌러 주세요</div>
+            <button type="button" class="cg-pay-btn cg-pay-btn-card" id="cgPayCard" role="radio" aria-checked="false" aria-pressed="false" data-pay="card">
+              <span class="cg-pay-card-txt">
+                <span class="cg-pay-card-main">💳 카드 · 간편결제 · 실시간 계좌이체</span>
+                <small>페이앱(PayApp) 공식 보안 결제창 · 눌러서 바로 결제</small>
+              </span>
+              <span class="cg-pay-card-chevron" aria-hidden="true">›</span>
+            </button>
+            <div class="cg-est-account cg-pay-bank active" id="cgPayBank" role="radio" aria-checked="true" aria-pressed="true" tabindex="0" data-pay="bank" aria-label="무통장 입금 — 계좌번호를 누르면 복사">
+              <div class="cg-est-acct-head">🏦 무통장 입금 <span>· 계좌번호를 누르면 복사돼요</span></div>
+              <div class="cg-est-acct-row">
+                <div class="cg-est-acct-info">
+                  <button type="button" class="cg-pay-acct-copy" id="cgAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215" data-label="카카오뱅크 3333-38-8980215">카카오뱅크 3333-38-8980215 <span class="cg-pay-acct-copy-ico" aria-hidden="true">📋</span></button>
+                  <span>예금주 에스와이(SY)글로벌 이상윤</span>
+                </div>
+              </div>
+              <div class="cg-est-acct-note">※ 계좌번호를 누르면 복사됩니다. 복사한 계좌로 <strong>본인 은행 앱(토스·카카오뱅크 등)에서 이체</strong>해 주세요. · 입금자명은 <strong>신청하신 성함</strong>으로 · 금액은 위 ②의 예상 금액(VAT 포함)입니다.</div>
+            </div>
+            <div class="cg-pay-select-note">※ 카드 · 간편결제 · 실시간 계좌이체를 누르시면 <strong>페이앱(PayApp) 공식 보안 결제창</strong>에서 은행 선택 · 본인인증 · 송금까지 한 번에 진행됩니다. · 무통장 입금은 위 계좌번호를 눌러 복사한 뒤 본인 은행 앱에서 이체해 주세요.</div>
           </div>
           <div class="cg-est-card" id="cgEstCard" aria-label="카드 · 간편결제 · 실시간 계좌이체 결제 안내 · 전액 일시불" hidden>
             <div class="cg-est-card-head">카드 · 간편결제 · 실시간 계좌이체 안내 <span>· 페이앱 보안결제 · 전액 일시불</span></div>
@@ -4887,28 +5023,6 @@
             <div class="cg-est-acct-note" id="cgCardAcctNote">※ 기본가 단독 신청은 위 버튼으로 페이앱 결제창에서 바로 결제하실 수 있고, 추가 시간·조합·종이 인쇄본·장거리 실비가 더해지면 접수 후 맞춤 금액 결제 링크로 안내해 드립니다. 무통장 입금을 선택하시면 카카오뱅크 계좌로 바로 입금하실 수 있습니다.</div>
           </div>
           <div class="cg-est-assure">무통장 입금(카카오뱅크 3333-38-8980215) 기본 · 카드·간편결제·실시간 계좌이체(페이앱)는 기본가 바로 결제 · 그 외 금액은 접수 후 맞춤 링크 안내 · 전액 일시불 · 착수 전 3영업일 100% 환불</div>
-        </div>
-
-        <div class="cg-block" id="cgOutputBlock" style="margin-top:8px;">
-          <div class="cg-submit-box" id="cgSubmitBox">
-            <div class="cg-submit-title">4-2. 신청 내용 확인 후 버튼 한 번으로 접수해 주세요</div>
-            <button type="button" class="cg-submit-btn" id="cgSubmitBtn">📨 신청 접수하기</button>
-            <div class="cg-submit-note" id="cgSubmitNote">※ 버튼을 누르면 접수번호가 즉시 발급되고, 상담 담당자(에스와이(SY)글로벌 카고수)에게 접수 알림이 바로 전달됩니다. 입력하신 정보는 상담·견적·자료 발송 목적으로만 사용됩니다.</div>
-            <div class="cg-submit-msg" id="cgSubmitMsg" role="status" aria-live="polite" hidden></div>
-          </div>
-
-          <div class="cg-done-card" id="cgDoneCard" role="status" aria-live="polite" hidden>
-            <div class="cg-done-head">
-              <div class="cg-done-title">✅ 접수 완료!</div>
-              <div class="cg-done-no"><span>접수번호</span><strong id="cgDoneNo">—</strong></div>
-              <div class="cg-done-meta" id="cgDoneMeta"></div>
-            </div>
-            <div class="cg-done-pay" id="cgDonePay"></div>
-            <div class="cg-done-actions">
-              <a class="cg-done-status-btn" id="cgDoneStatusBtn" href="#cargosuStatus">⑧ 접수 현황 확인하기 →</a>
-              <button type="button" class="cg-done-again" id="cgDoneAgain">＋ 새 신청 작성하기</button>
-            </div>
-          </div>
         </div>
 
         <div class="cg-hours" id="cgHoursNote">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
@@ -4931,19 +5045,19 @@
         </details>
 
         <div class="cg-contract-final" id="cgContractFinal">
-          <div class="cg-contract-final-title">✅ ⑤ 계약서 발송 안내</div>
+          <div class="cg-contract-final-title">✅ ⑥ 계약서 발송 안내</div>
           <ol>
-            <li>신청 접수와 <strong>결제</strong>(무통장 입금 또는 페이앱 보안결제)가 완료되면, 선택하신 서비스·금액·조건으로 작성한 <strong>계약서 PDF</strong>를 <strong>결제 완료 직후 이메일·카카오톡으로 보내드립니다.</strong></li>
+            <li><strong>④ 신청 접수</strong> 후 <strong>⑤ 결제</strong>(무통장 입금 또는 페이앱 보안결제)가 완료되면, 선택하신 서비스·금액·조건으로 작성한 <strong>계약서 PDF</strong>를 <strong>결제 완료 직후 이메일·카카오톡으로 보내드립니다.</strong></li>
             <li>계약서는 결제하신 내용 그대로 작성되어 발송되며, 내용에 문의가 있으시면 언제든 연락 주시면 안내해 드립니다.</li>
             <li>진행 상황(접수·결제·계약서 발송)은 <strong>⑧접수현황</strong>에서 <strong>본인 전화번호</strong>로 실시간 조회하실 수 있습니다.</li>
           </ol>
-          <div class="cg-contract-final-note">※ 계약서 발송과 접수 현황 반영은 담당자가 접수 내용을 확인해 처리하며, 영업일(09:00~18:00) 접수분은 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다.</div>
+          <div class="cg-contract-final-note">※ 접수 확인 안내 메일은 접수 즉시 입력하신 이메일로 자동 발송됩니다. 계약서 발송과 접수 현황 반영은 담당자가 접수 내용을 확인해 처리하며, 영업일(09:00~18:00) 접수분은 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다.</div>
         </div>
 
         <div class="cg-summary">
           <div class="cg-label" style="margin-bottom:6px;">접수 · 회신 안내</div>
           <div style="font-size:14px;line-height:1.6;color:var(--text);">
-            신청서를 접수해 주시면 <strong>카고수(에스와이(SY)글로벌)</strong>가 직접 확인하여 <strong>접수 안내와 발송 일정</strong>을 개별 회신해 드립니다. <strong>카고수 신차 풀 리포트</strong>는 영업일(09:00~18:00) 접수분 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송해 드립니다.
+            신청서를 접수해 주시면 <strong>접수번호가 즉시 발급</strong>되고, 입력하신 <strong>이메일로 접수 확인 안내</strong>(접수번호·신청 서비스·발송 일정)가 <strong>자동 발송</strong>됩니다. 이메일을 입력하지 않으셔도 <strong>담당자가 확인 후 개별 회신</strong>해 드립니다. <strong>카고수 신차 풀 리포트</strong>는 영업일(09:00~18:00) 접수분 당일, 영업시간 외·주말 접수분은 다음 영업일 순차 발송해 드립니다.
           </div>
           <div class="cg-legal">
             ※ 최종 금액은 추가 시간·장거리 실비·일정 조건에 따라 상담 후 서면으로 확정합니다.<br />
@@ -4960,7 +5074,7 @@
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제1조 (목적)</strong> 본 약관은 에스와이(SY)글로벌(이하 “회사”)이 제공하는 신차 구매 자문·동행 서비스 「카고수(CARGOSU)」의 이용 조건, 요금, 결제, 취소·환불, 일정 변경 및 책임 범위를 정합니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제2조 (서비스 성격 및 범위)</strong> ① 회사는 자동차 판매자나 매매 알선·중개업자가 아니며, 고객의 신차 구매 의사결정을 돕는 독립 자문·동행 서비스를 제공합니다. ② 차량 매매계약의 당사자는 고객과 판매점이며, 차량 대금·취득세는 고객이 판매점에 직접 지급합니다. ③ 현장 동행의 출고 확인 및 별도 상품인 출고 동행 서비스는 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검이나 감정·보증이 아닙니다. 회사는 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)을 하지 않으며, 고객님이 직접 인수 서명합니다. ④ 회사는 금융상품·보험의 모집·중개업자가 아닙니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제3조 (요금 기준)</strong> ① 서비스 요금은 부가가치세 포함 금액으로 하며, 모든 청구 금액은 만 원 단위(만 원 미만 절사)로 계산합니다. ② <strong>카고수 신차 풀 리포트</strong>(이하 “풀 리포트”)는 전국 비대면(전화·문자·이메일)으로 진행하고 별도 출장비가 없습니다. 풀 리포트는 ㉠ 13가지 맞춤 리포트(트림별 차이·경쟁 차종·옵션 추천·유지비 시산 등), ㉡ 유사 차종 제원·할부·렌트·리스 조건·납기 비교, ㉢ 복붙용 표준 견적 요청 문구, ㉣ 고객님이 직접 받아 오신 견적서 3장의 숨은 비용·금리·중도상환수수료 점검(X-Ray)을 하나로 묶은 패키지입니다. 풀 리포트 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ③ <strong>현장 동행 서비스</strong>(매장·시승·계약·출고 확인 동행)는 기본 2시간 기준으로 평일 주간(09:00~18:00)과 야간(평일 18:00 이후)·주말·공휴일 요금을 적용하며, 야간·주말 요금에 별도 할증은 적용하지 않습니다. 현장 동행 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ④ 기본시간(2시간)을 초과하는 경우 시간 단위로 가산합니다. ⑤ 장거리 방문 동행의 실비는 <strong>출장 이동시간당 요금 + 유류비 + 통행료(톨비)</strong>를 합산하여 사전 협의 후 별도 청구합니다(세부 기준은 상담 시 안내). 이 실비는 고객 동승 대가(운송료)가 아니라 상담사가 고객님이 지정한 장소까지 단독으로 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)입니다. ⑥ 풀 리포트·현장 동행·출고 동행을 함께 신청하는 경우 각 요금을 합산합니다. ⑦ 풀 리포트는 <strong>PDF 이메일·카톡 발송(기본 무료)</strong>을 원칙으로 합니다. 영업일(09:00~18:00) 접수분은 당일 발송하며, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다. 선택 옵션인 종이 인쇄본 우체국 등기 발송을 추가하는 경우 ⑤가격 메뉴의 해당 요금을 가산하며, PDF를 먼저 발송한 뒤 종이 인쇄본은 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일이 추가로 소요됩니다. 인쇄·발송 착수 후 취소 시에는 실비를 공제합니다. 현장 동행 시 현장 직접 전달은 무료입니다. ⑧ 장거리 실비 및 추가 시간 등으로 인한 차액이 발생하는 경우 유선 안내로 확정 정산합니다. ⑨ <strong>출고 동행 서비스</strong>는 출고 당일 인수 확인(육안·기본 항목·자동차등록증 발급 여부) 기준의 단일 요금으로 하며, 요금은 ⑤가격 메뉴 요금표의 출고 동행 항목을 기준으로 합니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제4조 (결제 — 전액 일시불)</strong> ① 모든 서비스(카고수 신차 풀 리포트 / 현장 동행 서비스 / 출고 동행 서비스 및 추가 옵션)의 이용료는 분할 납부 없이 <strong>전액 일시불</strong>로, 서비스 착수 전에 입금합니다. ② 입금 계좌는 <strong>카카오뱅크 3333-38-8980215</strong>(예금주: 에스와이(SY)글로벌 이상윤)이며, 입금자명은 신청하신 성함으로 입금해 주시기 바랍니다. ③ 카드·간편결제·실시간 계좌이체(페이앱)를 선택하시는 경우, 기본가(⑤가격 메뉴 요금표 기준) 단독 신청은 ⑥신청·계약·결제에서 안내되는 페이앱 결제 링크로 바로 결제하실 수 있으며, 추가 시간·종이 인쇄본·리포트 조합·출고 동행 포함 조합·장거리 실비 등으로 최종 금액이 달라지는 경우에는 접수 확인 후 최종 금액에 맞는 결제 링크를 고객님 휴대폰·이메일로 발급해 드립니다. ④ <strong>이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. ⑤ 요청 시 세금계산서 또는 현금영수증을 발급합니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제4조 (결제 — 전액 일시불)</strong> ① 모든 서비스(카고수 신차 풀 리포트 / 현장 동행 서비스 / 출고 동행 서비스 및 추가 옵션)의 이용료는 분할 납부 없이 <strong>전액 일시불</strong>로, 서비스 착수 전에 입금합니다. ② 입금 계좌는 <strong>카카오뱅크 3333-38-8980215</strong>(예금주: 에스와이(SY)글로벌 이상윤)이며, 입금자명은 신청하신 성함으로 입금해 주시기 바랍니다. ③ 카드·간편결제·실시간 계좌이체(페이앱)를 선택하시는 경우, 기본가(⑤가격 메뉴 요금표 기준) 단독 신청은 ⑥신청·계약·결제에서 안내되는 페이앱 결제 링크로 바로 결제하실 수 있으며, 추가 시간·종이 인쇄본·리포트 조합·출고 동행 포함 조합·장거리 실비 등으로 최종 금액이 달라지는 경우에는 접수 확인 후 최종 금액에 맞는 결제 링크를 고객님 휴대폰·이메일로 발급해 드립니다. ④ <strong>이메일 주소 입력 시 접수 확인 메일을 자동으로 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. ⑤ 요청 시 세금계산서 또는 현금영수증을 발급합니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제5조 (취소 및 환불)</strong> ① <strong>모든 서비스 착수 전</strong> 취소 시 요청일로부터 <strong>3영업일 이내 100% 전액 환급</strong>합니다. ② <strong>카고수 신차 풀 리포트:</strong> 자료 제작 착수 전 100% 환급, 제작 착수 후·정식 원본 발송 전 50% 환급하며, 정식 원본 PDF(문자·이메일) 발송 완료 후에는 완료분을 정산합니다. ③ <strong>현장 동행 서비스 · 출고 동행 서비스:</strong> 예약 24시간 전까지 100% 환급, 24시간 이내·당일(출발 전) 취소는 70% 환급, 출발 후 취소는 50% 환급(일정·이동 준비 실비 공제)합니다. 장거리 실비 사전 협의 후 취소 시에는 실제 발생한 비용을 공제합니다. ④ 풀 리포트·현장 동행·출고 동행을 함께 신청한 경우 각각의 기준을 적용하며, 미착수 부분은 환급합니다. ⑤ 회사 사정으로 진행이 불가한 경우 미제공 부분을 3영업일 이내 100% 환급합니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제6조 (일정 변경 및 유효기간)</strong> ① 예약 <strong>24시간 전까지 1회 무료 변경</strong>이 가능합니다(2회차부터는 협의 후 재조정, 필요 시 실비 범위의 재조정비 적용). ② 제조사·판매점 출고 지연 및 천재지변 등 불가피한 사유는 시점과 관계없이 무료 변경됩니다. ③ 고객 개인 사정으로 24시간 이내·당일 변경 시 출발 전은 이용 금액의 10~20% 범위에서 변경 수수료를 적용하고, 출발 후는 유류·통행 실비 공제 후 재예약합니다. ④ 평일 주간 ↔ 야간(18:00 이후)·주말·공휴일 변경 시 ⑤가격 메뉴 요금 기준 차액을 추가 정산하거나 환급·공제하며, 차액이 발생하는 경우 유선 안내로 확정 정산합니다. ⑤ 서비스 유효기간은 결제일로부터 풀 리포트 1개월(30일) · 현장 동행 서비스(매장·시승·계약·출고 확인) 1개월(30일) · 출고 동행 서비스 1개월(30일)이며, 출고 동행(및 현장 동행의 출고 확인)의 경우 제조사·판매점 사정으로 출고가 연기될 때에는 증빙 확인 후 고객과 협의하여 연장할 수 있습니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제7조 (현장 동행 이동 지원 안내)</strong> ① 현장 동행 시 고객님이 계신 곳에서 만나 SY글로벌 소유 카니발 하이리무진 차량으로 영업소·시승센터에 동행 방문하고, 상담 종료 후 미팅 장소에서 안전하게 하차해 드립니다. ② 차량 동승 이동 지원은 별도 운송료 없이 제공하는 <strong>무상 편의</strong>이며, 서비스 대가는 구매 상담·비교·계약 동석 자문료입니다. ③ 장거리 방문 동행 시 제3조 제5항의 실비는 <strong>고객 동승 대가(운송료)가 아니라</strong>, 상담사가 고객님이 지정한 장소까지 <strong>단독 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)</strong>입니다. ④ 따라서 차량 동승 이동과 위 장거리 실비는 여객자동차 운수사업법상 자가용 유상운송(운송 대가를 받는 여객 운송)에 해당하지 않습니다.</p>
@@ -4971,10 +5085,6 @@
         </details>
       </div>
 
-      <div class="cg-bigbtn-row cg-bigbtn-row-sec" aria-label="신청·접수 · 결제 바로가기">
-        <button type="button" class="cg-bigbtn cg-bigbtn-apply js-cg-go-apply">📝 신청·접수</button>
-        <button type="button" class="cg-bigbtn cg-bigbtn-pay js-cg-go-mix">💳 결제하기</button>
-      </div>
       <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuLegal">⑦ 법적 안전 기준 →</a></div>
     </section>
 
@@ -5187,12 +5297,12 @@
       try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
       document.body.removeChild(ta);
       btn.classList.add("done");
-      btn.textContent = ok ? "복사됐어요!" : "복사가 안 되면 계좌를 길게 눌러 복사";
+      btn.textContent = ok ? "복사됨! ✓" : "복사가 안 되면 계좌를 길게 눌러 복사";
       setTimeout(() => { btn.classList.remove("done"); btn.textContent = label; }, 2200);
     }
     ["cgAcctCopyBtn", "cgFlowCopyBtn", "cgBankCopyBtn", "cgMixAcctCopyBtn"].forEach((id) => {
       const b = document.getElementById(id);
-      if (b) b.addEventListener("click", () => cgCopyAccount(b));
+      if (b) b.addEventListener("click", (ev) => { ev.stopPropagation(); cgCopyAccount(b); });
     });
     // 카드·간편결제·실시간 계좌이체(페이앱) 결제 링크 복사 — navigator.clipboard 미사용 · execCommand('copy') 방식 (계좌 복사와 동일)
     function cgCopyPayappLink(btn) {
@@ -5525,6 +5635,1679 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         { name: "르노", models: ["세닉"] }
       ]
     };
+    // ── 카고수 v27: 모델별 세부 차종(인승·하이리무진 등) · 모델별 대표 옵션 (2026-12-31) ──
+    // 키는 CG_SUB_MAKERS 모델명과 정확히 동일 · 모델이 없거나 직접입력이면 기본 CG_SUB_OPTIONS로 폴백
+    const CG_SUB_LINEUPS = {
+      "캐스퍼": [
+        "가솔린 1.0",
+        "밴"
+      ],
+      "아반떼": [
+        "가솔린 1.6",
+        "가솔린 1.6 터보",
+        "LPG 1.6",
+        "하이브리드",
+        "N"
+      ],
+      "쏘나타": [
+        "가솔린 2.0",
+        "가솔린 1.6 터보",
+        "가솔린 2.5 터보 (N Line)",
+        "LPG 2.0",
+        "하이브리드 2.0"
+      ],
+      "그랜저": [
+        "가솔린 2.5",
+        "가솔린 3.5",
+        "LPG 3.5",
+        "하이브리드 1.6"
+      ],
+      "코나": [
+        "가솔린 2.0",
+        "가솔린 1.6 터보",
+        "하이브리드 1.6",
+        "N Line"
+      ],
+      "투싼": [
+        "가솔린 2.0",
+        "가솔린 1.6 터보",
+        "디젤 2.0",
+        "하이브리드 1.6",
+        "N Line"
+      ],
+      "싼타페": [
+        "7인승",
+        "6인승",
+        "가솔린 2.5 터보",
+        "하이브리드 1.6 터보"
+      ],
+      "팰리세이드": [
+        "7인승",
+        "9인승",
+        "가솔린 2.5 터보",
+        "하이브리드 2.5 터보",
+        "하이루프"
+      ],
+      "스타리아": [
+        "9인승",
+        "11인승",
+        "15인승(킨더)",
+        "카고 2인승",
+        "카고 5인승",
+        "리무진 6인승",
+        "리무진 9인승"
+      ],
+      "포터 II": [
+        "1인승",
+        "2인승",
+        "카고",
+        "탑차",
+        "냉동탑차",
+        "윙바디"
+      ],
+      "G70": [
+        "가솔린 2.5 터보",
+        "가솔린 3.3 터보",
+        "2.5 터보 AWD",
+        "3.3 터보 AWD"
+      ],
+      "G80": [
+        "가솔린 2.5 터보",
+        "가솔린 3.5 터보",
+        "2.5 터보 AWD",
+        "3.5 터보 AWD"
+      ],
+      "G90": [
+        "가솔린 3.5 터보",
+        "가솔린 3.5 터보 e-SC",
+        "롱휠베이스",
+        "AWD"
+      ],
+      "GV60": [
+        "스탠다드",
+        "스탠다드 AWD",
+        "퍼포먼스 AWD"
+      ],
+      "GV70": [
+        "가솔린 2.5 터보",
+        "가솔린 3.5 터보",
+        "디젤 2.2",
+        "AWD"
+      ],
+      "GV80": [
+        "가솔린 2.5 터보",
+        "가솔린 3.5 터보",
+        "디젤 3.0",
+        "5인승",
+        "6인승",
+        "7인승"
+      ],
+      "GV80 쿠페": [
+        "가솔린 2.5 터보",
+        "가솔린 3.5 터보 e-SC",
+        "AWD"
+      ],
+      "모닝": [
+        "가솔린 1.0",
+        "가솔린 1.0 터보"
+      ],
+      "레이": [
+        "가솔린 1.0",
+        "밴"
+      ],
+      "K5": [
+        "가솔린 2.0",
+        "가솔린 1.6 터보",
+        "LPG 2.0",
+        "하이브리드 2.0"
+      ],
+      "K8": [
+        "가솔린 2.5",
+        "가솔린 3.5",
+        "LPG 3.5",
+        "하이브리드 1.6"
+      ],
+      "K9": [
+        "가솔린 3.8",
+        "가솔린 3.3 터보",
+        "롱휠베이스"
+      ],
+      "셀토스": [
+        "가솔린 2.0",
+        "가솔린 1.6 터보",
+        "하이브리드 1.6 터보"
+      ],
+      "스포티지": [
+        "가솔린 2.0",
+        "가솔린 1.6 터보",
+        "디젤 2.0",
+        "LPG 2.0",
+        "하이브리드 1.6"
+      ],
+      "쏘렌토": [
+        "5인승",
+        "6인승",
+        "7인승",
+        "가솔린 2.5 터보",
+        "디젤 2.2",
+        "하이브리드 1.6 터보"
+      ],
+      "카니발": [
+        "9인승",
+        "7인승",
+        "하이리무진 9인승",
+        "하이리무진 7인승",
+        "하이리무진 4인승",
+        "하이루프 9인승",
+        "하이루프 7인승"
+      ],
+      "EV3": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "EV4": [
+        "스탠다드",
+        "롱레인지",
+        "GT-Line",
+        "GT"
+      ],
+      "EV5": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "EV6": [
+        "롱레인지",
+        "롱레인지 AWD",
+        "GT-Line",
+        "GT"
+      ],
+      "EV9": [
+        "6인승",
+        "7인승",
+        "롱레인지",
+        "롱레인지 AWD",
+        "GT-Line"
+      ],
+      "PV5": [
+        "카고",
+        "패신저",
+        "크루"
+      ],
+      "봉고 III": [
+        "1인승",
+        "3인승",
+        "1톤",
+        "1.2톤",
+        "탑차",
+        "냉동탑차",
+        "윙바디"
+      ],
+      "티볼리": [
+        "가솔린 1.5",
+        "가솔린 1.0 터보",
+        "LPG 1.5"
+      ],
+      "토레스": [
+        "가솔린 1.5 터보",
+        "가솔린 1.5 터보 AWD"
+      ],
+      "토레스 EVX": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "액티언": [
+        "가솔린 1.5 터보",
+        "하이브리드 1.5 터보"
+      ],
+      "렉스턴": [
+        "가솔린 2.5 터보",
+        "디젤 2.2",
+        "5인승",
+        "7인승"
+      ],
+      "렉스턴 스포츠": [
+        "디젤 2.2",
+        "가솔린 2.5 터보",
+        "칸(롱베드)"
+      ],
+      "무쏘 EV": [
+        "픽업",
+        "롱레인지"
+      ],
+      "그랑 콜레오스": [
+        "가솔린 1.5 터보",
+        "가솔린 2.0 터보",
+        "하이브리드 E-Tech"
+      ],
+      "아르카나": [
+        "가솔린 1.3 터보",
+        "하이브리드 E-Tech"
+      ],
+      "QM6": [
+        "가솔린 2.0",
+        "LPG 2.0",
+        "디젤 2.0"
+      ],
+      "세닉 E-Tech": [
+        "하이브리드 E-Tech",
+        "5인승",
+        "7인승"
+      ],
+      "트랙스 크로스오버": [
+        "가솔린 1.2 터보",
+        "가솔린 1.3 터보 AWD"
+      ],
+      "트레일블레이저": [
+        "가솔린 1.2 터보",
+        "가솔린 1.3 터보",
+        "AWD"
+      ],
+      "콜로라도": [
+        "가솔린 2.7 터보",
+        "4WD"
+      ],
+      "타호": [
+        "가솔린 5.3 V8",
+        "가솔린 6.2 V8",
+        "4WD"
+      ],
+      "C클래스": [
+        "가솔린 C200",
+        "가솔린 C300",
+        "AMG C43"
+      ],
+      "E클래스": [
+        "가솔린 E200",
+        "가솔린 E300",
+        "가솔린 E300 4MATIC",
+        "AMG E53"
+      ],
+      "S클래스": [
+        "S450",
+        "S500 4MATIC",
+        "마이바흐 S580"
+      ],
+      "GLC": [
+        "GLC 300 4MATIC",
+        "AMG GLC 43"
+      ],
+      "GLE": [
+        "GLE 450 4MATIC",
+        "GLE 400e 4MATIC",
+        "AMG GLE 53"
+      ],
+      "GLS": [
+        "GLS 450 4MATIC",
+        "마이바흐 GLS 600"
+      ],
+      "EQA": [
+        "EQA 250",
+        "EQA 250+"
+      ],
+      "EQB": [
+        "EQB 250+",
+        "EQB 300 4MATIC",
+        "EQB 350 4MATIC",
+        "5인승",
+        "7인승"
+      ],
+      "EQE": [
+        "EQE 300",
+        "EQE 350+",
+        "EQE 350 4MATIC",
+        "AMG EQE 53"
+      ],
+      "EQS": [
+        "EQS 450+",
+        "EQS 580 4MATIC",
+        "마이바흐 EQS 680"
+      ],
+      "3시리즈": [
+        "320i",
+        "330i",
+        "330e",
+        "M340i"
+      ],
+      "5시리즈": [
+        "520i",
+        "530i",
+        "530e"
+      ],
+      "7시리즈": [
+        "740i",
+        "750e",
+        "i7"
+      ],
+      "X3": [
+        "X3 20i",
+        "X3 30i",
+        "X3 M50"
+      ],
+      "X5": [
+        "X5 40i",
+        "X5 45e",
+        "X5 M60i"
+      ],
+      "X7": [
+        "X7 40i",
+        "X7 M60i"
+      ],
+      "i4": [
+        "eDrive35",
+        "eDrive40",
+        "M50"
+      ],
+      "i5": [
+        "eDrive40",
+        "M60"
+      ],
+      "i7": [
+        "eDrive50",
+        "xDrive60",
+        "M70"
+      ],
+      "iX": [
+        "xDrive40",
+        "xDrive50",
+        "M70"
+      ],
+      "iX3": [
+        "iX3 M 스포츠",
+        "iX3 50 xDrive"
+      ],
+      "A4": [
+        "40 TFSI",
+        "45 TFSI"
+      ],
+      "A6": [
+        "45 TFSI",
+        "55 TFSI",
+        "55 TFSI e"
+      ],
+      "A8": [
+        "A8 L 55 TFSI",
+        "A8 L 60 TFSI e"
+      ],
+      "Q5": [
+        "40 TFSI",
+        "45 TFSI"
+      ],
+      "Q7": [
+        "45 TFSI",
+        "55 TFSI"
+      ],
+      "Q4 e-tron": [
+        "40 e-tron",
+        "45 e-tron",
+        "50 e-tron"
+      ],
+      "Q6 e-tron": [
+        "Q6 45 e-tron",
+        "SQ6 e-tron"
+      ],
+      "Q8 e-tron": [
+        "50 e-tron",
+        "55 e-tron"
+      ],
+      "골프": [
+        "1.4 TSI",
+        "GTI",
+        "R"
+      ],
+      "티구안": [
+        "1.4 TSI",
+        "2.0 TDI",
+        "2.0 TSI"
+      ],
+      "투아렉": [
+        "3.0 TDI",
+        "3.0 TSI"
+      ],
+      "ID.4": [
+        "스탠다드",
+        "프로",
+        "GTX"
+      ],
+      "ID.5": [
+        "프로",
+        "GTX"
+      ],
+      "S90": [
+        "B5",
+        "T8"
+      ],
+      "XC40": [
+        "B4",
+        "T4"
+      ],
+      "XC60": [
+        "B5",
+        "T8"
+      ],
+      "XC90": [
+        "B5",
+        "T8",
+        "6인승",
+        "7인승"
+      ],
+      "EX30": [
+        "싱글모터",
+        "트윈모터"
+      ],
+      "EX40": [
+        "싱글모터",
+        "트윈모터"
+      ],
+      "ES": [
+        "ES250",
+        "ES300h"
+      ],
+      "NX": [
+        "NX250",
+        "NX350h",
+        "NX450h+"
+      ],
+      "RX": [
+        "RX350",
+        "RX450h+",
+        "RX500h"
+      ],
+      "LM": [
+        "LM500h 4인승",
+        "LM350h 7인승"
+      ],
+      "RZ": [
+        "RZ300e",
+        "RZ450e"
+      ],
+      "캠리": [
+        "가솔린 2.5",
+        "하이브리드 2.5"
+      ],
+      "프리우스": [
+        "하이브리드 2.0",
+        "PHEV"
+      ],
+      "RAV4": [
+        "가솔린 2.0",
+        "하이브리드 2.5"
+      ],
+      "하이랜더": [
+        "하이브리드 2.5",
+        "7인승",
+        "8인승"
+      ],
+      "시에나": [
+        "하이브리드 2.5",
+        "7인승",
+        "8인승"
+      ],
+      "알파드": [
+        "하이브리드 2.5",
+        "4인승",
+        "7인승"
+      ],
+      "타이칸": [
+        "타이칸",
+        "4S",
+        "GTS",
+        "터보"
+      ],
+      "마칸": [
+        "마칸 가솔린",
+        "마칸 S",
+        "마칸 EV 4",
+        "마칸 EV 터보"
+      ],
+      "카이엔": [
+        "카이엔",
+        "카이엔 S",
+        "카이엔 E-Hybrid",
+        "카이엔 터보 GT"
+      ],
+      "파나메라": [
+        "파나메라",
+        "4S",
+        "터보"
+      ],
+      "911": [
+        "카레라",
+        "카레라 S",
+        "터보",
+        "GT3"
+      ],
+      "쿠퍼": [
+        "쿠퍼 C",
+        "쿠퍼 S",
+        "쿠퍼 SE(전기)"
+      ],
+      "컨트리맨": [
+        "C",
+        "S",
+        "SE ALL4"
+      ],
+      "에이스맨": [
+        "E",
+        "SE"
+      ],
+      "Model 3": [
+        "RWD",
+        "롱레인지 AWD",
+        "퍼포먼스"
+      ],
+      "Model Y": [
+        "RWD",
+        "롱레인지 AWD",
+        "퍼포먼스",
+        "7인승"
+      ],
+      "Model S": [
+        "롱레인지",
+        "플레이드"
+      ],
+      "Model X": [
+        "롱레인지",
+        "플레이드",
+        "6인승",
+        "7인승"
+      ],
+      "2": [
+        "스탠다드 싱글모터",
+        "롱레인지 듀얼모터"
+      ],
+      "4": [
+        "롱레인지 싱글모터",
+        "롱레인지 듀얼모터"
+      ],
+      "아토3": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "씰": [
+        "롱레인지",
+        "AWD"
+      ],
+      "돌핀": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "씨라이언 7": [
+        "롱레인지",
+        "AWD"
+      ],
+      "아이오닉5": [
+        "스탠다드",
+        "롱레인지",
+        "롱레인지 AWD",
+        "N"
+      ],
+      "아이오닉6": [
+        "스탠다드",
+        "롱레인지",
+        "롱레인지 AWD"
+      ],
+      "아이오닉9": [
+        "6인승",
+        "7인승",
+        "롱레인지",
+        "롱레인지 AWD",
+        "퍼포먼스"
+      ],
+      "캐스퍼EV": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "코나EV": [
+        "스탠다드",
+        "롱레인지"
+      ],
+      "G80 EV": [
+        "AWD",
+        "롱레인지"
+      ],
+      "GV70 EV": [
+        "AWD",
+        "롱레인지"
+      ],
+      "레이EV": [
+        "스탠다드",
+        "밴"
+      ],
+      "세닉": [
+        "하이브리드 E-Tech",
+        "E-Tech 160"
+      ]
+    };
+    const CG_SUB_OPTIONS_BY_MODEL = {
+      "캐스퍼": [
+        "내비게이션 패키지",
+        "드라이빙 어시스트",
+        "열선시트",
+        "선루프"
+      ],
+      "아반떼": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "N 퍼포먼스 패키지"
+      ],
+      "쏘나타": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "N Line 패키지"
+      ],
+      "그랜저": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "디지털 키"
+      ],
+      "코나": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "N Line 패키지",
+        "4WD/AWD"
+      ],
+      "투싼": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "N Line 패키지"
+      ],
+      "싼타페": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "2열 독립시트"
+      ],
+      "팰리세이드": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "2열 독립시트",
+        "BOSE 사운드"
+      ],
+      "스타리아": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "2열 컴포트 패키지",
+        "사이드 스텝",
+        "빌트인 공기청정기"
+      ],
+      "포터 II": [
+        "내비게이션",
+        "드라이빙 어시스트",
+        "열선시트",
+        "통풍·컴포트",
+        "후방 카메라",
+        "적재함 패키지"
+      ],
+      "G70": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "4WD/AWD"
+      ],
+      "G80": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "4WD/AWD",
+        "뒷좌석 컴포트 패키지"
+      ],
+      "G90": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "후석 컴포트 패키지",
+        "4WD/AWD"
+      ],
+      "GV60": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BANG&OLUFSEN 사운드",
+        "4WD/AWD"
+      ],
+      "GV70": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BANG&OLUFSEN 사운드",
+        "4WD/AWD"
+      ],
+      "GV80": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BANG&OLUFSEN 사운드",
+        "4WD/AWD",
+        "2열 독립시트"
+      ],
+      "GV80 쿠페": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BANG&OLUFSEN 사운드",
+        "4WD/AWD"
+      ],
+      "모닝": [
+        "내비게이션 패키지",
+        "드라이빙 어시스트",
+        "열선시트",
+        "선루프"
+      ],
+      "레이": [
+        "내비게이션 패키지",
+        "드라이빙 어시스트",
+        "열선시트",
+        "후방 카메라"
+      ],
+      "K5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드"
+      ],
+      "K8": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "2열 컴포트 패키지"
+      ],
+      "K9": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "후석 컴포트 패키지"
+      ],
+      "셀토스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "BOSE 사운드"
+      ],
+      "스포티지": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "BOSE 사운드"
+      ],
+      "쏘렌토": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "2열 독립시트",
+        "BOSE 사운드"
+      ],
+      "카니발": [
+        "2열 다이렉트 패키지",
+        "2열 컴포트 패키지",
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "4WD/AWD"
+      ],
+      "EV3": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "V2L",
+        "2열 컴포트 패키지"
+      ],
+      "EV4": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "V2L",
+        "BOSE 사운드"
+      ],
+      "EV5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "V2L",
+        "2열 컴포트 패키지"
+      ],
+      "EV6": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "BOSE 사운드",
+        "V2L"
+      ],
+      "EV9": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "2열 독립시트",
+        "BOSE 사운드",
+        "V2L"
+      ],
+      "PV5": [
+        "내비게이션 패키지",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "V2L",
+        "적재함 패키지",
+        "후방 카메라"
+      ],
+      "봉고 III": [
+        "내비게이션",
+        "드라이빙 어시스트",
+        "열선시트",
+        "통풍·컴포트",
+        "후방 카메라",
+        "적재함 패키지"
+      ],
+      "티볼리": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD"
+      ],
+      "토레스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD",
+        "BOSE 사운드"
+      ],
+      "토레스 EVX": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "V2L",
+        "열선시트"
+      ],
+      "액티언": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "BOSE 사운드",
+        "열선시트"
+      ],
+      "렉스턴": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD",
+        "2열 독립시트"
+      ],
+      "렉스턴 스포츠": [
+        "내비게이션",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "루프랙",
+        "적재함 패키지"
+      ],
+      "무쏘 EV": [
+        "내비게이션",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "루프랙",
+        "적재함 패키지",
+        "V2L"
+      ],
+      "그랑 콜레오스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "BOSE 사운드",
+        "4WD/AWD"
+      ],
+      "아르카나": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "BOSE 사운드"
+      ],
+      "QM6": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "BOSE 사운드",
+        "4WD/AWD"
+      ],
+      "세닉 E-Tech": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "HUD",
+        "BOSE 사운드"
+      ],
+      "트랙스 크로스오버": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD",
+        "BOSE 사운드"
+      ],
+      "트레일블레이저": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD"
+      ],
+      "콜로라도": [
+        "내비게이션",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "루프랙",
+        "적재함 패키지"
+      ],
+      "타호": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "2열 독립시트",
+        "BOSE 사운드"
+      ],
+      "C클래스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD"
+      ],
+      "E클래스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지"
+      ],
+      "S클래스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지"
+      ],
+      "GLC": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD"
+      ],
+      "GLE": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "GLS": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD",
+        "2열 독립시트",
+        "에어 서스펜션"
+      ],
+      "EQA": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드"
+      ],
+      "EQB": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD",
+        "2열 독립시트"
+      ],
+      "EQE": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "에어 서스펜션",
+        "후석 컴포트 패키지"
+      ],
+      "EQS": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "부메스터 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지"
+      ],
+      "3시리즈": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "5시리즈": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지"
+      ],
+      "7시리즈": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD",
+        "후석 시어터",
+        "후석 컴포트 패키지"
+      ],
+      "X3": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "X5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "X7": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD",
+        "2열 독립시트",
+        "에어 서스펜션"
+      ],
+      "i4": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "i5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD"
+      ],
+      "i7": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD",
+        "후석 시어터"
+      ],
+      "iX": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "iX3": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "A4": [
+        "선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD"
+      ],
+      "A6": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD"
+      ],
+      "A8": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지",
+        "에어 서스펜션"
+      ],
+      "Q5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD"
+      ],
+      "Q7": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "Q4 e-tron": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD"
+      ],
+      "Q6 e-tron": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD"
+      ],
+      "Q8 e-tron": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "B&O 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "골프": [
+        "선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "하만카돈 사운드"
+      ],
+      "티구안": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD",
+        "하만카돈 사운드"
+      ],
+      "투아렉": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "다이노 오디오",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "ID.4": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "열선시트"
+      ],
+      "ID.5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "열선시트"
+      ],
+      "S90": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD"
+      ],
+      "XC40": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "XC60": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "XC90": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보워스&윌킨스 사운드",
+        "4WD/AWD",
+        "2열 독립시트",
+        "에어 서스펜션"
+      ],
+      "EX30": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "EX40": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "ES": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "마크레빈슨 사운드"
+      ],
+      "NX": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "마크레빈슨 사운드",
+        "4WD/AWD"
+      ],
+      "RX": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "마크레빈슨 사운드",
+        "4WD/AWD"
+      ],
+      "LM": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "마크레빈슨 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지",
+        "2열 독립시트"
+      ],
+      "RZ": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "마크레빈슨 사운드",
+        "4WD/AWD"
+      ],
+      "캠리": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "JBL 사운드"
+      ],
+      "프리우스": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "JBL 사운드"
+      ],
+      "RAV4": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "4WD/AWD"
+      ],
+      "하이랜더": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "JBL 사운드",
+        "4WD/AWD"
+      ],
+      "시에나": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "JBL 사운드",
+        "4WD/AWD",
+        "2열 독립시트"
+      ],
+      "알파드": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "JBL 사운드",
+        "4WD/AWD",
+        "2열 독립시트"
+      ],
+      "타이칸": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보스 사운드",
+        "4WD/AWD"
+      ],
+      "마칸": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "보스 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "카이엔": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "버메스터 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "파나메라": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "버메스터 사운드",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "911": [
+        "선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "보스 사운드",
+        "4WD/AWD",
+        "스포츠 크로노"
+      ],
+      "쿠퍼": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "하만카돈 사운드"
+      ],
+      "컨트리맨": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "에이스맨": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "하만카돈 사운드"
+      ],
+      "Model 3": [
+        "파노라마 글라스루프",
+        "오토파일럿",
+        "FSD(완전자율주행)",
+        "프리미엄 인테리어",
+        "4WD/AWD"
+      ],
+      "Model Y": [
+        "파노라마 글라스루프",
+        "오토파일럿",
+        "FSD(완전자율주행)",
+        "프리미엄 인테리어",
+        "4WD/AWD",
+        "7인승 시트"
+      ],
+      "Model S": [
+        "파노라마 글라스루프",
+        "오토파일럿",
+        "FSD(완전자율주행)",
+        "프리미엄 인테리어",
+        "4WD/AWD",
+        "에어 서스펜션"
+      ],
+      "Model X": [
+        "파노라마 글라스루프",
+        "오토파일럿",
+        "FSD(완전자율주행)",
+        "프리미엄 인테리어",
+        "4WD/AWD",
+        "에어 서스펜션",
+        "2열 독립시트"
+      ],
+      "2": [
+        "파노라마 글라스루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "4": [
+        "파노라마 글라스루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "하만카돈 사운드",
+        "4WD/AWD"
+      ],
+      "아토3": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "V2L"
+      ],
+      "씰": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "V2L"
+      ],
+      "돌핀": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "V2L"
+      ],
+      "씨라이언 7": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "V2L"
+      ],
+      "아이오닉5": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "BOSE 사운드",
+        "V2L"
+      ],
+      "아이오닉6": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "BOSE 사운드",
+        "V2L"
+      ],
+      "아이오닉9": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "4WD/AWD",
+        "2열 독립시트",
+        "BOSE 사운드",
+        "V2L"
+      ],
+      "캐스퍼EV": [
+        "내비게이션 패키지",
+        "드라이빙 어시스트",
+        "열선시트",
+        "통풍·컴포트",
+        "V2L"
+      ],
+      "코나EV": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD",
+        "통풍·컴포트",
+        "V2L",
+        "BOSE 사운드"
+      ],
+      "G80 EV": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BANG&OLUFSEN 사운드",
+        "4WD/AWD",
+        "후석 컴포트 패키지"
+      ],
+      "GV70 EV": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "HUD·빌트인캠",
+        "통풍·컴포트",
+        "BANG&OLUFSEN 사운드",
+        "4WD/AWD"
+      ],
+      "레이EV": [
+        "내비게이션 패키지",
+        "드라이빙 어시스트",
+        "열선시트",
+        "후방 카메라"
+      ],
+      "세닉": [
+        "파노라마 선루프",
+        "드라이빙 어시스트",
+        "통풍·컴포트",
+        "내비게이션",
+        "HUD",
+        "BOSE 사운드"
+      ]
+    };
+    const CG_SUB_OPT_NONE = "해당 없음/미정";
     // ── 카고수 v26: 차 선택 기준 8개 (복수 선택 · 2026-12-31) ──
     const CG_CRIT_OPTS = ["가격·가성비", "연비·유지비", "공간·적재량", "승차감·정숙성", "안전·첨단 편의", "디자인·브랜드", "빠른 납기·감가 방어", "운전·주차 편의"];
     const CG_SUB_OPTIONS = ["파노라마 선루프", "드라이빙 어시스트/첨단 안전", "HUD·빌트인캠", "통풍·컴포트", "4WD/AWD", "해당 없음/미정"];
@@ -5554,6 +7337,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       vclass: "",
       maker: "",
       model: "",
+      lineup: "",
       trimTbd: false,
       opts: [],
       owner: "",
@@ -5647,7 +7431,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgEstAdjustEl = document.getElementById("cgEstAdjust");
     const cgEstNonfaceEl = document.getElementById("cgEstNonface");
     const cgEstPaperNoteEl = document.getElementById("cgEstPaperNote");
-    const cgEstAccountEl = document.getElementById("cgEstAccount");
     const cgEstCardEl = document.getElementById("cgEstCard");
     const cgCardGuideEl = document.getElementById("cgCardGuide");
     const cgCardExtraNoteEl = document.getElementById("cgCardExtraNote");
@@ -5656,7 +7439,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgPayappAnchors = Array.from(document.querySelectorAll("#cgPayappBase .cg-payapp-link"));
     const cgPayappAmtEl = document.getElementById("cgPayappAmt");
     const cgPayappCopyBtnEl = document.getElementById("cgPayappCopyBtn");
-    const cgPayBtns = Array.from(document.querySelectorAll(".cg-pay-btn"));
+    const cgPayBtns = Array.from(document.querySelectorAll(".cg-pay-btn, #cgPayBank"));
     const cgFlowAccountEl = document.getElementById("cgFlowAccount");
     const cgFlowCardNoteEl = document.getElementById("cgFlowCardNote");
     const cgFlowStep2DescEl = document.getElementById("cgFlowStep2Desc");
@@ -5704,6 +7487,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgVehMakerCustomEl = document.getElementById("cgVehMakerCustom");
     const cgVehModelSel = document.getElementById("cgVehModel");
     const cgVehModelCustomEl = document.getElementById("cgVehModelCustom");
+    const cgVehLineupWrapEl = document.getElementById("cgVehLineupWrap");
+    const cgVehLineupEl = document.getElementById("cgVehLineup");
     const cgVehTrimEl = document.getElementById("cgVehTrim");
     const cgVehTrimTbdEl = document.getElementById("cgVehTrimTbd");
     const cgVehOptsEl = document.getElementById("cgVehOpts");
@@ -5749,6 +7534,41 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         el.appendChild(b);
       });
     }
+    function cgSubModelKey() {
+      return (cgSub.model && cgSub.model !== "__custom__") ? cgSub.model : "";
+    }
+    function cgSubOptionListForModel() {
+      const key = cgSubModelKey();
+      const list = key && CG_SUB_OPTIONS_BY_MODEL[key];
+      return list && list.length ? list.concat([CG_SUB_OPT_NONE]) : CG_SUB_OPTIONS.slice();
+    }
+    function cgSubPickOpt(v) {
+      if (v === CG_SUB_OPT_NONE) {
+        cgSub.opts = cgSub.opts.indexOf(v) >= 0 ? [] : [v];
+      } else {
+        cgSub.opts = cgSub.opts.filter((x) => x !== CG_SUB_OPT_NONE);
+        const i = cgSub.opts.indexOf(v);
+        if (i >= 0) cgSub.opts.splice(i, 1); else cgSub.opts.push(v);
+      }
+    }
+    function cgSubRenderModelChips() {
+      const key = cgSubModelKey();
+      const lineups = key && CG_SUB_LINEUPS[key] ? CG_SUB_LINEUPS[key] : [];
+      if (cgVehLineupWrapEl) cgVehLineupWrapEl.hidden = !lineups.length;
+      if (cgVehLineupEl) {
+        cgVehLineupEl.innerHTML = "";
+        lineups.forEach((name) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cg-type-chip";
+          b.setAttribute("data-val", name);
+          b.textContent = name;
+          b.addEventListener("click", () => { cgSub.lineup = cgSub.lineup === name ? "" : name; renderCg(); });
+          cgVehLineupEl.appendChild(b);
+        });
+      }
+      cgSubBuildChips(cgVehOptsEl, cgSubOptionListForModel().map((x) => ({ id: x, label: x })), cgSubPickOpt);
+    }
     function cgSubFillMakers() {
       if (!cgVehMakerSel) return;
       const list = CG_SUB_MAKERS[cgSub.vclass] || [];
@@ -5771,10 +7591,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         '<option value="__custom__">직접 입력</option>';
       if (models.indexOf(prev) >= 0 || prev === "__custom__") cgVehModelSel.value = prev;
       else { cgVehModelSel.value = ""; cgSub.model = ""; }
+      cgSubRenderModelChips();
     }
     function renderCgSub() {
       if (!cgSubEl) return;
       cgSubSetChips(cgVehClassEl, cgSub.vclass ? [cgSub.vclass] : []);
+      cgSubSetChips(cgVehLineupEl, cgSub.lineup ? [cgSub.lineup] : []);
       cgSubSetChips(cgVehOptsEl, cgSub.opts);
       cgSubSetChips(cgOwnerChipsEl, cgSub.owner ? [cgSub.owner] : []);
       cgSubSetChips(cgTaxChipsEl, cgSub.tax);
@@ -5812,19 +7634,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       cgSubBuildChips(cgVehClassEl, CG_SUB_VCLASSES, (v) => {
         cgSub.vclass = v;
         cgSub.maker = ""; cgSub.model = "";
+        cgSub.lineup = ""; cgSub.opts = [];
         if (cgVehMakerCustomEl) cgVehMakerCustomEl.value = "";
         if (cgVehModelCustomEl) cgVehModelCustomEl.value = "";
         cgSubFillMakers();
       });
-      cgSubBuildChips(cgVehOptsEl, CG_SUB_OPTIONS.map((x) => ({ id: x, label: x })), (v) => {
-        if (v === "해당 없음/미정") {
-          cgSub.opts = cgSub.opts.indexOf(v) >= 0 ? [] : [v];
-        } else {
-          cgSub.opts = cgSub.opts.filter((x) => x !== "해당 없음/미정");
-          const i = cgSub.opts.indexOf(v);
-          if (i >= 0) cgSub.opts.splice(i, 1); else cgSub.opts.push(v);
-        }
-      });
+      // (v27) 옵션 칩은 모델에 따라 cgSubRenderModelChips()가 그린다 (모델 없으면 기본 CG_SUB_OPTIONS)
       cgSubBuildChips(cgOwnerChipsEl, CG_SUB_OWNERS.map((x) => ({ id: x, label: x })), (v) => { cgSub.owner = cgSub.owner === v ? "" : v; });
       cgSubBuildChips(cgTaxChipsEl, CG_SUB_TAX, (v) => {
         if (v === "none") {
@@ -5853,13 +7668,17 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         cgSub.maker = cgVehMakerSel.value;
         if (cgSub.maker !== "__custom__" && cgVehMakerCustomEl) cgVehMakerCustomEl.value = "";
         cgSub.model = "";
+        cgSub.lineup = ""; cgSub.opts = [];
         if (cgVehModelCustomEl) cgVehModelCustomEl.value = "";
         cgSubFillModels();
         renderCg();
       });
       if (cgVehModelSel) cgVehModelSel.addEventListener("change", () => {
         cgSub.model = cgVehModelSel.value;
+        cgSub.lineup = "";
+        cgSub.opts = [];
         if (cgSub.model !== "__custom__" && cgVehModelCustomEl) cgVehModelCustomEl.value = "";
+        cgSubRenderModelChips();
         renderCg();
       });
       if (cgVehTrimTbdEl) cgVehTrimTbdEl.addEventListener("click", () => { cgSub.trimTbd = !cgSub.trimTbd; renderCg(); });
@@ -5926,8 +7745,8 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         const on = b.getAttribute("data-pay") === cgState.pay;
         b.classList.toggle("active", on);
         b.setAttribute("aria-checked", on ? "true" : "false");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      if (cgEstAccountEl) cgEstAccountEl.hidden = isCard;
       if (cgEstCardEl) cgEstCardEl.hidden = !isCard;
       if (cgFlowAccountEl) cgFlowAccountEl.hidden = isCard;
       if (cgFlowCardNoteEl) cgFlowCardNoteEl.hidden = !isCard;
@@ -6230,10 +8049,11 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const subVclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
       const subMakerName = cgSub.maker === "__custom__" ? cgSubVal("cgVehMakerCustom") : (cgSub.maker || "");
       const subModelName = cgSub.model === "__custom__" ? cgSubVal("cgVehModelCustom") : (cgSub.model || "");
+      const subLineupName = cgSub.lineup || "";
       const subTrimName = cgSub.trimTbd ? "트림 미정" : cgSubVal("cgVehTrim");
       let carSummary = "";
       if (cgState.type === "decided") {
-        carSummary = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subTrimName].filter(Boolean).join(" / ");
+        carSummary = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subLineupName, subTrimName].filter(Boolean).join(" / ");
         const optNames = cgSub.opts.filter((o) => o !== "해당 없음/미정").slice();
         if (cgSubVal("cgVehOptCustom")) optNames.push(cgSubVal("cgVehOptCustom"));
         if (optNames.length) carSummary += " · 옵션: " + optNames.join(", ");
@@ -6254,6 +8074,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const oldVal = cgOldCarEl.value;
       cgOldCarWarnEl.style.display = oldVal === "직접 매각 예정" ? "block" : "none";
       const usedConsultOn = !!(cgUsedConsultEl && cgUsedConsultEl.checked);
+      if (cgUsedConsultEl) { const ucl = cgUsedConsultEl.closest("label"); if (ucl) ucl.classList.toggle("is-on", usedConsultOn); }
       if (cgUsedCarBoxEl) cgUsedCarBoxEl.style.display = usedConsultOn ? "block" : "none";
       const insConsultOn = !!(cgInsConsultEl && cgInsConsultEl.checked);
       if (cgInsLinkBoxEl) cgInsLinkBoxEl.style.display = insConsultOn ? "block" : "none";
@@ -6372,6 +8193,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (vclassLabel) subLines.push("   · 차량 구분: " + vclassLabel);
         if (makerName) subLines.push("   · 제조사: " + makerName);
         if (modelName) subLines.push("   · 차종: " + modelName);
+        if (cgSub.lineup) subLines.push("   · 세부 차종: " + cgSub.lineup);
         if (cgSub.trimTbd) subLines.push("   · 트림: 아직 미정");
         else if (subTrim) subLines.push("   · 트림: " + subTrim);
         const optParts = cgSub.opts.slice();
@@ -6469,7 +8291,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         cgTypeText +
         "• 예상 비용: 약 " + fmtMan(q.total) + " (VAT 포함)" + (q.far ? " + 장거리 실비 별도 협의(⑤가격 메뉴 참고)" : "") + "\n" +
         "• 결제 방식: " + (cgState.pay === "card" ? (cgPayBaseLink(q) ? "카드·간편결제·실시간 계좌이체(페이앱 · 바로 결제 링크: " + cgPayBaseLink(q).url + ")" : "카드·간편결제·실시간 계좌이체(페이앱 · 접수 후 맞춤 금액 결제 링크 안내)") : "무통장 입금 (입금 계좌: 카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤)") + " · 전액 일시불\n" +
-        "• 접수 안내: 이메일 주소 입력 시 접수 확인 메일을 보내드립니다." + (q.isAcc ? " 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다." : "") + "\n" +
+        "• 접수 안내: 이메일 주소 입력 시 접수 확인 메일을 자동으로 보내드립니다." + (q.isAcc ? " 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다." : "") + "\n" +
         ((q.far || q.extraHours > 0) ? "• 차액 안내: 장거리 실비·추가 시간은 상담에서 확정 금액을 안내해 드립니다.\n" : "") +
         "• 차량 정보: " + carSummary + "\n" +
         "• 운전 면허: " + cgState.license + "\n" +
@@ -6484,7 +8306,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "• 용도/주행 조건: " + cgState.usage + (usageParts.length ? " (" + usageParts.join(", ") + ")" : "") + "\n" +
         ((String(cgBizKmEl && cgBizKmEl.value || "").trim() !== "" && Number(cgBizKmEl.value) > 0) ? "• [평상시 업무 주행 거리] 일 평균 " + Math.round(Number(cgBizKmEl.value)) + "km\n" : "") +
         "• 계약·개인정보 필수 동의: " + (allAgreed ? "5항목 모두 확인·동의" : "미체크(회신 전 확인 필요)") + "\n" +
-        "• 회신 요청: 입력 조건 검토 후 접수 안내와 발송 일정을 개별 회신 부탁드립니다." +
+        "• 회신 요청: 접수 확인 후 발송 일정과 최종 금액을 회신 부탁드립니다." +
         formatAttachLine(cgFiles);
       cgOutputEl.textContent = cgText;
       const cgSmsBtn = document.getElementById("cgSmsBtn");
@@ -6597,6 +8419,11 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         cgState.pay = b.getAttribute("data-pay") === "card" ? "card" : "bank";
         renderCg();
       });
+      if (b.id === "cgPayBank") {
+        b.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.click(); }
+        });
+      }
     });
     if (cgPayappCopyBtnEl) cgPayappCopyBtnEl.addEventListener("click", () => cgCopyPayappLink(cgPayappCopyBtnEl));
 
@@ -6837,9 +8664,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     renderCg();
 
 
-    // ── 2026-12-31 카고수 출고 동행 + 하단 큰 2버튼 + 복수 선택 자동 합산 결제 ──────────────
+    // ── 2026-12-31 카고수 출고 동행 + 복수 선택 자동 합산 결제 (v27: ⑥ ⑤ 결제 앞칸으로 이동) ──────────────
     //   · '📝 신청·접수' → 신청서 입력 영역(#cgContactBlock, #cargosuApply 안)으로 부드럽게 스크롤 + 성함 입력칸 포커스
-    //   · '💳 결제하기' → 복수 선택 합산 결제 영역(#cgQuickPayMix)으로 바로 이동 + 강조
+    //   · ⑥ ⑤ 결제 앞 #cgQuickPayMix 카드 4개 → 합계·계좌 금액·페이앱 링크 자동 합산 (⑤ 가격 블록의 결제하기 버튼·4카드는 제거됨)
     //   · 카드 4개: 풀 리포트 10만 / 계약 동행 · 평일 20만 / 계약 동행 · 야간·주말 25만 / 출고 동행 10만
     //     계약 동행 평일(20만)과 야간·주말(25만)은 서로 배타 선택(하나만 체크, 다시 누르면 해제) → 45만 오합산 방지
     //   · 페이앱 바로 결제 링크는 '기본가 단독'일 때만 연결(report10·accompany20·accompany25),
@@ -7050,8 +8877,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         const subVclassLabel = (CG_SUB_VCLASSES.find((x) => x.id === cgSub.vclass) || {}).label || "";
         const subMakerName = cgSub.maker === "__custom__" ? val("cgVehMakerCustom") : (cgSub.maker || "");
         const subModelName = cgSub.model === "__custom__" ? val("cgVehModelCustom") : (cgSub.model || "");
+        const subLineupName = cgSub.lineup || "";
         const subTrimName = cgSub.trimTbd ? "트림 미정" : val("cgVehTrim");
-        car = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subTrimName].filter(Boolean).join(" ");
+        car = [cgState.bodyType, subVclassLabel, subMakerName, subModelName, subLineupName, subTrimName].filter(Boolean).join(" ");
       } else if (cgState.type === "undecided") {
         car = [val("cgTyPref") || "차종 미정", cgState.tyRiders ? "탑승 " + cgState.tyRiders : "", cgState.tyPurpose || ""].filter(Boolean).join(" / ");
       } else {
@@ -7123,9 +8951,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         payEl.innerHTML = html;
       }
       if (box) box.hidden = true;
-      if (payBlock) payBlock.hidden = true;
+      // v27: ④ 신청 접수 → ⑤ 결제 순서이므로 접수 완료 후에도 결제 블록은 아래에 그대로 둔다
+      if (payBlock) payBlock.hidden = false;
       if (card) card.hidden = false;
-      try { if (card && card.scrollIntoView) card.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+      try { if (card && card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
     }
 
     function cgResetSubmit() {
