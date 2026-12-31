@@ -3136,12 +3136,12 @@
     .cg-type-chip:active { transform: scale(0.98); }
     .cg-type-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
 
-    /* ── 카고수 v27: 준비 가능 현금·예산 자동 선택 (100만 원 ~ 3억 원 · 100만 원 단위, 2026-12-31) ── */
-    .cg-budget-pick { margin-top: 6px; }
-    .cg-budget-pick-label { font-size: 11px; font-weight: 700; color: #64748B; margin-bottom: 4px; word-break: keep-all; }
-    .cg-budget-pick .cg-budget-select { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 14px; font-weight: 700; }
-    .cg-budget-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .cg-budget-chip { flex: 0 1 auto; min-height: 40px; padding: 7px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    /* ── 카고수 v29: 총 구매자금 예산 자동 선택 1곳 · 크고 진한 버튼 · 390px 넘침 해결 (2026-12-31) ── */
+    .cg-budget-pick { margin-top: 6px; box-sizing: border-box; width: 100%; max-width: 100%; }
+    .cg-budget-pick-label { font-size: 13px; font-weight: 800; color: #1E3A8A; margin-bottom: 5px; word-break: keep-all; }
+    .cg-budget-pick .cg-budget-select { box-sizing: border-box; width: 100%; max-width: 100%; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid #2563EB; background: #EFF6FF; color: #0F172A; font-family: inherit; font-size: 16px; font-weight: 800; }
+    .cg-budget-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cg-budget-chip { flex: 0 1 auto; min-height: 44px; padding: 9px 14px; border-radius: 999px; border: 2px solid #64748B; background: #FFFFFF; color: #0F172A; font-family: inherit; font-size: 14px; font-weight: 800; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
     .cg-budget-chip:active { transform: scale(0.98); }
     .cg-budget-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
 
@@ -8447,7 +8447,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       sel.setAttribute("aria-label", fieldName + " 자동 선택 (100만 원 ~ 3억 원, 100만 원 단위)");
       const oNone = document.createElement("option");
       oNone.value = "";
-      oNone.textContent = "선택 안 함";
+      oNone.textContent = "100만 원 ~";
       sel.appendChild(oNone);
       for (let man = CG_BUDGET_MIN_MAN; man <= CG_BUDGET_MAX_MAN; man += CG_BUDGET_STEP_MAN) {
         const o = document.createElement("option");
@@ -8519,11 +8519,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       syncFromValue();
       return sel;
     }
-    // 준비 가능 현금 금액 · 총 구매자금 예산 · (예산 유형) 총 예산/초기 가용 현금
-    cgInitBudgetPicker(cgCashAmountEl, "cgCashAmount", "준비 가능 현금 금액");
+    // 예산 자동 선택은 '총 구매자금 예산 / 희망 시기' 한 곳에만 표시(중복 제거).
+    // 준비 가능 현금 금액 · 예산 유형(총 예산/초기 가용 현금) 칸은 기본 텍스트 입력만 유지.
     cgInitBudgetPicker(cgBudgetEl, "cgBudget", "총 구매자금 예산");
-    cgInitBudgetPicker(cgTyBudgetEl, "cgTyBudget", "총 예산");
-    cgInitBudgetPicker(cgTyCashEl, "cgTyCash", "초기 가용 현금");
 
     // ── 카고수 v27: 주행 정보 버튼 선택 (출퇴근 거리 · 주말 여행 빈도 · 주말 여행 거리, 2026-12-31) ──
     function cgInitSelectChips(selectEl, key, labelText) {
