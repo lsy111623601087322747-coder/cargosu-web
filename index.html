@@ -4656,7 +4656,7 @@
               </div>
               <button type="button" class="cg-acct-copy" id="cgAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215">계좌 복사</button>
             </div>
-            <div class="cg-est-acct-note">※ 입금 시 입금자명 또는 메모란에 접수번호(CG-…)를 적어 주세요. · 금액은 위 ②의 예상 금액(VAT 포함)입니다.</div>
+            <div class="cg-est-acct-note">※ 입금자명은 <strong>신청하신 성함</strong>(동명이인 구분 시 <strong>성함+휴대폰 뒷 4자리</strong>, 예: 홍길동1234)으로 입금해 주세요. · 금액은 위 ②의 예상 금액(VAT 포함)입니다.</div>
           </div>
           <div class="cg-est-card" id="cgEstCard" aria-label="카드 · 간편결제 · 실시간 계좌이체 결제 안내 · 전액 일시불" hidden>
             <div class="cg-est-card-head">카드 · 간편결제 · 실시간 계좌이체 안내 <span>· 페이앱 보안결제 · 전액 일시불</span></div>
@@ -6541,7 +6541,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         } else {
           html += '<strong>🏦 결제 방식: 무통장 입금 (카카오뱅크 · 전액 일시불)</strong>';
           html += '<span class="cg-done-acct">카카오뱅크 3333-38-8980215 (예금주: 에스와이(SY)글로벌 이상윤)</span>';
-          html += '예상 금액 <strong>약 ' + fmtMan(q.total) + '</strong>(VAT 포함)을 입금하시고, <strong>입금자명 또는 메모란에 접수번호 ' + res.id + '</strong>를 적어 주세요.';
+          html += '예상 금액 <strong>약 ' + fmtMan(q.total) + '</strong>(VAT 포함)을 입금하시고, <strong>입금자명은 신청하신 성함</strong>(동명이인 구분 시 <strong>성함+휴대폰 뒷 4자리</strong>, 예: 홍길동1234)으로 적어 주세요.';
           html += '<small>※ 추가 시간·장거리 실비 등으로 금액이 달라지면 유선 안내 후 확정 정산합니다. · 착수 전 취소 시 3영업일 이내 100% 환불</small>';
         }
         payEl.innerHTML = html;
