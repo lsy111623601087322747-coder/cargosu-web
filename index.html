@@ -3662,8 +3662,9 @@
     .cg-bigbtn-pay { background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #FFFFFF; border: 2px solid #1D4ED8; box-shadow: 6px 16px 26px -10px rgba(37,99,235,0.55); }
 
     /* ── 2026-12-31 2-1 통합(4개 서비스 복수 선택) + 5-1 결제 요약 박스 ── */
-    .cg-plan-chip { position: relative; width: 100%; box-sizing: border-box; padding: 11px 42px 11px 13px; border-radius: 13px; border-width: 1.5px; }
-    .cg-plan-chip .cg-plan-check { position: absolute; right: 12px; top: 13px; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #94A3B8; background: #FFFFFF; }
+    /* 2027-01-01: ② 서비스 선택 체크박스를 오른쪽 → 왼쪽(서비스명 앞)으로 이동 */
+    .cg-plan-chip { position: relative; width: 100%; box-sizing: border-box; padding: 11px 13px 11px 44px; border-radius: 13px; border-width: 1.5px; }
+    .cg-plan-chip .cg-plan-check { position: absolute; left: 12px; right: auto; top: 13px; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #94A3B8; background: #FFFFFF; }
     .cg-plan-chip .cg-plan-check::after { content: ""; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px; border: solid #FFFFFF; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); opacity: 0; }
     .cg-plan-chip.active .cg-plan-check { border-color: #2563EB; background: #2563EB; }
     .cg-plan-chip.active .cg-plan-check::after { opacity: 1; }
@@ -4046,7 +4047,7 @@
     /* ⑥ 계산기 · 동의 · 접수 · 결제 */
     .cg-quick-calc { padding: 13px 13px 12px; border-radius: 15px; }
     .cg-quick-head span { font-size: 14px; }
-    .cg-plan-chip { padding: 12px 44px 12px 13px; border-radius: 14px; }
+    .cg-plan-chip { padding: 12px 13px 12px 44px; border-radius: 14px; }
     .cg-plan-chip strong { font-size: 14px; line-height: 1.4; }
     .cg-plan-chip em { font-size: 18px; }
     .cg-plan-chip small { font-size: 12.5px; line-height: 1.5; color: #475569; }
@@ -4436,7 +4437,7 @@
     /* 2) 서비스 선택·계산기·예상 금액 평탄화 */
     .cg-quick-calc { border: 0; background: #F8FAFC; border-radius: 12px; padding: 13px 13px 12px; box-shadow: none; }
     .cg-quick-head span { font-size: 15px; }
-    .cg-plan-chip { padding: 13px 46px 13px 14px; border-radius: 13px; }
+    .cg-plan-chip { padding: 13px 14px 13px 46px; border-radius: 13px; }
     .cg-plan-chip strong { font-size: 15.5px; line-height: 1.42; }
     .cg-plan-chip em { font-size: 20px; }
     .cg-plan-chip small { font-size: 13.5px; line-height: 1.5; color: #334155; }
