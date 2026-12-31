@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>카고수(CARGOSU) — 독립 신차 구매동행 | 에스와이(SY)글로벌</title>
-  <meta name="description" content="카고수(CARGOSU) — 전국 온라인 독립 신차 구매 자문. 카고수 신차 풀 리포트(건당 10만 원 · 전국 비대면) · 현장 동행(평일 주간 기본 2시간 20만 원 / 야간·주말·공휴일 25만 원 · 초과 시간당 3만 원 · 장거리 실비 협의) · 요금표 · 상담 신청." />
+  <meta name="description" content="카고수(CARGOSU) — 전국 온라인 독립 신차 구매 자문. 카고수 신차 풀 리포트(건당 10만 원 · 전국 비대면) · 현장 동행(평일 주간 기본 2시간 20만 원 / 야간·주말·공휴일 25만 원 · 초과 시간당 3만 원 · 장거리 실비 협의) · 출고 동행(출고 당일 인수 확인 10만 원) · 요금표 · 상담 신청." />
   <style>
     /*
       Off-phone look options:
@@ -3517,6 +3517,72 @@
     .sample-box .sample-lead strong { color: #1D4ED8; font-weight: 800; }
     .sample-box .sample-guide { margin: 0 0 8px; }
     .sample-box .sample-caution { font-size: 11.5px; line-height: 1.5; color: #64748B; margin: 0 0 10px; word-break: keep-all; }
+    /* ── 2026-12-31 출고 동행 가격 타일 · 하단 큰 2버튼 · 복수 선택 자동 합산 결제 ── */
+    .cg-course-tile .ct-delivery { font-size: 11px; font-weight: 700; color: #047857; }
+    .cg-price-table tr.delivery-row td { background: #ECFDF5; color: #047857; }
+    .cg-price-table tr.delivery-row td.amt { color: #047857; font-weight: 900; }
+
+    #cgContactBlock { scroll-margin-top: calc(var(--sy-hdr-h, 190px) + 12px); }
+    #cgQuickPayMix { scroll-margin-top: calc(var(--sy-hdr-h, 190px) + 12px); }
+
+    .cg-quickpay { margin: 16px 0 4px; padding: 14px 12px 13px; border: 1.5px solid #BFDBFE; border-radius: 18px; background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 46%); box-shadow: 0 8px 22px rgba(37,99,235,0.10); }
+    .cg-quickpay-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .cg-quickpay-badge { align-self: flex-start; display: inline-block; padding: 3px 9px; border-radius: 999px; background: #2563EB; color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; }
+    .cg-quickpay-head strong { font-size: 15.5px; font-weight: 900; color: #111827; letter-spacing: -0.03em; line-height: 1.4; word-break: keep-all; }
+
+    .cg-bigbtn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .cg-bigbtn-row-sec { margin: 16px 0 6px; }
+    .cg-bigbtn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-width: 0; min-height: 62px; padding: 10px 8px; border-radius: 15px; font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, box-shadow .12s ease; }
+    .cg-bigbtn:active { transform: scale(0.98); }
+    .cg-bigbtn-apply { background: #FFFFFF; color: #1E3A8A; border: 2px solid #1E3A8A; box-shadow: 0 4px 12px rgba(30,58,138,0.12); }
+    .cg-bigbtn-apply:active { background: #EFF6FF; }
+    .cg-bigbtn-pay { background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; border: 2px solid #1D4ED8; box-shadow: 6px 16px 26px -10px rgba(37,99,235,0.55); }
+
+    .cg-mix { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #BFDBFE; border-radius: 12px; }
+    .cg-mix.is-pulse { animation: cgMixPulse 0.9s ease 2; }
+    @keyframes cgMixPulse { 0%,100% { box-shadow: inset 0 0 0 0 rgba(37,99,235,0); } 50% { box-shadow: inset 0 0 0 3px rgba(37,99,235,0.38); } }
+    .cg-mix-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+    .cg-mix-head strong { font-size: 14px; font-weight: 900; color: #111827; letter-spacing: -0.02em; }
+    .cg-mix-head strong small { font-size: 11.5px; font-weight: 700; color: #64748B; }
+    .cg-mix-head > small { font-size: 11.5px; color: #64748B; line-height: 1.45; word-break: keep-all; }
+    .cg-mix-cards { display: grid; gap: 8px; }
+    .cg-mix-card { position: relative; display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 12px 11px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .12s ease, background .12s ease, box-shadow .12s ease; }
+    .cg-mix-card input.cg-mix-chk { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+    .cg-mix-box { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; border: 2px solid #94A3B8; background: #FFFFFF; position: relative; }
+    .cg-mix-box::after { content: ""; position: absolute; left: 6px; top: 1px; width: 7px; height: 12px; border: solid #FFFFFF; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); opacity: 0; }
+    .cg-mix-card.is-on { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 4px 12px rgba(37,99,235,0.14); }
+    .cg-mix-card.is-on .cg-mix-box { border-color: #2563EB; background: #2563EB; }
+    .cg-mix-card.is-on .cg-mix-box::after { opacity: 1; }
+    .cg-mix-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+    .cg-mix-txt strong { font-size: 15.5px; font-weight: 900; color: #111827; letter-spacing: -0.02em; word-break: keep-all; }
+    .cg-mix-amt { font-size: 15px; font-weight: 900; color: #1D4ED8; letter-spacing: -0.02em; white-space: nowrap; }
+    .cg-mix-txt small { flex-basis: 100%; font-size: 11.5px; line-height: 1.45; color: #64748B; word-break: keep-all; }
+    .cg-mix-hint { margin-top: 7px; font-size: 11px; line-height: 1.45; color: #64748B; word-break: keep-all; }
+
+    .cg-mix-total { margin-top: 10px; padding: 12px 13px; border-radius: 14px; background: linear-gradient(135deg, #1E3A8A, #1D4ED8); color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+    .cg-mix-total .mt-label { font-size: 12.5px; font-weight: 800; opacity: .92; }
+    .cg-mix-total strong { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; }
+    .cg-mix-total .mt-vat { font-size: 11.5px; font-weight: 700; opacity: .9; }
+    .cg-mix-total small { flex-basis: 100%; font-size: 11.5px; line-height: 1.45; color: #DBEAFE; word-break: keep-all; }
+    .cg-mix-total.is-empty strong { font-size: 20px; opacity: .95; }
+
+    .cg-mix-pay { display: grid; gap: 9px; margin-top: 10px; }
+    .cg-mix-pay[hidden] { display: none; }
+    .cg-mix-bank, .cg-mix-card-pay { min-width: 0; padding: 11px 11px 12px; border-radius: 14px; border: 1px solid #DBEAFE; background: #FFFFFF; }
+    .cg-mix-pay-title { font-size: 13px; font-weight: 900; color: #111827; margin-bottom: 7px; word-break: keep-all; }
+    .cg-mix-pay-title small { font-size: 11px; font-weight: 700; color: #64748B; }
+    .cg-mix-bank-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cg-mix-bank-info { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .cg-mix-bank-info strong { font-size: 13.5px; font-weight: 900; color: #111827; letter-spacing: -0.02em; word-break: keep-all; }
+    .cg-mix-bank-info span { font-size: 11.5px; color: #64748B; }
+    .cg-mix-bank-note { margin-top: 7px; font-size: 12px; line-height: 1.5; color: #475569; word-break: keep-all; }
+    .cg-mix-bank-note strong { color: #1D4ED8; font-weight: 900; }
+    .cg-mix-paylink { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 12px; border-radius: 13px; background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; font-size: 14px; font-weight: 900; text-decoration: none; text-align: center; border: 1.5px solid #1D4ED8; box-shadow: 0 5px 14px rgba(37,99,235,0.26); word-break: keep-all; }
+    .cg-mix-paylink[hidden] { display: none; }
+    .cg-mix-paynote { padding: 10px 11px; border-radius: 12px; border: 1px dashed #93C5FD; background: #EFF6FF; color: #1E3A8A; font-size: 12.5px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+    .cg-mix-paynote[hidden] { display: none; }
+    .cg-mix-goapply { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 8px; padding: 8px 12px; border-radius: 13px; border: 1.5px solid #1E3A8A; background: #FFFFFF; color: #1E3A8A; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+    .cg-mix-goapply[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -3560,6 +3626,7 @@
       <ul class="cg-hero-points">
         <li><strong>카고수 신차 풀 리포트</strong><span class="cg-lp"><em class="cg-lp-deal">런칭 특가 진행 중</em></span>13가지 맞춤 리포트 + 견적 X-Ray · 전국 비대면<small class="cg-lp-note">※ 자세한 요금은 ⑤가격 메뉴에서 확인해 주세요</small></li>
         <li><strong>현장 동행</strong>기본 2시간 · 매장·시승·계약·출고 확인</li>
+        <li><strong>출고 동행</strong>출고 당일 인수 현장에서 육안·기본 항목·자동차등록증 확인 (요금은 ⑤가격 메뉴)</li>
         <li><strong>기본시간 초과</strong>2시간을 넘으면 시간 단위로 더합니다</li>
         <li><strong>장거리 동행</strong>출장 실비는 별도 협의</li>
       </ul>
@@ -3826,6 +3893,20 @@
           </div>
         </details>
         <details class="cg-faq-item">
+          <summary><span class="cg-faq-q">Q.</span> <span class="cg-faq-qt">출고 동행 서비스는 무엇인가요?</span></summary>
+          <div class="cg-faq-a">
+            <p class="faq-lead">출고 당일에 인수 현장에서 함께하여 차량을 육안·기본 항목과 <strong>자동차등록증 발급 여부</strong>까지 확인해 드리는 보조 서비스입니다. 요금은 <strong>⑤가격 메뉴</strong> 요금표의 출고 동행 항목을 기준으로 합니다.</p>
+            <div class="faq-box is-amber">
+              <div class="fb-title"><span aria-hidden="true">⚠️</span> 주의 — 육안·기본 확인 보조</div>
+              <p>전문 성능·상태점검·감정·보증이 아니며, 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)은 하지 않습니다. 고객님이 직접 인수 서명합니다.</p>
+            </div>
+            <div class="faq-box is-blue">
+              <div class="fb-title"><span aria-hidden="true">ℹ️</span> 현장 동행과 따로 고르실 수 있습니다</div>
+              <p>매장·시승·계약을 함께하는 <strong>현장 동행(계약 동행)</strong>과 달리, 출고 동행은 <strong>출고 당일 인수 확인</strong>만 진행하는 별도 서비스입니다. ⑤가격 아래 <strong>빠른 결제</strong>에서 다른 서비스와 함께 골라 합산 결제하실 수 있습니다.</p>
+            </div>
+          </div>
+        </details>
+        <details class="cg-faq-item">
           <summary><span class="cg-faq-q">Q.</span> <span class="cg-faq-qt">장거리 방문 동행 실비는 어떻게 계산하나요?</span></summary>
           <div class="cg-faq-a">
             <p class="faq-lead">장거리 방문 동행의 실비는 <strong>출장 이동시간·유류비·톨비</strong>를 합산해 사전 협의 후 별도 청구합니다.</p>
@@ -3983,12 +4064,13 @@
     <section class="cg-sec sy-anchor" id="cargosuAccompany" aria-label="동행서비스">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="04">동행서비스</h2>
-        <p>매장 방문·시승·계약·출고 확인을 현장에서 함께합니다. 요금 및 장거리 실비 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다.</p>
+        <p>매장 방문·시승·계약(현장 동행)과 출고 당일 인수 확인(출고 동행)을 현장에서 함께합니다. 요금 및 장거리 실비 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다.</p>
       </div>
 
-        <article class="cg-svc-card">
+      <div class="cg-svc-cards" id="cgAccompanyCards" aria-label="동행서비스 안내 — 현장 동행(계약 동행) · 출고 동행">
+        <article class="cg-svc-card" id="cgCardAccompany">
           <div class="svc-top"><span class="svc-tag">현장 동행 · 기본 2시간</span></div>
-          <h3>현장 동행 서비스</h3>
+          <h3>현장 동행 서비스 <small style="font-size:12px;font-weight:700;color:#64748B;">(계약 동행)</small></h3>
           <div class="svc-price">기본 2시간 <small>VAT 포함 · 자세한 요금은 ⑤가격 메뉴</small></div>
           <p>매장 방문·시승·계약·출고 확인 현장에 함께 나가 옆에서 확인해 드립니다. 기본 2시간 기준이며, 기본시간 초과와 장거리 방문 동행 실비는 별도 협의합니다. 요금 및 장거리 실비 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다.</p>
           <ul class="svc-list">
@@ -3999,8 +4081,23 @@
           <div class="svc-time">기본 2시간 기준 · 추가 시간과 야간·주말 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다</div>
         </article>
 
-      <div class="cg-acc-price-grid" style="grid-template-columns:1fr;" aria-label="동행서비스 요금 안내">
-        <div class="cg-acc-price"><span>현장 동행 요금 안내</span><strong>⑤가격 메뉴 참고</strong><small>요금 및 장거리 실비 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다</small></div>
+        <article class="cg-svc-card" id="cgCardDelivery">
+          <div class="svc-top"><span class="svc-tag">출고 동행 · 출고 당일 인수 확인</span></div>
+          <h3>출고 동행 서비스</h3>
+          <div class="svc-price">출고 당일 인수 확인 <small>VAT 포함 · 자세한 요금은 ⑤가격 메뉴</small></div>
+          <p>출고 당일에 인수 현장에서 함께하여 차량을 육안·기본 항목과 <strong>자동차등록증 발급 여부</strong>까지 확인해 드리는 보조 서비스입니다. 전문 성능점검·감정·보증이 아니며, 고객님 없이 차량만 대리 수령·탁송하지 않습니다. 요금은 ⑤가격 메뉴 요금표의 출고 동행 항목을 기준으로 합니다.</p>
+          <ul class="svc-list">
+            <li><strong>인수 현장 확인</strong>인수 서명 전 외관·실내·전장·약속 품목(옵션·액세서리)을 함께 확인 (육안·기본 확인 보조)</li>
+            <li><strong>서류 확인</strong>자동차등록증 발급 여부·차량 기본 서류 확인</li>
+            <li><strong>안내 범위</strong>전문 성능점검·감정·보증 아님 · 고객님 없이 대리 수령·대리 확인·운전(탁송) 없음 · 고객님이 직접 인수 서명</li>
+          </ul>
+          <div class="svc-time">출고 당일 인수 확인 기준 · 계약 동행(현장 동행)과 별도 신청 가능 · 자세한 요금은 ⑤가격 메뉴에서 확인하실 수 있습니다</div>
+        </article>
+      </div>
+
+      <div class="cg-acc-price-grid" aria-label="동행서비스 요금 안내">
+        <div class="cg-acc-price"><span>현장 동행 요금 안내</span><strong>⑤가격 메뉴 참고</strong><small>평일 주간·야간·주말 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다</small></div>
+        <div class="cg-acc-price"><span>출고 동행 요금 안내</span><strong>⑤가격 메뉴 참고</strong><small>출고 당일 인수 확인 · VAT 포함 · 전액 일시불</small></div>
       </div>
 
       <p class="cg-cal-note" id="cgAccLegal" style="margin-top:8px;">※ 차량 동승 이동은 별도 운송료 없는 <strong>무상 편의</strong>입니다. 자세한 내용은 <a href="#cargosuLegal" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">⑦법적안전 · 이용약관 제7조 →</a>에서 확인하실 수 있습니다.</p>
@@ -4013,7 +4110,7 @@
     <section class="cg-sec sy-anchor" id="cargosuPricing" aria-label="가격과 서비스는?">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="05">가격과 서비스는?</h2>
-        <p>① 카고수 신차 풀 리포트(정가 15만 → 런칭 특가 10만 원) · ② 현장 동행 서비스. 모든 금액 VAT 포함·전액 일시불입니다.</p>
+        <p>① 카고수 신차 풀 리포트(정가 15만 → 런칭 특가 10만 원) · ② 현장 동행 서비스 · ③ 출고 동행 서비스. 모든 금액 VAT 포함·전액 일시불입니다.</p>
       </div>
 
       <div class="cg-plan-summary">
@@ -4028,6 +4125,12 @@
           <strong>평일 20만 · 야간·주말 25만 원</strong>
           <span class="ct-weekend">평일 주간 20만 원 / 야간(18시 이후)·주말·공휴일 25만 원</span>
           <small>매장·시승·계약·출고 확인 동행 · 기본시간 초과 시간당 +3만 원 · 장거리 방문 동행은 실비 별도 협의</small>
+        </div>
+        <div class="cg-course-tile">
+          <span class="ct-step">③ 출고 동행 서비스 · 출고 당일 인수 확인</span>
+          <strong>기본 10만 원</strong>
+          <span class="ct-delivery">출고 당일 인수 현장 확인 · VAT 포함</span>
+          <small>인수 현장에서 육안·기본 항목·자동차등록증 발급 여부 확인 (보조 서비스 · 전문 성능점검·감정·보증 아님 · 대리 수령·탁송 없음)</small>
         </div>
       </div>
       <p class="cg-course-note">VAT 포함 · 만 원 단위 · 전액 일시불 · 카고수 신차 풀 리포트는 전국 어디서나 출장비 0원</p>
@@ -4048,11 +4151,94 @@
               <tr><td>② 현장 동행 · 야간(18시 이후)·주말·공휴일 (기본 2시간)</td><td class="amt weekend-amt">25만 원</td></tr>
               <tr><td>기본시간 초과 추가</td><td class="amt">시간당 +3만 원</td></tr>
               <tr><td>장거리 방문 동행</td><td class="amt">별도 실비 협의</td></tr>
+              <tr class="delivery-row"><td>③ 출고 동행 (출고 당일 인수 확인) <small style="display:block;font-weight:500;color:#64748B;">인수 현장 육안·기본 항목·자동차등록증 발급 여부 확인 · 보조 서비스(성능점검·감정·보증 아님) · 대리 수령·탁송 없음</small></td><td class="amt">10만 원</td></tr>
               <tr><td>선택 옵션 · 종이 인쇄본 우체국 등기 발송 <small style="display:block;font-weight:500;color:#64748B;">전국 동일 +20,000원 · 발송비 포함 · 도서산간 추가금 없음 · 내륙 1~2영업일 / 제주 2~3영업일 / 울릉도·백령도 등 2~3일 추가</small></td><td class="amt">+20,000원</td></tr>
             </tbody>
           </table>
         </div>
         <p class="cg-lp-note cg-price-launch-note">※ 초기 런칭 기념 특가(정가 전환 시 사전 공지)</p>
+      </div>
+
+      <!-- ── 2026-12-31 하단 큰 2버튼(📝 신청·접수 / 💳 결제하기) + 복수 선택 자동 합산 결제 (4카드) ── -->
+      <div class="cg-quickpay" id="cgQuickPay" aria-label="빠른 신청·결제">
+        <div class="cg-quickpay-head">
+          <span class="cg-quickpay-badge">빠른 신청 · 결제</span>
+          <strong>신청서로 바로 가거나, 원하시는 서비스를 골라 합산 결제하세요</strong>
+        </div>
+        <div class="cg-bigbtn-row" aria-label="하단 큰 버튼 — 신청·접수 / 결제">
+          <button type="button" class="cg-bigbtn cg-bigbtn-apply js-cg-go-apply" id="cgBigBtnApply">📝 신청·접수</button>
+          <button type="button" class="cg-bigbtn cg-bigbtn-pay js-cg-go-mix" id="cgBigBtnPay">💳 결제하기</button>
+        </div>
+
+        <div class="cg-mix sy-anchor" id="cgQuickPayMix" aria-label="복수 선택 합산 결제">
+          <div class="cg-mix-head">
+            <strong>결제할 서비스를 선택하세요 <small>(복수 선택 가능)</small></strong>
+            <small>누르는 대로 합산됩니다 · VAT 포함 · 만 원 단위 · 전액 일시불</small>
+          </div>
+          <div class="cg-mix-cards" id="cgMixCards">
+            <label class="cg-mix-card" for="cgMixReport">
+              <input type="checkbox" id="cgMixReport" class="cg-mix-chk" data-mix="report" data-amt="100000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>풀 리포트</strong>
+                <span class="cg-mix-amt">10만 원</span>
+                <small>전국 비대면 · 13가지 맞춤 리포트 + 견적서 X-Ray</small>
+              </span>
+            </label>
+            <label class="cg-mix-card" for="cgMixAcc">
+              <input type="checkbox" id="cgMixAcc" class="cg-mix-chk" data-mix="accDay" data-amt="200000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>계약 동행 · 평일</strong>
+                <span class="cg-mix-amt">20만 원</span>
+                <small>평일 주간 기본 2시간 · 매장·시승·계약 현장 동행</small>
+              </span>
+            </label>
+            <label class="cg-mix-card" for="cgMixAccNight">
+              <input type="checkbox" id="cgMixAccNight" class="cg-mix-chk" data-mix="accNight" data-amt="250000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>계약 동행 · 야간·주말</strong>
+                <span class="cg-mix-amt">25만 원</span>
+                <small>평일 18시 이후·주말·공휴일 기본 2시간 · 별도 할증 없음</small>
+              </span>
+            </label>
+            <label class="cg-mix-card" for="cgMixDelivery">
+              <input type="checkbox" id="cgMixDelivery" class="cg-mix-chk" data-mix="delivery" data-amt="100000" />
+              <span class="cg-mix-box" aria-hidden="true"></span>
+              <span class="cg-mix-txt">
+                <strong>출고 동행</strong>
+                <span class="cg-mix-amt">10만 원</span>
+                <small>출고 당일 인수 확인 · 육안·기본 항목·자동차등록증 발급 여부</small>
+              </span>
+            </label>
+          </div>
+          <div class="cg-mix-hint">※ 계약 동행(평일 20만 · 야간·주말 25만)은 둘 중 하나만 선택됩니다. 다시 누르면 해제됩니다.</div>
+
+          <div class="cg-mix-total is-empty" id="cgMixTotal" aria-live="polite">
+            <span class="mt-label">합계</span><strong id="cgMixTotalAmt">0원</strong><small id="cgMixTotalNote">원하시는 서비스를 1개 이상 선택해 주세요</small>
+          </div>
+
+          <div class="cg-mix-pay" id="cgMixPay" hidden>
+            <div class="cg-mix-bank" id="cgMixBank">
+              <div class="cg-mix-pay-title">🏦 무통장 입금 <small>카카오뱅크 · 전액 일시불</small></div>
+              <div class="cg-mix-bank-row">
+                <div class="cg-mix-bank-info">
+                  <strong>카카오뱅크 3333-38-8980215</strong>
+                  <span>예금주 에스와이(SY)글로벌 이상윤</span>
+                </div>
+                <button type="button" class="cg-acct-copy" id="cgMixAcctCopyBtn" data-copy="카카오뱅크 3333-38-8980215" data-label="계좌번호 복사">계좌번호 복사</button>
+              </div>
+              <div class="cg-mix-bank-note">입금 금액 <strong id="cgMixBankAmt">0원</strong> <small>(VAT 포함)</small> · 입금자명은 <strong>신청하신 성함</strong>으로 입금해 주세요.</div>
+            </div>
+            <div class="cg-mix-card-pay" id="cgMixCardPay">
+              <div class="cg-mix-pay-title">💳 카드 · 간편결제 · 실시간 계좌이체 <small>페이앱 보안결제 · 전액 일시불</small></div>
+              <a class="cg-mix-paylink" id="cgMixPayLink" href="#" target="_blank" rel="noopener noreferrer" hidden>💳 페이앱 결제창 바로가기</a>
+              <div class="cg-mix-paynote" id="cgMixPayNote" hidden>조합/출고동행 결제 링크는 신청 접수 후 최종 금액에 맞춰 보내드립니다 · 또는 위 무통장 계좌로 바로 입금 가능</div>
+              <button type="button" class="cg-mix-goapply js-cg-go-apply" id="cgMixGoApply" hidden>📝 신청서로 이동해 접수하기 →</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuApply">⑥ 신청·계약·결제하기 →</a></div>
@@ -4765,19 +4951,23 @@
           </summary>
           <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line-soft); font-size:12px; color:#DDD8CE; line-height:1.6; cursor:default;">
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제1조 (목적)</strong> 본 약관은 에스와이(SY)글로벌(이하 “회사”)이 제공하는 신차 구매 자문·동행 서비스 「카고수(CARGOSU)」의 이용 조건, 요금, 결제, 취소·환불, 일정 변경 및 책임 범위를 정합니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제2조 (서비스 성격 및 범위)</strong> ① 회사는 자동차 판매자나 매매 알선·중개업자가 아니며, 고객의 신차 구매 의사결정을 돕는 독립 자문·동행 서비스를 제공합니다. ② 차량 매매계약의 당사자는 고객과 판매점이며, 차량 대금·취득세는 고객이 판매점에 직접 지급합니다. ③ 현장 동행의 출고 확인은 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검이나 감정·보증이 아닙니다. 회사는 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)을 하지 않으며, 고객님이 직접 인수 서명합니다. ④ 회사는 금융상품·보험의 모집·중개업자가 아닙니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제3조 (요금 기준)</strong> ① 서비스 요금은 부가가치세 포함 금액으로 하며, 모든 청구 금액은 만 원 단위(만 원 미만 절사)로 계산합니다. ② <strong>카고수 신차 풀 리포트</strong>(이하 “풀 리포트”)는 전국 비대면(전화·문자·이메일)으로 진행하고 별도 출장비가 없습니다. 풀 리포트는 ㉠ 13가지 맞춤 리포트(트림별 차이·경쟁 차종·옵션 추천·유지비 시산 등), ㉡ 유사 차종 제원·할부·렌트·리스 조건·납기 비교, ㉢ 복붙용 표준 견적 요청 문구, ㉣ 고객님이 직접 받아 오신 견적서 3장의 숨은 비용·금리·중도상환수수료 점검(X-Ray)을 하나로 묶은 패키지입니다. 풀 리포트 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ③ <strong>현장 동행 서비스</strong>(매장·시승·계약·출고 확인 동행)는 기본 2시간 기준으로 평일 주간(09:00~18:00)과 야간(평일 18:00 이후)·주말·공휴일 요금을 적용하며, 야간·주말 요금에 별도 할증은 적용하지 않습니다. 현장 동행 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ④ 기본시간(2시간)을 초과하는 경우 시간 단위로 가산합니다. ⑤ 장거리 방문 동행의 실비는 <strong>출장 이동시간당 요금 + 유류비 + 통행료(톨비)</strong>를 합산하여 사전 협의 후 별도 청구합니다(세부 기준은 상담 시 안내). 이 실비는 고객 동승 대가(운송료)가 아니라 상담사가 고객님이 지정한 장소까지 단독으로 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)입니다. ⑥ 풀 리포트와 현장 동행을 함께 신청하는 경우 각 요금을 합산합니다. ⑦ 풀 리포트는 <strong>PDF 이메일·카톡 발송(기본 무료)</strong>을 원칙으로 합니다. 영업일(09:00~18:00) 접수분은 당일 발송하며, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다. 선택 옵션인 종이 인쇄본 우체국 등기 발송을 추가하는 경우 ⑤가격 메뉴의 해당 요금을 가산하며, PDF를 먼저 발송한 뒤 종이 인쇄본은 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일이 추가로 소요됩니다. 인쇄·발송 착수 후 취소 시에는 실비를 공제합니다. 현장 동행 시 현장 직접 전달은 무료입니다. ⑧ 장거리 실비 및 추가 시간 등으로 인한 차액이 발생하는 경우 유선 안내로 확정 정산합니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제4조 (결제 — 전액 일시불)</strong> ① 모든 서비스(카고수 신차 풀 리포트 / 현장 동행 서비스 및 추가 옵션)의 이용료는 분할 납부 없이 <strong>전액 일시불</strong>로, 서비스 착수 전에 입금합니다. ② 입금 계좌는 <strong>카카오뱅크 3333-38-8980215</strong>(예금주: 에스와이(SY)글로벌 이상윤)이며, 입금자명은 신청하신 성함으로 입금해 주시기 바랍니다. ③ 카드·간편결제·실시간 계좌이체(페이앱)를 선택하시는 경우, 기본가(⑤가격 메뉴 요금표 기준) 단독 신청은 ⑥신청·계약·결제에서 안내되는 페이앱 결제 링크로 바로 결제하실 수 있으며, 추가 시간·종이 인쇄본·리포트 조합·장거리 실비 등으로 최종 금액이 달라지는 경우에는 접수 확인 후 최종 금액에 맞는 결제 링크를 고객님 휴대폰·이메일로 발급해 드립니다. ④ <strong>이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. ⑤ 요청 시 세금계산서 또는 현금영수증을 발급합니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제5조 (취소 및 환불)</strong> ① <strong>모든 서비스 착수 전</strong> 취소 시 요청일로부터 <strong>3영업일 이내 100% 전액 환급</strong>합니다. ② <strong>카고수 신차 풀 리포트:</strong> 자료 제작 착수 전 100% 환급, 제작 착수 후·정식 원본 발송 전 50% 환급하며, 정식 원본 PDF(문자·이메일) 발송 완료 후에는 완료분을 정산합니다. ③ <strong>현장 동행 서비스:</strong> 예약 24시간 전까지 100% 환급, 24시간 이내·당일(출발 전) 취소는 70% 환급, 출발 후 취소는 50% 환급(일정·이동 준비 실비 공제)합니다. 장거리 실비 사전 협의 후 취소 시에는 실제 발생한 비용을 공제합니다. ④ 풀 리포트와 현장 동행을 함께 신청한 경우 각각의 기준을 적용하며, 미착수 부분은 환급합니다. ⑤ 회사 사정으로 진행이 불가한 경우 미제공 부분을 3영업일 이내 100% 환급합니다.</p>
-            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제6조 (일정 변경 및 유효기간)</strong> ① 예약 <strong>24시간 전까지 1회 무료 변경</strong>이 가능합니다(2회차부터는 협의 후 재조정, 필요 시 실비 범위의 재조정비 적용). ② 제조사·판매점 출고 지연 및 천재지변 등 불가피한 사유는 시점과 관계없이 무료 변경됩니다. ③ 고객 개인 사정으로 24시간 이내·당일 변경 시 출발 전은 이용 금액의 10~20% 범위에서 변경 수수료를 적용하고, 출발 후는 유류·통행 실비 공제 후 재예약합니다. ④ 평일 주간 ↔ 야간(18:00 이후)·주말·공휴일 변경 시 ⑤가격 메뉴 요금 기준 차액을 추가 정산하거나 환급·공제하며, 차액이 발생하는 경우 유선 안내로 확정 정산합니다. ⑤ 서비스 유효기간은 결제일로부터 풀 리포트 1개월(30일) · 현장 동행 서비스(매장·시승·계약·출고 확인) 1개월(30일)이며, 출고 확인 동행의 경우 제조사·판매점 사정으로 출고가 연기될 때에는 증빙 확인 후 고객과 협의하여 연장할 수 있습니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제2조 (서비스 성격 및 범위)</strong> ① 회사는 자동차 판매자나 매매 알선·중개업자가 아니며, 고객의 신차 구매 의사결정을 돕는 독립 자문·동행 서비스를 제공합니다. ② 차량 매매계약의 당사자는 고객과 판매점이며, 차량 대금·취득세는 고객이 판매점에 직접 지급합니다. ③ 현장 동행의 출고 확인 및 별도 상품인 출고 동행 서비스는 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검이나 감정·보증이 아닙니다. 회사는 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)을 하지 않으며, 고객님이 직접 인수 서명합니다. ④ 회사는 금융상품·보험의 모집·중개업자가 아닙니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제3조 (요금 기준)</strong> ① 서비스 요금은 부가가치세 포함 금액으로 하며, 모든 청구 금액은 만 원 단위(만 원 미만 절사)로 계산합니다. ② <strong>카고수 신차 풀 리포트</strong>(이하 “풀 리포트”)는 전국 비대면(전화·문자·이메일)으로 진행하고 별도 출장비가 없습니다. 풀 리포트는 ㉠ 13가지 맞춤 리포트(트림별 차이·경쟁 차종·옵션 추천·유지비 시산 등), ㉡ 유사 차종 제원·할부·렌트·리스 조건·납기 비교, ㉢ 복붙용 표준 견적 요청 문구, ㉣ 고객님이 직접 받아 오신 견적서 3장의 숨은 비용·금리·중도상환수수료 점검(X-Ray)을 하나로 묶은 패키지입니다. 풀 리포트 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ③ <strong>현장 동행 서비스</strong>(매장·시승·계약·출고 확인 동행)는 기본 2시간 기준으로 평일 주간(09:00~18:00)과 야간(평일 18:00 이후)·주말·공휴일 요금을 적용하며, 야간·주말 요금에 별도 할증은 적용하지 않습니다. 현장 동행 요금은 ⑤가격 메뉴 요금표를 기준으로 합니다. ④ 기본시간(2시간)을 초과하는 경우 시간 단위로 가산합니다. ⑤ 장거리 방문 동행의 실비는 <strong>출장 이동시간당 요금 + 유류비 + 통행료(톨비)</strong>를 합산하여 사전 협의 후 별도 청구합니다(세부 기준은 상담 시 안내). 이 실비는 고객 동승 대가(운송료)가 아니라 상담사가 고객님이 지정한 장소까지 단독으로 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)입니다. ⑥ 풀 리포트·현장 동행·출고 동행을 함께 신청하는 경우 각 요금을 합산합니다. ⑦ 풀 리포트는 <strong>PDF 이메일·카톡 발송(기본 무료)</strong>을 원칙으로 합니다. 영업일(09:00~18:00) 접수분은 당일 발송하며, 영업시간 외·주말 접수분은 다음 영업일 순차 발송합니다. 선택 옵션인 종이 인쇄본 우체국 등기 발송을 추가하는 경우 ⑤가격 메뉴의 해당 요금을 가산하며, PDF를 먼저 발송한 뒤 종이 인쇄본은 내륙 1~2영업일 · 제주 2~3영업일 · 울릉도/백령도 등 도서지역은 배편 사정에 따라 2~3일이 추가로 소요됩니다. 인쇄·발송 착수 후 취소 시에는 실비를 공제합니다. 현장 동행 시 현장 직접 전달은 무료입니다. ⑧ 장거리 실비 및 추가 시간 등으로 인한 차액이 발생하는 경우 유선 안내로 확정 정산합니다. ⑨ <strong>출고 동행 서비스</strong>는 출고 당일 인수 확인(육안·기본 항목·자동차등록증 발급 여부) 기준의 단일 요금으로 하며, 요금은 ⑤가격 메뉴 요금표의 출고 동행 항목을 기준으로 합니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제4조 (결제 — 전액 일시불)</strong> ① 모든 서비스(카고수 신차 풀 리포트 / 현장 동행 서비스 / 출고 동행 서비스 및 추가 옵션)의 이용료는 분할 납부 없이 <strong>전액 일시불</strong>로, 서비스 착수 전에 입금합니다. ② 입금 계좌는 <strong>카카오뱅크 3333-38-8980215</strong>(예금주: 에스와이(SY)글로벌 이상윤)이며, 입금자명은 신청하신 성함으로 입금해 주시기 바랍니다. ③ 카드·간편결제·실시간 계좌이체(페이앱)를 선택하시는 경우, 기본가(⑤가격 메뉴 요금표 기준) 단독 신청은 ⑥신청·계약·결제에서 안내되는 페이앱 결제 링크로 바로 결제하실 수 있으며, 추가 시간·종이 인쇄본·리포트 조합·출고 동행 포함 조합·장거리 실비 등으로 최종 금액이 달라지는 경우에는 접수 확인 후 최종 금액에 맞는 결제 링크를 고객님 휴대폰·이메일로 발급해 드립니다. ④ <strong>이메일 주소 입력 시 접수 확인 메일을 보내드립니다.</strong> 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다. ⑤ 요청 시 세금계산서 또는 현금영수증을 발급합니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제5조 (취소 및 환불)</strong> ① <strong>모든 서비스 착수 전</strong> 취소 시 요청일로부터 <strong>3영업일 이내 100% 전액 환급</strong>합니다. ② <strong>카고수 신차 풀 리포트:</strong> 자료 제작 착수 전 100% 환급, 제작 착수 후·정식 원본 발송 전 50% 환급하며, 정식 원본 PDF(문자·이메일) 발송 완료 후에는 완료분을 정산합니다. ③ <strong>현장 동행 서비스 · 출고 동행 서비스:</strong> 예약 24시간 전까지 100% 환급, 24시간 이내·당일(출발 전) 취소는 70% 환급, 출발 후 취소는 50% 환급(일정·이동 준비 실비 공제)합니다. 장거리 실비 사전 협의 후 취소 시에는 실제 발생한 비용을 공제합니다. ④ 풀 리포트·현장 동행·출고 동행을 함께 신청한 경우 각각의 기준을 적용하며, 미착수 부분은 환급합니다. ⑤ 회사 사정으로 진행이 불가한 경우 미제공 부분을 3영업일 이내 100% 환급합니다.</p>
+            <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제6조 (일정 변경 및 유효기간)</strong> ① 예약 <strong>24시간 전까지 1회 무료 변경</strong>이 가능합니다(2회차부터는 협의 후 재조정, 필요 시 실비 범위의 재조정비 적용). ② 제조사·판매점 출고 지연 및 천재지변 등 불가피한 사유는 시점과 관계없이 무료 변경됩니다. ③ 고객 개인 사정으로 24시간 이내·당일 변경 시 출발 전은 이용 금액의 10~20% 범위에서 변경 수수료를 적용하고, 출발 후는 유류·통행 실비 공제 후 재예약합니다. ④ 평일 주간 ↔ 야간(18:00 이후)·주말·공휴일 변경 시 ⑤가격 메뉴 요금 기준 차액을 추가 정산하거나 환급·공제하며, 차액이 발생하는 경우 유선 안내로 확정 정산합니다. ⑤ 서비스 유효기간은 결제일로부터 풀 리포트 1개월(30일) · 현장 동행 서비스(매장·시승·계약·출고 확인) 1개월(30일) · 출고 동행 서비스 1개월(30일)이며, 출고 동행(및 현장 동행의 출고 확인)의 경우 제조사·판매점 사정으로 출고가 연기될 때에는 증빙 확인 후 고객과 협의하여 연장할 수 있습니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제7조 (현장 동행 이동 지원 안내)</strong> ① 현장 동행 시 고객님이 계신 곳에서 만나 SY글로벌 소유 카니발 하이리무진 차량으로 영업소·시승센터에 동행 방문하고, 상담 종료 후 미팅 장소에서 안전하게 하차해 드립니다. ② 차량 동승 이동 지원은 별도 운송료 없이 제공하는 <strong>무상 편의</strong>이며, 서비스 대가는 구매 상담·비교·계약 동석 자문료입니다. ③ 장거리 방문 동행 시 제3조 제5항의 실비는 <strong>고객 동승 대가(운송료)가 아니라</strong>, 상담사가 고객님이 지정한 장소까지 <strong>단독 왕복 출장 이동하는 비용(유류·통행료·이동시간 보전)</strong>입니다. ④ 따라서 차량 동승 이동과 위 장거리 실비는 여객자동차 운수사업법상 자가용 유상운송(운송 대가를 받는 여객 운송)에 해당하지 않습니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제8조 (개인정보 보호)</strong> 회사는 개인정보 보호법에 따라 상담·견적 목적 최소한의 정보만 수집·이용하며, 상담 종료 후 1년간 보관(요청 시 즉시 파기)합니다. 고객 성명·연락처는 고객의 사전 승인 없이 판매점 등 제3자에게 제공하지 않습니다.</p>
             <p style="margin:0 0 8px;"><strong style="color:var(--gold-bright);">제9조 (책임 한계 및 저작권)</strong> ① 차량의 품질·하자·납기 지연 및 매매계약 이행 책임은 판매점·제조사에 있습니다. ② 회사가 제공한 견적서·비교 리포트·체크리스트는 수신 고객 전용 비공개 자료로서 무단 복제·편집·변조·재배포를 금합니다.</p>
-            <p style="margin:0;"><strong style="color:var(--gold-bright);">제10조 (분쟁 해결 및 시행일)</strong> 본 약관과 관련한 분쟁은 협의하여 해결하며, 관련 법령(전자상거래법·약관규제법·소비자분쟁해결기준)을 존중합니다. 본 약관은 <strong>2026년 12월 29일</strong> 개정·시행합니다. · 에스와이(SY)글로벌 대표 이상윤.</p>
+            <p style="margin:0;"><strong style="color:var(--gold-bright);">제10조 (분쟁 해결 및 시행일)</strong> 본 약관과 관련한 분쟁은 협의하여 해결하며, 관련 법령(전자상거래법·약관규제법·소비자분쟁해결기준)을 존중합니다. 본 약관은 <strong>2026년 12월 31일</strong> 개정·시행합니다. · 에스와이(SY)글로벌 대표 이상윤.</p>
           </div>
         </details>
       </div>
 
+      <div class="cg-bigbtn-row cg-bigbtn-row-sec" aria-label="신청·접수 · 결제 바로가기">
+        <button type="button" class="cg-bigbtn cg-bigbtn-apply js-cg-go-apply">📝 신청·접수</button>
+        <button type="button" class="cg-bigbtn cg-bigbtn-pay js-cg-go-mix">💳 결제하기</button>
+      </div>
       <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuLegal">⑦ 법적 안전 기준 →</a></div>
     </section>
 
@@ -4794,7 +4984,7 @@
           <li><strong>직거래 원칙</strong> — 카고수는 자동차 판매자·매매 알선·중개업자가 아니며, 차량 매매계약의 당사자는 고객님과 판매점입니다. 차량 대금·취득세는 고객님이 판매점에 직접 지급합니다.</li>
           <li><strong>금융·보험 비중개</strong> — 금융상품·보험의 모집·중개업자가 아니며, 공식 비교공시 등 공개 자료 기준의 참고 비교만 제공합니다.</li>
           <li><strong>대리 수령·탁송 없음</strong> — 고객님 없이 차량만 대리 수령·대리 확인·운전(탁송)은 하지 않으며, 고객님이 직접 인수 서명하십니다.</li>
-          <li><strong>점검·감정 아님</strong> — 현장 동행의 출고 확인은 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검·감정·보증이 아닙니다.</li>
+          <li><strong>점검·감정 아님</strong> — 현장 동행의 출고 확인 및 출고 동행 서비스는 인수 현장에서 육안·기본 항목과 자동차등록증 발급 여부를 함께 확인하는 보조 서비스이며, 전문 성능·상태점검·감정·보증이 아닙니다.</li>
           <li><strong>전액 일시불 · 환불</strong> — 착수 전 취소 시 3영업일 이내 100% 전액 환급합니다. 상세 기준은 위 서비스 이용약관(제1조~제10조)을 참고해 주세요.</li>
         </ul>
       </div>
@@ -4841,6 +5031,7 @@
                 <option value="카고수 신차 풀 리포트">카고수 신차 풀 리포트</option>
                 <option value="현장 동행 · 평일 주간">현장 동행 · 평일 주간</option>
                 <option value="현장 동행 · 야간·주말">현장 동행 · 야간·주말</option>
+                <option value="출고 동행">출고 동행</option>
               </select>
             </div>
             <div class="cg-field"><label for="cgDemoRegMemo">안내 메모 <small>(선택)</small></label><input id="cgDemoRegMemo" type="text" maxlength="100" placeholder="예: 접수 내용 확인 중입니다" autocomplete="off" /></div>
@@ -4992,7 +5183,7 @@
       btn.textContent = ok ? "복사됐어요!" : "복사가 안 되면 계좌를 길게 눌러 복사";
       setTimeout(() => { btn.classList.remove("done"); btn.textContent = label; }, 2200);
     }
-    ["cgAcctCopyBtn", "cgFlowCopyBtn", "cgBankCopyBtn"].forEach((id) => {
+    ["cgAcctCopyBtn", "cgFlowCopyBtn", "cgBankCopyBtn", "cgMixAcctCopyBtn"].forEach((id) => {
       const b = document.getElementById(id);
       if (b) b.addEventListener("click", () => cgCopyAccount(b));
     });
@@ -5200,6 +5391,7 @@
     const CG_REPORT_FEE = 100000;
     const CG_ACC_DAY_FEE = 200000;
     const CG_ACC_NIGHT_FEE = 250000;
+    const CG_DELIVERY_FEE = 100000; // 2026-12-31 출고 동행 (출고 당일 인수 확인 · VAT 포함)
     const CG_EXTRA_HOUR_FEE = 30000;
     const CG_PAPER_FEE = 20000;
     const CG_BASE_HOURS = 2;
@@ -5220,7 +5412,15 @@
     const CG_PAYAPP_LINKS = {
       report10: { url: "https://www.payapp.kr/L/z4qUq5", amount: 100000, name: "카고수 신차 풀 리포트" },
       accompany20: { url: "https://www.payapp.kr/L/z4qUrF", amount: 200000, name: "현장 동행 · 평일 주간 2시간" },
-      accompany25: { url: "https://www.payapp.kr/L/z4qUsB", amount: 250000, name: "현장 동행 · 야간·주말 2시간" }
+      accompany25: { url: "https://www.payapp.kr/L/z4qUsB", amount: 250000, name: "현장 동행 · 야간·주말 2시간" },
+      // 2026-12-31 출고 동행(10만) · 복수 조합 자리 — 아직 URL 미발급(null). 발급되면 아래 url만 채우면 즉시 활성화된다.
+      // (그 전까지는 오결제 방지를 위해 결제 링크를 숨기고 '접수 후 최종 금액에 맞춰 안내'만 보여 준다.)
+      delivery10: { url: null, amount: 100000, name: "출고 동행 · 출고 당일 인수 확인" },
+      combo20: { url: null, amount: 200000, name: "풀 리포트 + 출고 동행" },
+      combo30: { url: null, amount: 300000, name: "풀 리포트 + 계약 동행(평일 2시간) / 계약 동행(평일 2시간) + 출고 동행" },
+      combo35: { url: null, amount: 350000, name: "풀 리포트 + 계약 동행(야간·주말 2시간) / 계약 동행(야간·주말 2시간) + 출고 동행" },
+      combo40: { url: null, amount: 400000, name: "풀 리포트 + 계약 동행(평일 2시간) + 출고 동행" },
+      combo45: { url: null, amount: 450000, name: "풀 리포트 + 계약 동행(야간·주말 2시간) + 출고 동행" }
     };
     const CG_CARD_HIDDEN_GUIDE = "선택하신 옵션(추가금·조합·실비 등)은 신청서 접수 후 맞춤 금액 결제 링크로 안내해 드립니다.";
 
@@ -6628,6 +6828,142 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
     initCgSub();
     renderCg();
+
+
+    // ── 2026-12-31 카고수 출고 동행 + 하단 큰 2버튼 + 복수 선택 자동 합산 결제 ──────────────
+    //   · '📝 신청·접수' → 신청서 입력 영역(#cgContactBlock, #cargosuApply 안)으로 부드럽게 스크롤 + 성함 입력칸 포커스
+    //   · '💳 결제하기' → 복수 선택 합산 결제 영역(#cgQuickPayMix)으로 바로 이동 + 강조
+    //   · 카드 4개: 풀 리포트 10만 / 계약 동행 · 평일 20만 / 계약 동행 · 야간·주말 25만 / 출고 동행 10만
+    //     계약 동행 평일(20만)과 야간·주말(25만)은 서로 배타 선택(하나만 체크, 다시 누르면 해제) → 45만 오합산 방지
+    //   · 페이앱 바로 결제 링크는 '기본가 단독'일 때만 연결(report10·accompany20·accompany25),
+    //     출고 동행·복수 조합은 CG_PAYAPP_LINKS의 url이 채워지기 전까지 링크를 숨기고 '접수 후 최종 금액 안내'만 보여 준다.
+    function cgMixCompute() {
+      const reportEl = document.getElementById("cgMixReport");
+      const accDayEl = document.getElementById("cgMixAcc");
+      const accNightEl = document.getElementById("cgMixAccNight");
+      const deliveryEl = document.getElementById("cgMixDelivery");
+      const report = !!(reportEl && reportEl.checked);
+      const accDay = !!(accDayEl && accDayEl.checked);
+      const accNight = !accDay && !!(accNightEl && accNightEl.checked);
+      const delivery = !!(deliveryEl && deliveryEl.checked);
+      const reportFee = report ? CG_REPORT_FEE : 0;
+      const accFee = accDay ? CG_ACC_DAY_FEE : (accNight ? CG_ACC_NIGHT_FEE : 0);
+      const deliveryFee = delivery ? CG_DELIVERY_FEE : 0;
+      const total = reportFee + accFee + deliveryFee;
+      const count = (report ? 1 : 0) + ((accDay || accNight) ? 1 : 0) + (delivery ? 1 : 0);
+      let key = "";
+      if (count === 1) {
+        if (report) key = "report10";
+        else if (accDay) key = "accompany20";
+        else if (accNight) key = "accompany25";
+        else if (delivery) key = "delivery10";
+      } else if (count >= 2) {
+        key = "combo" + Math.round(total / 10000);
+      }
+      const def = key && CG_PAYAPP_LINKS[key] ? CG_PAYAPP_LINKS[key] : null;
+      const link = def && def.url && def.amount === total ? def : null;
+      return { report, accDay, accNight, delivery, reportFee, accFee, deliveryFee, total, count, key, link };
+    }
+
+    function renderCgQuickPay() {
+      const s = cgMixCompute();
+      [["cgMixReport", s.report], ["cgMixAcc", s.accDay], ["cgMixAccNight", s.accNight], ["cgMixDelivery", s.delivery]].forEach((pair) => {
+        const el = document.getElementById(pair[0]);
+        if (!el) return;
+        el.checked = pair[1];
+        const card = el.closest ? el.closest(".cg-mix-card") : null;
+        if (card) card.classList.toggle("is-on", pair[1]);
+      });
+
+      // 합계 박스
+      const totalEl = document.getElementById("cgMixTotal");
+      if (totalEl) {
+        if (s.total <= 0) {
+          totalEl.className = "cg-mix-total is-empty";
+          totalEl.innerHTML = '<span class="mt-label">합계</span><strong id="cgMixTotalAmt">0원</strong><small id="cgMixTotalNote">원하시는 서비스를 1개 이상 선택해 주세요</small>';
+        } else {
+          const parts = [];
+          if (s.reportFee > 0) parts.push("풀 리포트 " + fmtMan(s.reportFee));
+          if (s.accFee > 0) parts.push("계약 동행 " + (s.accNight ? "야간·주말 " : "평일 ") + fmtMan(s.accFee));
+          if (s.deliveryFee > 0) parts.push("출고 동행 " + fmtMan(s.deliveryFee));
+          totalEl.className = "cg-mix-total";
+          totalEl.innerHTML = '<span class="mt-label">합계</span><strong id="cgMixTotalAmt">' + fmtMan(s.total) + '</strong><span class="mt-vat">(VAT 포함)</span><small id="cgMixTotalNote">' + parts.join(" + ") + ' · 전액 일시불</small>';
+        }
+      }
+
+      // 결제 영역 (1개 이상 선택 시에만 표시)
+      const payEl = document.getElementById("cgMixPay");
+      if (payEl) payEl.hidden = s.total <= 0;
+      const bankAmtEl = document.getElementById("cgMixBankAmt");
+      if (bankAmtEl) bankAmtEl.textContent = fmtMan(s.total);
+      const linkEl = document.getElementById("cgMixPayLink");
+      if (linkEl) {
+        if (s.link) {
+          linkEl.hidden = false;
+          linkEl.setAttribute("href", s.link.url);
+          linkEl.setAttribute("data-key", s.key || "");
+          linkEl.innerHTML = "💳 카드·간편결제·실시간 계좌이체 바로가기 (" + s.link.amount.toLocaleString("en-US") + "원 · " + s.link.name + ")";
+        } else {
+          linkEl.hidden = true;
+          linkEl.setAttribute("href", "#");
+          linkEl.setAttribute("data-key", "");
+          linkEl.textContent = "💳 페이앱 결제창 바로가기";
+        }
+      }
+      const noteEl = document.getElementById("cgMixPayNote");
+      if (noteEl) noteEl.hidden = !!(s.link) || s.total <= 0;
+      const goEl = document.getElementById("cgMixGoApply");
+      if (goEl) goEl.hidden = !!(s.link) || s.total <= 0;
+    }
+
+    function cgScrollToApply() {
+      const target = document.getElementById("cgContactBlock") || document.getElementById("cargosuApply");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const nameEl = document.getElementById("cgName");
+      if (nameEl) {
+        setTimeout(function () {
+          try { nameEl.focus({ preventScroll: true }); } catch (e) { try { nameEl.focus(); } catch (e2) {} }
+        }, 420);
+      }
+    }
+
+    function cgOpenMixPay() {
+      const mix = document.getElementById("cgQuickPayMix");
+      if (!mix) return;
+      if (mix.scrollIntoView) mix.scrollIntoView({ behavior: "smooth", block: "start" });
+      mix.classList.remove("is-pulse");
+      void mix.offsetWidth;
+      mix.classList.add("is-pulse");
+      setTimeout(function () { mix.classList.remove("is-pulse"); }, 1900);
+      const first = document.getElementById("cgMixReport");
+      if (first) {
+        setTimeout(function () {
+          try { first.focus({ preventScroll: true }); } catch (e) {}
+        }, 420);
+      }
+    }
+
+    (function initCgQuickPay() {
+      ["cgMixReport", "cgMixAcc", "cgMixAccNight", "cgMixDelivery"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("change", function () {
+          // 계약 동행 평일(20만) ↔ 야간·주말(25만) 배타 선택 — 하나를 켜면 다른 하나를 끈다. 같은 카드를 다시 누르면 해제.
+          if (id === "cgMixAcc" && el.checked) {
+            const n = document.getElementById("cgMixAccNight");
+            if (n) n.checked = false;
+          }
+          if (id === "cgMixAccNight" && el.checked) {
+            const d = document.getElementById("cgMixAcc");
+            if (d) d.checked = false;
+          }
+          renderCgQuickPay();
+        });
+      });
+      document.querySelectorAll(".js-cg-go-apply").forEach(function (b) { b.addEventListener("click", cgScrollToApply); });
+      document.querySelectorAll(".js-cg-go-mix").forEach(function (b) { b.addEventListener("click", cgOpenMixPay); });
+      renderCgQuickPay();
+    })();
 
     // 자격·인증·수상 갤러리 + 라이트박스
     const CERTS = [
