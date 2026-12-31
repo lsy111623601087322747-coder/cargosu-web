@@ -3036,6 +3036,7 @@
     .cg-type-chip:active { transform: scale(0.98); }
     .cg-type-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
     .cg-type-note { margin-top: 7px; padding: 9px 10px; border-radius: 10px; border: 1px solid #BFDBFE; background: #FFFFFF; font-size: 12px; line-height: 1.55; color: #1E40AF; word-break: keep-all; }
+    .cg-type-tynote { margin-top: 8px; padding: 10px 12px 10px 13px; border-radius: 10px; border: 1px solid #93C5FD; border-left: 4px solid #2563EB; background: #EFF6FF; font-size: 12.8px; font-weight: 600; line-height: 1.6; color: #1E3A8A; letter-spacing: -0.01em; word-break: keep-all; }
     .cg-type-subchips { margin-top: 8px; }
     .cg-type-subchips[hidden] { display: none; }
     .cg-type-mini-label { font-size: 11.5px; font-weight: 700; color: #64748B; margin: 8px 0 5px; }
@@ -4126,6 +4127,7 @@
             <div class="cg-type-step">
               <div class="cg-type-q"><span class="cg-type-no" aria-hidden="true">1</span> 차종 선택 상태</div>
               <div class="cg-type-chips" id="cgTypeOpts" role="radiogroup" aria-label="차종 선택 상태"></div>
+              <div class="cg-type-tynote" id="cgTypeNote" aria-live="polite"></div>
             </div>
 
             <div class="cg-type-step">
@@ -5209,9 +5211,9 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
     // ── 카고수 v3: 고객 유형별 스마트 맞춤 신청서 (2026-12-29) ──
     const CG_TYPE_OPTS = [
-      { id: "decided", label: "차종을 이미 정했어요", give: "트림·옵션 가성비 진단 + 이달의 판매조건 + 유지비·등록비 + 납기 + 견적 X-Ray" },
-      { id: "undecided", label: "어떤 차가 맞을지 고민 중", give: "라이프스타일 맞춤 후보 2~3종 선정 + 제원·가격·유지비·납기 1:1 비교표" },
-      { id: "budget", label: "예산(여유자금)에 맞추고 싶어요", give: "취득세·보험·유지비까지 포함한 실구매 가능 차종 추천 + 구매방식별 자금 시뮬레이션" }
+      { id: "decided", label: "차종을 이미 정했어요", notice: "선택하신 모델 집중 분석과 동종 차종 비교 분석을 함께 제공합니다. 이미 견적을 받으셨다면 견적서 사진으로 보내 주시면 숨은 비용·금리 X-Ray 분석도 함께 해 드립니다.", give: "트림·옵션 가성비 진단 + 이달의 판매조건 + 유지비·등록비 + 납기 + 견적 X-Ray" },
+      { id: "undecided", label: "어떤 차가 맞을지 고민 중", notice: "입력해 주신 자료를 바탕으로 라이프스타일에 맞는 차를 추천해 드립니다.", give: "라이프스타일 맞춤 후보 2~3종 선정 + 제원·가격·유지비·납기 1:1 비교표" },
+      { id: "budget", label: "예산(여유자금)에 맞추고 싶어요", notice: "정하신 금액대로 구매 가능한 차량 안내와 함께, 입력해 주신 자료를 바탕으로 라이프스타일을 분석·제안해 드립니다.", give: "취득세·보험·유지비까지 포함한 실구매 가능 차종 추천 + 구매방식별 자금 시뮬레이션" }
     ];
     const CG_QUOTE_OPTS = [
       { id: "need", label: "이제 견적서를 받으려 해요", note: "복붙용 표준 견적 요청 문구를 먼저 드려요! 영업소 3곳에서 같은 조건으로 받으시면 숨은 비용·금리를 X-Ray 점검해 드립니다.", give: "복붙용 표준 견적 요청 문구 + 영업소 3곳 같은 조건 견적의 숨은 비용·금리 X-Ray 점검" },
@@ -5413,6 +5415,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     const cgMeetFieldEl = document.getElementById("cgMeetField");
     const cgMeetPlaceEl = document.getElementById("cgMeetPlace");
     const cgTypeOptsEl = document.getElementById("cgTypeOpts");
+    const cgTypeNoteEl = document.getElementById("cgTypeNote");
     const cgQuoteOptsEl = document.getElementById("cgQuoteOpts");
     const cgQuoteNoteEl = document.getElementById("cgQuoteNote");
     const cgQuoteCountWrapEl = document.getElementById("cgQuoteCountWrap");
@@ -5711,6 +5714,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         });
       };
       mkChips(cgTypeOptsEl, CG_TYPE_OPTS, cgState.type, (v) => { cgState.type = v; });
+      if (cgTypeNoteEl) cgTypeNoteEl.textContent = tyOpt.notice || "";
       mkChips(cgQuoteOptsEl, CG_QUOTE_OPTS, cgState.quote, (v) => { cgState.quote = v; });
       if (cgQuoteCountOptsEl) {
         cgQuoteCountOptsEl.innerHTML = "";
