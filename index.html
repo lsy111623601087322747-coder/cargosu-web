@@ -4531,6 +4531,19 @@
     .cg-foot-hours { font-size: 13.5px; }
     .cg-foot-link { font-size: 14px; }
 
+    /* ── 카고수 2027-01-01: ⑥신청·계약·결제 — 화살표 삭제, ①~⑥ 세로 번호 목록(연한 파란 상자 1개 + 얇은 점선 구분선) ── */
+    .cg-contract-note.cg-stepflow { padding: 4px 14px 12px; border-radius: 14px; background: #EFF6FF; }
+    .cg-stepflow-ol { list-style: none; margin: 0; padding: 0; }
+    .cg-stepflow-item { display: flex; align-items: flex-start; gap: 9px; padding: 11px 0; margin: 0; }
+    .cg-stepflow-item + .cg-stepflow-item { border-top: 1px dashed #BFDBFE; }
+    .cg-stepflow-no { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; margin-top: 1px; border-radius: 50%; background: #1D4ED8; color: #FFFFFF; font-size: 13.5px; font-weight: 800; line-height: 1; }
+    .cg-stepflow-txt { margin: 0; padding: 0; font-size: 15px; font-weight: 500; line-height: 1.62; color: #1E293B; word-break: keep-all; }
+    .cg-contract-note .cg-stepflow-t { font-size: 15px; font-weight: 800; color: #0F172A; }
+    .cg-stepflow-d { color: #1E293B; font-weight: 500; }
+    .cg-stepflow-foot { margin: 0; padding: 10px 0 0; border-top: 1px solid #BFDBFE; font-size: 14px; font-weight: 600; line-height: 1.62; color: #1E3A8A; word-break: keep-all; }
+    .cg-contract-note .cg-stepflow-foot strong { color: #1D4ED8; font-weight: 800; }
+    @media (min-width: 481px) { .cg-apply-steps.cg-apply-steps-6 { gap: 6px; } }
+
   </style>
 </head>
 <body>
@@ -5112,23 +5125,28 @@
     <section class="cg-sec sy-anchor" id="cargosuApply" aria-label="신청·계약·결제">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
-        <p>① 기본자료 입력 → ② 서비스 선택 → ③ 약관 동의 → ④ 신청 접수 → ⑤ 결제 → ⑥ <strong>계약서 발송</strong></p>
+        <p>① 기본자료 입력부터 ⑥ 계약서 발송까지, 아래 순서대로 진행해 주세요.</p>
       </div>
 
       <div class="cg-apply-steps cg-apply-steps-6" aria-label="신청·계약·결제 6단계 흐름">
         <div class="cg-apply-step on"><b>①</b>기본자료 입력</div>
-        <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>②</b>서비스 선택</div>
-        <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>③</b>약관 동의</div>
-        <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>④</b>신청 접수</div>
-        <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>⑤</b>결제</div>
-        <em aria-hidden="true">→</em>
         <div class="cg-apply-step"><b>⑥</b>계약서 발송</div>
       </div>
-      <div class="cg-contract-note" id="cgContractFlowNote">① <strong>기본자료 입력</strong> → ② <strong>서비스 선택</strong>(풀(Full) 리포트 · 계약 동행 · 출고 동행 · 예상 금액 VAT 포함) → ③ <strong>약관 동의</strong>(취소·환불·유효기간 등 주요 조건 확인) → ④ <strong>신청 접수</strong>(신청 접수하기 → 접수번호 즉시 발급) → ⑤ <strong>결제</strong>(접수번호 확인 후 카드·간편결제(페이앱) 또는 무통장 입금 · 장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내) → ⑥ <strong>계약서 발송</strong>. ④ 신청 접수 시 입력하신 이메일로 <strong>접수 확인 안내(접수번호·신청 서비스·발송 일정)</strong>가 자동 발송되고, 접수 후 결제가 완료되면 <strong>결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 보내드리고</strong>, 진행 상황은 <strong>⑧접수현황</strong>에서 본인 전화번호로 실시간 확인하실 수 있습니다.</div>
+      <div class="cg-contract-note cg-stepflow" id="cgContractFlowNote" aria-label="신청·계약·결제 6단계 안내">
+        <ol class="cg-stepflow-ol">
+          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">1</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">기본자료 입력</strong></p></li>
+          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">2</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">서비스 선택</strong><span class="cg-stepflow-d"> — 풀(Full) 리포트·계약 동행·출고 동행·예상 금액 VAT 포함</span></p></li>
+          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">3</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">약관 동의</strong><span class="cg-stepflow-d"> — 취소·환불·유효기간 등 주요 조건 확인</span></p></li>
+          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">4</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">신청 접수</strong><span class="cg-stepflow-d"> — 신청 접수하기 누르면 접수번호 즉시 발급</span></p></li>
+          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">5</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">결제</strong><span class="cg-stepflow-d"> — 접수번호 확인 후 카드·간편결제(페이앱) 또는 무통장 입금 (장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내)</span></p></li>
+          <li class="cg-stepflow-item"><span class="cg-stepflow-no" aria-hidden="true">6</span><p class="cg-stepflow-txt"><strong class="cg-stepflow-t">계약서 발송</strong><span class="cg-stepflow-d"> — 결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 발송</span></p></li>
+        </ol>
+        <p class="cg-stepflow-foot">※ ④ 신청 접수 시 입력하신 이메일로 <strong>접수 확인 안내(접수번호·신청 서비스·발송 일정)</strong>가 자동 발송되며, 진행 상황은 <strong>⑧접수현황</strong>에서 본인 전화번호로 실시간 확인하실 수 있습니다.</p>
+      </div>
 
       <div class="cg-wrap">
         <!-- ── STEP 1: 기본자료 입력 ─────────────────────────────────── -->
