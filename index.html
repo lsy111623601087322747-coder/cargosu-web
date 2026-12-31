@@ -3083,6 +3083,18 @@
     .cg-sub-more summary::-webkit-details-marker { display: none; }
     .cg-sub-more[open] summary { margin-bottom: 6px; color: #1D4ED8; }
 
+    /* ── 카고수 v26: 차 선택 기준 8개 복수 선택 칩 (2026-12-31) ── */
+    .cg-crit-card { margin: 0 0 4px; padding: 12px 12px 12px; border-radius: 14px; border: 1px solid #BFDBFE; background: #FFFFFF; box-shadow: 0 4px 12px rgba(37,99,235,0.08); }
+    .cg-crit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .cg-crit-label { font-size: 13.5px; font-weight: 900; color: #111827; letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; }
+    .cg-crit-label span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #1D4ED8; letter-spacing: -0.01em; }
+    .cg-crit-badge { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 24px; padding: 3px 9px; border-radius: 999px; background: #EFF6FF; border: 1px solid #93C5FD; color: #1D4ED8; font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
+    .cg-crit-badge[hidden] { display: none; }
+    .cg-crit-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .cg-crit-chip { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 6px; border-radius: 11px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 12.8px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; text-align: center; word-break: keep-all; cursor: pointer; transition: all 0.15s ease; }
+    .cg-crit-chip:active { transform: scale(0.97); }
+    .cg-crit-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
+
     /* ── 카고수 v3: Q3 다이렉트 vs 오프라인 자동차보험료 평균 비교 (2026-12-29) ── */
     .cg-ins-card { margin-top: 10px; padding: 14px 13px 13px; border: 1px solid #DBEAFE; border-radius: 16px; background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 55%); box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
     .cg-ins-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.01em; color: #1D4ED8; background: #FFFFFF; border: 1px solid #BFDBFE; border-radius: 999px; padding: 3px 9px; margin-bottom: 7px; }
@@ -4283,6 +4295,16 @@
           </div>
         </div>
 
+        <div class="cg-block" id="cgCriteriaBlock">
+          <div class="cg-crit-card" id="cgCritCard">
+            <div class="cg-crit-head">
+              <div class="cg-crit-label">차 선택 기준 <span>(복수 선택 · 가장 중요한 2~3개를 눌러 주세요)</span></div>
+              <span class="cg-crit-badge" id="cgCritBadge" hidden>선택: 0개</span>
+            </div>
+            <div class="cg-crit-chips" id="cgCritChips" role="group" aria-label="차 선택 기준 (복수 선택)"></div>
+          </div>
+        </div>
+
         <div class="cg-block" id="cgBaseCondBlock">
           <div class="cg-label">2-3. 운전 면허 · 구매자금 · 보유 차량</div>
 
@@ -5269,6 +5291,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         { name: "르노", models: ["세닉"] }
       ]
     };
+    // ── 카고수 v26: 차 선택 기준 8개 (복수 선택 · 2026-12-31) ──
+    const CG_CRIT_OPTS = ["가격·가성비", "연비·유지비", "공간·적재량", "승차감·정숙성", "안전·첨단 편의", "디자인·브랜드", "빠른 납기·감가 방어", "운전·주차 편의"];
     const CG_SUB_OPTIONS = ["파노라마 선루프", "드라이빙 어시스트/첨단 안전", "HUD·빌트인캠", "통풍·컴포트", "4WD/AWD", "해당 없음/미정"];
     const CG_SUB_OWNERS = ["개인", "개인사업자", "법인"];
     const CG_SUB_TAX = [
@@ -5331,7 +5355,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       quoteCount: "",
       fin: "some",
       tyRiders: "",
-      tyPurpose: ""
+      tyPurpose: "",
+      criteria: []
     };
 
     const cgPlansEl = document.getElementById("cgPlans");
@@ -5416,6 +5441,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     const cgMeetPlaceEl = document.getElementById("cgMeetPlace");
     const cgTypeOptsEl = document.getElementById("cgTypeOpts");
     const cgTypeNoteEl = document.getElementById("cgTypeNote");
+    const cgCritChipsEl = document.getElementById("cgCritChips");
+    const cgCritBadgeEl = document.getElementById("cgCritBadge");
     const cgQuoteOptsEl = document.getElementById("cgQuoteOpts");
     const cgQuoteNoteEl = document.getElementById("cgQuoteNote");
     const cgQuoteCountWrapEl = document.getElementById("cgQuoteCountWrap");
@@ -5759,6 +5786,35 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
       };
       mkMini(cgTyRidersEl, ["1~2인", "3~4인", "5인 이상"], cgState.tyRiders, (v) => { cgState.tyRiders = v; });
       mkMini(cgTyPurposeEl, ["출퇴근", "가족·여행", "장거리", "업무"], cgState.tyPurpose, (v) => { cgState.tyPurpose = v; });
+
+      // v26: 차 선택 기준 8개 복수 선택 칩
+      if (cgCritChipsEl) {
+        if (!cgCritChipsEl.children.length) {
+          CG_CRIT_OPTS.forEach((label) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "cg-crit-chip";
+            b.setAttribute("data-val", label);
+            b.setAttribute("aria-pressed", "false");
+            b.textContent = label;
+            b.addEventListener("click", () => {
+              const i = cgState.criteria.indexOf(label);
+              if (i >= 0) cgState.criteria.splice(i, 1); else cgState.criteria.push(label);
+              renderCg();
+            });
+            cgCritChipsEl.appendChild(b);
+          });
+        }
+        Array.from(cgCritChipsEl.children).forEach((b) => {
+          const on = cgState.criteria.indexOf(b.getAttribute("data-val")) >= 0;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      if (cgCritBadgeEl) {
+        cgCritBadgeEl.hidden = cgState.criteria.length === 0;
+        cgCritBadgeEl.textContent = "선택: " + cgState.criteria.length + "개";
+      }
 
       if (cgTypeGiveSumEl) {
         cgTypeGiveSumEl.textContent = "차종: " + tyOpt.label + " · 견적서: " + qOpt.label + " · 금융: " + fOpt.label;
@@ -6148,9 +6204,12 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
                     "   · 초기 가용 현금(선수금): " + (tyCashVal || "미입력") + "\n" +
                     "   · 연 예상 주행거리: " + (tyYearKmVal || "미입력") + "\n";
       }
+      const critPicked = CG_CRIT_OPTS.filter((c) => cgState.criteria.indexOf(c) >= 0);
+      const cgCritText = critPicked.length ? "• [차 선택 기준] " + critPicked.join(", ") + "\n" : "";
       const cgTypeText =
         "• [고객 유형] " + tyOpt.label + "\n" +
         tyAnswers +
+        cgCritText +
         "• [견적서 상태] " + qOpt.label + (qOpt.id === "have" ? " (보유 견적서 수: " + (cgState.quoteCount || "미입력") + ")" : "") + "\n" +
         "• [금융 이해도] " + fOpt.label + " (할부·렌트·리스)\n" +
         "• [맞춤 제공 자료] " + tyOpt.give + " / " + qOpt.give + " / " + fOpt.give + "\n";
