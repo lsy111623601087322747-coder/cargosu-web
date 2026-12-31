@@ -4599,6 +4599,12 @@
     .cg-survey .cg-check.cg-check-used { border: 0; border-left: 4px solid #2563EB; border-radius: 0 10px 10px 0; background: #EFF6FF; padding: 10px 12px; }
     .cg-survey .cg-check.cg-check-used.is-on { border-left-color: #1D4ED8; background: #DBEAFE; }
 
+    /* ── 카고수 2027-01-01: 1-5 보험료 참고 — 실제 보험 조건(운전자 범위·최저 연령 만 18~90세·대물배상 한도·본인 상해 담보) ── */
+    #cgInsSurvey .cg-inputs .cg-field select { min-height: 48px; font-size: 16px; }
+    .cg-ins-age-hint { display: none; margin-top: 9px; padding: 10px 12px; border: 0; border-left: 4px solid #2563EB; border-radius: 0 10px 10px 0; background: #EFF6FF; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: #1E3A8A; word-break: keep-all; }
+    .cg-ins-guide { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #334155; word-break: keep-all; }
+    .cg-ins-injury-hint { margin-top: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: #1E3A8A; word-break: keep-all; }
+
   </style>
 </head>
 <body>
@@ -5537,6 +5543,7 @@
                 <div class="cg-inslink" id="cgInsLinkBox">
                 <p class="cg-inslink-guide">보험료는 조건별로 달라지므로, 신청하시면 <strong>동일 조건 체크리스트</strong>와 함께 조건별 공식 다이렉트 보험료 비교 방법을 정식 리포트에 포함해 안내해 드립니다.</p>
                 <div class="cg-inslink-note" style="font-size:12px;color:#475569;">※ 정식 리포트에서 조건별 공식 다이렉트 보험료 비교 방법을 함께 안내해 드립니다.</div>
+                <div class="cg-inslink-note">※ 차종을 아직 정하지 못하신 경우, 카고수가 추천하는 차량의 일반적인 보험료 참고 수치를 조회하여 리포트(보고서)에 반영해 드립니다.</div>
                 <div class="cg-inslink-note">※ 카고수는 보험모집·계약 대행을 하지 않으며, 고객님의 비교 편의를 위한 참고 안내만 제공합니다.</div>
               </div>
             </div>
@@ -5544,15 +5551,20 @@
               <div class="cg-survey-title">보험료 참고용 운전자 조건 <small>(선택 · 아시는 범위에서 골라 주세요)</small></div>
               <div class="cg-inputs">
                 <div class="cg-field">
-                  <label for="cgInsAge">운전자 연령대 <small>(선택)</small></label>
+                  <label for="cgInsScope">운전자 범위 <small>(선택)</small></label>
+                  <select id="cgInsScope">
+                    <option value="">선택 안 함</option>
+                    <option value="본인 한정">본인 한정</option>
+                    <option value="부부 한정">부부 한정</option>
+                    <option value="가족 한정">가족 한정</option>
+                    <option value="가족 외 1인 (지정 1인)">가족 외 1인 (지정 1인)</option>
+                    <option value="누구나 운전">누구나 운전</option>
+                  </select>
+                </div>
+                <div class="cg-field">
+                  <label for="cgInsAge">최저 운전자 연령 <small>(만 18세 ~ 만 90세 · 선택)</small></label>
                   <select id="cgInsAge">
                     <option value="">선택 안 함</option>
-                    <option value="20대">20대</option>
-                    <option value="30대">30대</option>
-                    <option value="40대">40대</option>
-                    <option value="50대">50대</option>
-                    <option value="60대">60대</option>
-                    <option value="70대 이상">70대 이상</option>
                   </select>
                 </div>
                 <div class="cg-field">
@@ -5577,6 +5589,32 @@
                   </select>
                 </div>
               </div>
+              <div class="cg-ins-age-hint" id="cgInsAgeHint" role="status" aria-live="polite"></div>
+              <div class="cg-ins-guide">※ 표준 연령 한정 특약 구간: 전연령 · 만 21 · 24 · 26 · 28 · 30 · 35 · 43 · 48세 이상 (선택하신 최저 연령에 가장 가까운 구간을 참고로 안내해 드립니다. 실제 조건은 보험사·상품별로 다를 수 있습니다.)</div>
+            </div>
+            <div class="cg-survey-item">
+              <div class="cg-survey-title">보험료 참고용 담보 조건 <small>(선택 · 아시는 범위에서 골라 주세요)</small></div>
+              <div class="cg-inputs">
+                <div class="cg-field">
+                  <label for="cgInsProp">대물배상 한도 <small>(선택)</small></label>
+                  <select id="cgInsProp">
+                    <option value="">선택 안 함</option>
+                    <option value="2억">2억 원</option>
+                    <option value="3억">3억 원</option>
+                    <option value="5억">5억 원</option>
+                    <option value="10억">10억 원</option>
+                  </select>
+                </div>
+                <div class="cg-field">
+                  <label for="cgInsInjury">본인 상해 담보 <small>(선택)</small></label>
+                  <select id="cgInsInjury">
+                    <option value="">선택 안 함</option>
+                    <option value="자동차상해 (자상)">자동차상해 (자상)</option>
+                    <option value="자기신체사고 (자손)">자기신체사고 (자손)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cg-ins-injury-hint">※ 자상은 치료비+위자료+휴업손해 폭넓게 보상</div>
             </div>
           </div>
         </div>
@@ -8480,9 +8518,22 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     const cgOldCarWarnEl = document.getElementById("cgOldCarWarn");
     const cgUsedConsultEl = document.getElementById("cgUsedConsult");
     const cgInsConsultEl = document.getElementById("cgInsConsult");
+    const cgInsScopeEl = document.getElementById("cgInsScope");
     const cgInsAgeEl = document.getElementById("cgInsAge");
+    const cgInsAgeHintEl = document.getElementById("cgInsAgeHint");
     const cgInsCareerEl = document.getElementById("cgInsCareer");
     const cgInsAccidentEl = document.getElementById("cgInsAccident");
+    const cgInsPropEl = document.getElementById("cgInsProp");
+    const cgInsInjuryEl = document.getElementById("cgInsInjury");
+    // 최저 운전자 연령 — 만 18세 ~ 만 90세 개별 선택 (선택 안 함이 기본)
+    if (cgInsAgeEl) {
+      for (let age = 18; age <= 90; age++) {
+        const opt = document.createElement("option");
+        opt.value = String(age);
+        opt.textContent = "만 " + age + "세";
+        cgInsAgeEl.appendChild(opt);
+      }
+    }
     const cgUsedCarBoxEl = document.getElementById("cgUsedCarBox");
     const cgUsedCarPlateEl = document.getElementById("cgUsedCarPlate");
     const cgUsedCarMileageEl = document.getElementById("cgUsedCarMileage");
@@ -9255,9 +9306,36 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const usedConsultOn = !!(cgUsedConsultEl && cgUsedConsultEl.checked);
       if (cgUsedConsultEl) { const ucl = cgUsedConsultEl.closest("label"); if (ucl) ucl.classList.toggle("is-on", usedConsultOn); }
       const insConsultOn = !!(cgInsConsultEl && cgInsConsultEl.checked);
-      const insAgeVal = cgInsAgeEl ? (cgInsAgeEl.value || "").trim() : "";
+      const insScopeVal = cgInsScopeEl ? (cgInsScopeEl.value || "").trim() : "";
+      const insAgeRaw = cgInsAgeEl ? (cgInsAgeEl.value || "").trim() : "";
+      const insAgeNum = /^[0-9]{2}$/.test(insAgeRaw) ? parseInt(insAgeRaw, 10) : 0;
+      const insAgeVal = insAgeNum ? ("만 " + insAgeNum + "세") : "";
+      // 실제 보험 특약 기준: 표준 연령 한정 구간(전연령 · 만 21·24·26·28·30·35·43·48세 이상) 중 선택 연령 이하의 가장 가까운 구간
+      let insAgeRefShort = "";
+      let insAgeBracket = 0;
+      if (insAgeNum) {
+        if (insAgeNum < 21) {
+          insAgeRefShort = "전연령(만 18~20세)";
+        } else {
+          [21, 24, 26, 28, 30, 35, 43, 48].forEach((b) => { if (insAgeNum >= b) insAgeBracket = b; });
+          insAgeRefShort = "만 " + insAgeBracket + "세 이상";
+        }
+      }
+      if (cgInsAgeHintEl) {
+        if (insAgeNum) {
+          const refPhrase = insAgeNum < 21 ? insAgeRefShort + " 구간" : insAgeRefShort + " 한정 구간";
+          const selNote = (insAgeNum < 21 || insAgeNum !== insAgeBracket) ? " (선택하신 최저 연령: " + insAgeVal + ")" : "";
+          cgInsAgeHintEl.textContent = "※ 실제 보험 특약 기준: " + refPhrase + " 참고" + selNote;
+          cgInsAgeHintEl.style.display = "block";
+        } else {
+          cgInsAgeHintEl.textContent = "";
+          cgInsAgeHintEl.style.display = "none";
+        }
+      }
       const insCareerVal = cgInsCareerEl ? (cgInsCareerEl.value || "").trim() : "";
       const insAccidentVal = cgInsAccidentEl ? (cgInsAccidentEl.value || "").trim() : "";
+      const insPropVal = cgInsPropEl ? (cgInsPropEl.value || "").trim() : "";
+      const insInjuryVal = cgInsInjuryEl ? (cgInsInjuryEl.value || "").trim() : "";
       const cgTaxParts = [];
       CG_TAX_GROUPS.forEach((g) => {
         const cb = document.getElementById(g.id);
@@ -9470,7 +9548,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "• 추가 안내 희망: 중고차 매매 컨설팅(" + usedConsultText + ") / 보험료 참고 안내(" + insConsultText + ")\n" +
         ((usedConsultOn || usedCarHasAny || usedCarLedgerOn) ? "• 보유 차량 상세: " + usedCarDetail + "\n" : "") +
         (usedCarLedgerOn ? "• 등록원부 확인: 압류·근저당 확인 희망 (주민번호 미수집)\n" : "") +
-        ((insAgeVal || insCareerVal || insAccidentVal) ? "• 보험료 참고 조건: 운전자 연령대 " + (insAgeVal || "미입력") + " · 운전 경력 " + (insCareerVal || "미입력") + " · 최근 3년 사고·위반 이력 " + (insAccidentVal || "미입력") + "\n" : "") +
+        ((insScopeVal || insAgeVal || insCareerVal || insAccidentVal || insPropVal || insInjuryVal) ? "• 보험료 참고 조건: 운전자 범위(" + (insScopeVal || "미입력") + "), 최저 연령(" + (insAgeVal ? insAgeVal + " / 참고 특약: " + insAgeRefShort : "미입력") + "), 운전 경력(" + (insCareerVal || "미입력") + "), 최근 3년 사고·위반(" + (insAccidentVal || "미입력") + "), 대물배상 한도(" + (insPropVal || "미입력") + "), 본인 상해 담보(" + (insInjuryVal || "미입력") + ")\n" : "") +
         "• 세금 감면 참고: " + cgTaxText + "\n" +
         "• 출고·방문/등록 희망 지역: 출고·방문(" + (cgDeliveryVal || "미입력") + ") / 등록(" + (cgRegVal || "미정") + ")\n" +
         "• 용도/주행 조건: " + cgState.usage + (usageParts.length ? " (" + usageParts.join(", ") + ")" : "") + "\n" +
@@ -9674,7 +9752,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
     [cgOldCarEl, cgWeekendFreqEl, cgWeekendDistEl].forEach((el) => el.addEventListener("change", renderCg));
-    [cgUsedConsultEl, cgInsConsultEl, cgUsedCarLedgerEl, cgInsAgeEl, cgInsCareerEl, cgInsAccidentEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
+    [cgUsedConsultEl, cgInsConsultEl, cgUsedCarLedgerEl, cgInsScopeEl, cgInsAgeEl, cgInsCareerEl, cgInsAccidentEl, cgInsPropEl, cgInsInjuryEl].forEach((el) => { if (el) el.addEventListener("change", renderCg); });
     CG_TAX_GROUPS.forEach((g) => { const el = document.getElementById(g.id); if (el) el.addEventListener("change", renderCg); });
     document.querySelectorAll(".cg-tax-chip").forEach((b) => {
       b.addEventListener("click", () => {
