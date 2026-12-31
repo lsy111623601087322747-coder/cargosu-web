@@ -3035,6 +3035,22 @@
     .cg-type-chips-row .cg-type-chip { flex: 0 1 auto; min-height: 40px; padding: 7px 13px; text-align: center; }
     .cg-type-chip:active { transform: scale(0.98); }
     .cg-type-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
+
+    /* ── 카고수 v27: 준비 가능 현금·예산 자동 선택 (100만 원 ~ 3억 원 · 100만 원 단위, 2026-12-31) ── */
+    .cg-budget-pick { margin-top: 6px; }
+    .cg-budget-pick-label { font-size: 11px; font-weight: 700; color: #64748B; margin-bottom: 4px; word-break: keep-all; }
+    .cg-budget-pick .cg-budget-select { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 14px; font-weight: 700; }
+    .cg-budget-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .cg-budget-chip { flex: 0 1 auto; min-height: 40px; padding: 7px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .cg-budget-chip:active { transform: scale(0.98); }
+    .cg-budget-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
+
+    /* ── 카고수 v27: 주행 정보 버튼 선택 (출퇴근 거리 · 주말 여행 빈도 · 주말 여행 거리, 2026-12-31) ── */
+    .cg-select-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .cg-select-chip { flex: 0 1 auto; min-height: 40px; padding: 7px 11px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .cg-select-chip:active { transform: scale(0.98); }
+    .cg-select-chip.active { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
+    .cg-select-hidden { display: none !important; }
     .cg-type-note { margin-top: 7px; padding: 9px 10px; border-radius: 10px; border: 1px solid #BFDBFE; background: #FFFFFF; font-size: 12px; line-height: 1.55; color: #1E40AF; word-break: keep-all; }
     .cg-type-tynote { margin-top: 8px; padding: 10px 12px 10px 13px; border-radius: 10px; border: 1px solid #93C5FD; border-left: 4px solid #2563EB; background: #EFF6FF; font-size: 12.8px; font-weight: 600; line-height: 1.6; color: #1E3A8A; letter-spacing: -0.01em; word-break: keep-all; }
     .cg-type-subchips { margin-top: 8px; }
@@ -4421,6 +4437,10 @@
                 <option value="1000">1,000km 이내</option>
               </select>
             </div>
+            <div class="cg-field" id="cgBizWrap">
+              <label for="cgBizKm">평상시 업무 주행 거리 (선택 · 일 평균 왕복, km)</label>
+              <input id="cgBizKm" type="number" min="0" max="500" step="1" placeholder="예: 60" />
+            </div>
           </div>
           <div class="cg-cal-note" style="margin-top:8px;">
             ※ 입력하신 용도·주행 조건은 <strong>담당자 내부 유지비 계산용 주행 정보</strong>로 활용되며, 개별 상담 회신 시 안내해 드립니다.
@@ -5236,7 +5256,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     ];
     const CG_LICENSES = ["1종 보통", "2종 보통", "1종 대형", "특수면허"];
     const CG_FUNDS = ["전액 현금", "현금 + 일부 할부", "전액 할부", "장기렌트", "리스"];
-    const CG_USAGES = ["평일 출퇴근용", "주말 레저용", "평일 출퇴근 + 주말 레저용"];
+    const CG_USAGES = ["평일 출퇴근용", "주말 레저용", "업무용", "평일 출퇴근 + 주말 레저용"];
 
     // ── 카고수 v3: 고객 유형별 스마트 맞춤 신청서 (2026-12-29) ──
     const CG_TYPE_OPTS = [
@@ -5389,6 +5409,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
     const cgWeekendFreqEl = document.getElementById("cgWeekendFreq");
     const cgWeekendDistWrapEl = document.getElementById("cgWeekendDistWrap");
     const cgWeekendDistEl = document.getElementById("cgWeekendDist");
+    const cgBizWrapEl = document.getElementById("cgBizWrap");
+    const cgBizKmEl = document.getElementById("cgBizKm");
     const cgOutputEl = document.getElementById("cgOutput");
     const cgOutputHintEl = document.getElementById("cgOutputHint");
     const cgCarEl = document.getElementById("cgCar");
@@ -6252,7 +6274,8 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         (usedCarLedgerOn ? "• 등록원부 확인: 압류·근저당 확인 희망 (주민번호 미수집)\n" : "") +
         "• 세금 감면 참고: " + cgTaxText + "\n" +
         "• 탁송/등록 희망 지역: 탁송(" + (cgDeliveryVal || "미입력") + ") / 등록(" + (cgRegVal || "미정") + ")\n" +
-        "• 용도/주행 조건: " + cgState.usage + " (" + usageParts.join(", ") + ")\n" +
+        "• 용도/주행 조건: " + cgState.usage + (usageParts.length ? " (" + usageParts.join(", ") + ")" : "") + "\n" +
+        ((String(cgBizKmEl && cgBizKmEl.value || "").trim() !== "" && Number(cgBizKmEl.value) > 0) ? "• [평상시 업무 주행 거리] 일 평균 " + Math.round(Number(cgBizKmEl.value)) + "km\n" : "") +
         "• 계약·개인정보 필수 동의: " + (allAgreed ? "5항목 모두 확인·동의" : "미체크(회신 전 확인 필요)") + "\n" +
         "• 회신 요청: 입력 조건 검토 후 접수 안내와 발송 일정을 개별 회신 부탁드립니다." +
         formatAttachLine(cgFiles);
@@ -6330,7 +6353,7 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
 
     bindFilePicker(document.getElementById("cgFileInput"), cgFiles, document.getElementById("cgFileList"), renderCg);
 
-    [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
+    [cgCarEl, cgCashAmountEl, cgBudgetEl, cgCommuteKmEl, cgBizKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgTyTrimEl, cgTyOptionEl, cgTyWhenEl, cgTyPrefEl, cgTyBudgetEl, cgTyCashEl, cgTyYearKmEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     [cgUsedCarPlateEl, cgUsedCarMileageEl, cgUsedCarMemoEl].forEach((el) => { if (el) el.addEventListener("input", renderCg); });
     if (cgUsedCarAccidentEl) cgUsedCarAccidentEl.addEventListener("change", renderCg);
@@ -6392,6 +6415,216 @@ const CG_BODY_TYPES = ["경차", "승용차(9인승 이하)", "승합차", "화�
         copyTextWithFeedback(target.textContent, btn, "문구 복사하기", target);
       });
     });
+
+    // ── 카고수 v27: 준비 가능 현금·예산 100만 원 ~ 3억 원 자동 선택 (100만 원 단위, 2026-12-31) ──
+    const CG_BUDGET_MIN_MAN = 100;
+    const CG_BUDGET_MAX_MAN = 30000;
+    const CG_BUDGET_STEP_MAN = 100;
+    const CG_BUDGET_QUICK_MAN = [1000, 2000, 3000, 5000, 10000, 20000, 30000];
+    function cgBudgetLabel(man) {
+      if (man < 10000) return man.toLocaleString("ko-KR") + "만 원";
+      const eok = Math.floor(man / 10000);
+      const rest = man % 10000;
+      return rest === 0 ? eok + "억 원" : eok + "억 " + rest.toLocaleString("ko-KR") + "만 원";
+    }
+    function cgBudgetQuickLabel(man) {
+      return man < 10000 ? man.toLocaleString("ko-KR") + "만" : (man / 10000) + "억";
+    }
+    function cgInitBudgetPicker(inputEl, key, fieldName) {
+      if (!inputEl || inputEl.getAttribute("data-budget-pick") === "1") return null;
+      inputEl.setAttribute("data-budget-pick", "1");
+      const wrap = document.createElement("div");
+      wrap.className = "cg-budget-pick";
+      wrap.id = key + "Pick";
+      const cap = document.createElement("div");
+      cap.className = "cg-budget-pick-label";
+      cap.textContent = "100만 원 ~ 3억 원 · 100만 원 단위 자동 선택";
+      const sel = document.createElement("select");
+      sel.className = "cg-budget-select";
+      sel.id = key + "Select";
+      sel.setAttribute("aria-label", fieldName + " 자동 선택 (100만 원 ~ 3억 원, 100만 원 단위)");
+      const oNone = document.createElement("option");
+      oNone.value = "";
+      oNone.textContent = "선택 안 함";
+      sel.appendChild(oNone);
+      for (let man = CG_BUDGET_MIN_MAN; man <= CG_BUDGET_MAX_MAN; man += CG_BUDGET_STEP_MAN) {
+        const o = document.createElement("option");
+        o.value = String(man);
+        o.textContent = cgBudgetLabel(man);
+        sel.appendChild(o);
+      }
+      const quick = document.createElement("div");
+      quick.className = "cg-budget-quick";
+      quick.setAttribute("role", "group");
+      quick.setAttribute("aria-label", fieldName + " 빠른 금액 선택");
+      const chips = [];
+      const setActive = (manStr) => chips.forEach((b) => {
+        const on = !!manStr && b.getAttribute("data-man") === manStr;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      CG_BUDGET_QUICK_MAN.forEach((man) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cg-budget-chip";
+        b.setAttribute("data-man", String(man));
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = cgBudgetQuickLabel(man);
+        b.addEventListener("click", () => {
+          sel.value = String(man);
+          applyMan(man);
+        });
+        quick.appendChild(b);
+        chips.push(b);
+      });
+      wrap.appendChild(cap);
+      wrap.appendChild(sel);
+      wrap.appendChild(quick);
+      inputEl.insertAdjacentElement("afterend", wrap);
+
+      function budgetSuffix(v) {
+        const parts = String(v || "").split("/");
+        return parts.length > 1 ? " / " + parts.slice(1).join("/").trim() : "";
+      }
+      function syncFromValue() {
+        const v = String(inputEl.value || "").trim();
+        const head = v.split("/")[0].trim();
+        let found = "";
+        if (head) {
+          for (let man = CG_BUDGET_MIN_MAN; man <= CG_BUDGET_MAX_MAN; man += CG_BUDGET_STEP_MAN) {
+            if (cgBudgetLabel(man) === head) { found = String(man); break; }
+          }
+        }
+        sel.value = found;
+        setActive(found);
+      }
+      function applyMan(man) {
+        inputEl.value = cgBudgetLabel(man) + budgetSuffix(inputEl.value);
+        sel.value = String(man);
+        setActive(String(man));
+        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      sel.addEventListener("change", () => {
+        if (sel.value === "") {
+          inputEl.value = "";
+          setActive("");
+          inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+          return;
+        }
+        applyMan(Number(sel.value));
+      });
+      inputEl.addEventListener("input", syncFromValue);
+      syncFromValue();
+      return sel;
+    }
+    // 준비 가능 현금 금액 · 총 구매자금 예산 · (예산 유형) 총 예산/초기 가용 현금
+    cgInitBudgetPicker(cgCashAmountEl, "cgCashAmount", "준비 가능 현금 금액");
+    cgInitBudgetPicker(cgBudgetEl, "cgBudget", "총 구매자금 예산");
+    cgInitBudgetPicker(cgTyBudgetEl, "cgTyBudget", "총 예산");
+    cgInitBudgetPicker(cgTyCashEl, "cgTyCash", "초기 가용 현금");
+
+    // ── 카고수 v27: 주행 정보 버튼 선택 (출퇴근 거리 · 주말 여행 빈도 · 주말 여행 거리, 2026-12-31) ──
+    function cgInitSelectChips(selectEl, key, labelText) {
+      if (!selectEl || selectEl.getAttribute("data-select-chips") === "1") return null;
+      selectEl.setAttribute("data-select-chips", "1");
+      const wrap = document.createElement("div");
+      wrap.className = "cg-select-chips";
+      wrap.id = key + "Chips";
+      wrap.setAttribute("role", "radiogroup");
+      wrap.setAttribute("aria-label", labelText);
+      const chips = [];
+      const sync = () => chips.forEach((b) => {
+        const on = b.getAttribute("data-value") === selectEl.value;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      Array.from(selectEl.options).forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cg-select-chip";
+        b.setAttribute("data-value", o.value);
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", "false");
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = o.textContent.trim();
+        b.addEventListener("click", () => {
+          if (selectEl.value !== o.value) {
+            selectEl.value = o.value;
+            selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          sync();
+        });
+        wrap.appendChild(b);
+        chips.push(b);
+      });
+      selectEl.insertAdjacentElement("afterend", wrap);
+      selectEl.classList.add("cg-select-hidden");
+      selectEl.setAttribute("tabindex", "-1");
+      selectEl.setAttribute("aria-hidden", "true");
+      selectEl.addEventListener("change", sync);
+      sync();
+      return wrap;
+    }
+    function cgInitKmChips(inputEl, key, labelText, presets) {
+      if (!inputEl || inputEl.getAttribute("data-km-chips") === "1") return null;
+      inputEl.setAttribute("data-km-chips", "1");
+      const items = presets.map((n) => (typeof n === "object" && n !== null) ? { label: String(n.label), value: String(n.value) } : { label: n + "km", value: String(n) });
+      const wrap = document.createElement("div");
+      wrap.className = "cg-select-chips";
+      wrap.id = key + "Chips";
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", labelText + " 빠른 선택");
+      const chips = [];
+      items.forEach((it) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cg-select-chip";
+        b.setAttribute("data-value", it.value);
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = it.label;
+        b.addEventListener("click", () => {
+          inputEl.value = it.value;
+          inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+          sync();
+        });
+        wrap.appendChild(b);
+        chips.push(b);
+      });
+      const custom = document.createElement("button");
+      custom.type = "button";
+      custom.className = "cg-select-chip";
+      custom.setAttribute("data-value", "custom");
+      custom.setAttribute("aria-pressed", "false");
+      custom.textContent = "직접입력";
+      custom.addEventListener("click", () => {
+        inputEl.focus();
+        try { inputEl.select(); } catch (e) {}
+        sync();
+      });
+      wrap.appendChild(custom);
+      chips.push(custom);
+      const sync = () => {
+        const v = String(inputEl.value || "").trim();
+        const matched = items.some((it) => it.value === v);
+        chips.forEach((b) => {
+          const on = b === custom ? (!!v && !matched) : b.getAttribute("data-value") === v;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      };
+      inputEl.insertAdjacentElement("afterend", wrap);
+      inputEl.addEventListener("input", sync);
+      sync();
+      return wrap;
+    }
+    cgInitKmChips(cgCommuteKmEl, "cgCommuteKm", "평일 출퇴근 왕복 거리", [10, 20, 30, 40, 50, 70, 100]);
+    cgInitKmChips(cgBizKmEl, "cgBizKm", "평상시 업무 주행 거리", [
+      { label: "없음", value: "" }, { label: "20km", value: 20 }, { label: "40km", value: 40 }, { label: "60km", value: 60 },
+      { label: "100km", value: 100 }, { label: "150km", value: 150 }, { label: "200km+", value: 200 }
+    ]);
+    cgInitSelectChips(cgWeekendFreqEl, "cgWeekendFreq", "주말 여행 빈도 (월 기준)");
+    cgInitSelectChips(cgWeekendDistEl, "cgWeekendDist", "주말 여행 1회 평균 왕복 거리 (10~1,000km)");
 
     initCgSub();
     renderCg();
