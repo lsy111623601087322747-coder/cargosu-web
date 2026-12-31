@@ -3416,6 +3416,10 @@
     /* ── 카고수 2026-12-31: ⑥신청·계약·결제 — 메뉴 폭 맞춤 · 계약 흐름 안내 · 계산기 추가 시간 그리드 ── */
     .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 10.2px; letter-spacing: -0.055em; }
     @media (max-width: 360px) { .cg-nav-btn.cg-nav-btn-apply .m-ko { font-size: 9.2px; letter-spacing: -0.06em; } }
+    /* 2026-12-31: ②자주 묻는 질문(한글 전환) — 390px 4열 그리드에서 한 줄에 깔끔히 들어가게 폭 맞춤 */
+    .cg-nav-btn.cg-nav-btn-faq .m-ko { font-size: 11px; letter-spacing: -0.05em; }
+    @media (min-width: 760px) { .cg-nav-btn.cg-nav-btn-faq .m-ko { font-size: 11.5px; letter-spacing: -0.03em; } }
+    @media (max-width: 360px) { .cg-nav-btn.cg-nav-btn-faq .m-ko { font-size: 9.6px; letter-spacing: -0.06em; } }
     .cg-contract-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid #BFDBFE; background: #EFF6FF; font-size: 12px; font-weight: 600; line-height: 1.55; color: #1E3A8A; word-break: keep-all; }
     .cg-contract-note strong { color: #1D4ED8; font-weight: 800; }
     .cg-contract-desc { font-size: 13px; line-height: 1.6; color: #334155; word-break: keep-all; }
@@ -3427,7 +3431,7 @@
     .cg-hours-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .cg-hours-opts .cg-chip { min-width: 0; padding: 7px 3px; text-align: center; font-size: 12px; white-space: nowrap; }
     .cg-hours-opts .cg-chip small { font-size: 10.5px; margin-top: 1px; }
-    /* ── 2026-12-31 카고수 ②FAQ · ③뭘 해주나 가독성 대개편 (색상 박스·항목 구분) ── */
+    /* ── 2026-12-31 카고수 ②자주 묻는 질문 · ③뭘 해주나 가독성 대개편 (색상 박스·항목 구분) ── */
     .cg-faq-a .faq-lead,
     .cg-faq-a .faq-text { font-size: 13px; line-height: 1.65; color: #334155; margin: 0 0 6px; word-break: keep-all; }
     .cg-faq-a .faq-lead:last-child, .cg-faq-a .faq-text:last-child { margin-bottom: 0; }
@@ -3505,7 +3509,7 @@
       </div>
       <nav class="cg-nav" aria-label="카고수 메뉴 (8단 순서)">
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuIntro"><span class="m-ko">①소개</span></a>
-        <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuFaq"><span class="m-ko">②FAQ</span></a>
+        <a class="menu-btn menu-btn-1 cg-nav-btn cg-nav-btn-faq" href="#cargosuFaq"><span class="m-ko">②자주 묻는 질문</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuService"><span class="m-ko">③뭘 해주나</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuAccompany"><span class="m-ko">④동행</span></a>
         <a class="menu-btn menu-btn-1 cg-nav-btn" href="#cargosuPricing"><span class="m-ko">⑤가격</span></a>
