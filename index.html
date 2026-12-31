@@ -4177,6 +4177,347 @@
       .cg-price-table { font-size: 14px; }
     }
 
+    /* ══════════════════════════════════════════════════════════════════════
+       카고수 v34 (2026-12-31) — ②~⑧ 중첩 박스 평탄화 + 시니어 친화 큰 글씨
+       · ①소개 「계약 전 체크 포인트」 패턴(큰 박스 1개 + 얇은 구분선)을 전 메뉴로
+       · 소제목 16~18px/800/#0F172A · 본문 15px lh 1.65 #1E293B · 주석 13px #334155
+       · 번호 원은 진한 배경 + 순백색 800
+       ══════════════════════════════════════════════════════════════════════ */
+
+    /* ── 공통: 섹션 머리말 ─────────────────────────────────────────── */
+    .cg-sec-head h2 { color: #0F172A; font-weight: 800; }
+    .cg-sec-head p { font-size: 15px; line-height: 1.65; color: #334155; }
+    .cg-sub-head p { font-size: 14.5px; line-height: 1.65; color: #334155; }
+
+    /* ── ① 소개: 체크포인트 기준 글씨 크기 끌어올림 ──────────────── */
+    .cg-ins-tag { font-size: 12.5px; padding: 4px 11px; }
+    .cg-profile-verified { font-size: 12.5px; }
+    .cg-profile-badges li { font-size: 12.5px; }
+    .cg-profile-badges li strong { font-size: 12.5px; }
+    .cert-badge, .cert-meta { font-size: 12.5px; }
+    .cg-ins-lead { font-size: 14.5px; line-height: 1.65; color: #334155; }
+    .cg-ins-title { font-size: 18.5px; line-height: 1.4; color: #0F172A; }
+    .cg-ins-sub { font-size: 15px; line-height: 1.62; color: #334155; }
+    .cg-ins-hook + .cg-ins-hook { border-top: 1px dashed #BFDBFE; }
+    .cg-ins-close { font-size: 15.5px; line-height: 1.55; color: #1E3A8A; }
+    .cg-ins-legal { font-size: 13px; line-height: 1.6; color: #334155; }
+    .cg-why-quote p { font-size: 15px; line-height: 1.6; }
+    .cg-why-quote-label { font-size: 12.5px; }
+    .cg-why-lead { font-size: 15px; line-height: 1.7; color: #334155; }
+    .cg-why-points strong { font-size: 13.5px; line-height: 1.35; }
+    .cg-why-desc { font-size: 12.5px; line-height: 1.45; color: #334155; }
+    .cg-why-no { width: 24px; height: 24px; background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; font-size: 12.5px; }
+    .cg-compare-col li { font-size: 14px; line-height: 1.55; }
+    .cg-compare-title { font-size: 14px; }
+    .cg-why-lead strong { color: #0F172A; }
+
+    /* ── ② 자주 묻는 질문: 바깥 .cg-faq 박스 1개만, 항목은 구분선 ── */
+    .cg-faq { padding: 16px 15px 6px; border-radius: 16px; border: 1.5px solid #BFDBFE; background: #FFFFFF; box-shadow: var(--cg-shadow); }
+    .cg-faq-head { margin-bottom: 6px; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0; }
+    .cg-faq-title { font-size: 18.5px; color: #1D4ED8; font-weight: 800; }
+    .cg-faq-sub { font-size: 13px; color: #475569; }
+    .cg-faq-item { border: 0; border-radius: 0; background: transparent; margin-top: 0; border-top: 1px solid #E2E8F0; }
+    .cg-faq-item:first-of-type { border-top: 0; }
+    .cg-faq-item[open] { background: transparent; }
+    .cg-faq-item > summary { padding: 15px 4px; font-size: 16.5px; font-weight: 800; line-height: 1.5; color: #0F172A; }
+    .cg-faq-item > summary:active { background: #EFF6FF; border-radius: 8px; }
+    .cg-faq-item[open] > summary { color: #1D4ED8; }
+    .cg-faq-q { font-size: 16.5px; }
+    .cg-faq-a { margin: 0 4px; padding: 12px 0 18px; border-top: 1px dashed #E2E8F0; font-size: 15px; line-height: 1.72; }
+    .cg-faq-a .faq-lead, .cg-faq-a .faq-text { font-size: 15px; line-height: 1.72; color: #1E293B; margin-bottom: 8px; }
+    .cg-faq-a .faq-points { gap: 7px; margin-top: 4px; }
+    .cg-faq-a .faq-points li { font-size: 14.5px; line-height: 1.66; color: #1E293B; padding-left: 15px; }
+    .cg-faq-a .faq-points li::before { top: 10px; width: 6px; height: 6px; }
+    /* 내부 구성 항목(.faq-part): 박스 대신 왼쪽 포인트 바 + 구분선 */
+    .faq-parts { gap: 0; margin: 10px 0 6px; }
+    .faq-part { border: 0; border-left: 3px solid #2563EB; border-radius: 0; background: transparent; padding: 8px 0 8px 11px; }
+    .faq-part + .faq-part { border-top: 1px dashed #DBEAFE; }
+    .faq-part .fp-badge { width: 27px; height: 27px; font-size: 14px; font-weight: 800; color: #FFFFFF; }
+    .faq-part .fp-title { font-size: 15.5px; font-weight: 800; color: #0F172A; line-height: 1.45; }
+    .faq-part .fp-sub { font-size: 13.5px; line-height: 1.6; color: #334155; }
+    /* 강조 안내(.faq-box): 테두리 없이 옅은 배경만 */
+    .faq-box { border: 0; border-radius: 10px; padding: 11px 13px; font-size: 14.5px; line-height: 1.66; }
+    .faq-box .fb-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    /* 2칸 정보 타일(.ff): 테두리 대신 상단 포인트 바 */
+    .faq-facts { gap: 10px; margin: 10px 0 4px; }
+    .faq-facts .ff { border: 0; border-top: 3px solid #2563EB; border-radius: 0; background: transparent; padding: 8px 2px 4px; }
+    .faq-facts .ff span { font-size: 13px; font-weight: 800; color: #1D4ED8; }
+    .faq-facts .ff strong { font-size: 15.5px; font-weight: 800; color: #0F172A; }
+    .faq-facts .ff small { font-size: 13px; color: #334155; }
+
+    /* ── ③ 풀 리포트: 여정 박스 1개 + 단계·항목은 구분선으로 평탄화 ── */
+    .cg-journey { padding: 16px 14px 14px; border-radius: 16px; border: 1.5px solid #BFDBFE; background: #FFFFFF; box-shadow: var(--cg-shadow); }
+    .cg-journey-badge { font-size: 12.5px; padding: 4px 12px; color: #FFFFFF; font-weight: 800; }
+    .cg-journey-tag { font-size: 12.5px; padding: 3px 10px; }
+    .cg-journey-head strong { font-size: 17.5px; font-weight: 800; color: #0F172A; line-height: 1.42; }
+    .cg-stage { border: 0; border-top: 1px solid #E2E8F0; border-radius: 0; background: transparent; padding: 12px 0 4px; margin-top: 0; }
+    .cg-stage-head { border-left: 4px solid var(--stg); padding-left: 9px; margin-bottom: 6px; gap: 7px; }
+    .cg-stage-no { width: 27px; height: 27px; font-size: 14px; font-weight: 800; color: #FFFFFF; box-shadow: none; }
+    .cg-stage-head h4 { font-size: 16.5px; font-weight: 800; color: var(--stg-tx); }
+    .cg-stage-count { font-size: 12.5px; font-weight: 800; color: var(--stg-tx); background: transparent; border: 0; padding: 0 2px; }
+    .cg-stage .offer-list { gap: 0; }
+    .cg-stage .offer-list > li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; border: 0; border-radius: 0; background: transparent; padding: 9px 0; border-bottom: 1px dashed #E2E8F0; font-size: 15px; line-height: 1.5; }
+    .cg-stage .offer-list > li:last-child { border-bottom: 0; }
+    .cg-stage .offer-list .rnum { width: 25px; height: 25px; font-size: 13px; font-weight: 800; border: 0; background: var(--stg-bg); color: var(--stg-tx); }
+    .cg-stage .offer-list strong { font-size: 15.5px; font-weight: 800; color: #0F172A; }
+    .cg-stage .offer-list .rsub { font-size: 13.5px; line-height: 1.55; color: #334155; margin-top: 2px; }
+    .cg-stage .offer-list .rsub em { color: #475569; }
+    .offer-list .tri-must, .offer-list .tri-opt, .offer-list .tri-skip { font-size: 13px; }
+    .cg-journey-note { border: 0; background: #F1F5F9; font-size: 13.5px; color: #334155; }
+    .cg-svc-more { padding: 15px 14px; border-radius: 16px; border: 1.5px solid #BFDBFE; background: #FFFFFF; box-shadow: var(--cg-shadow); }
+    .cg-svc-more-badge { font-size: 12.5px; padding: 4px 11px; }
+    .cg-svc-more .faq-box { margin-top: 8px; }
+    .sample-box .sample-lead { font-size: 14.5px; line-height: 1.68; }
+    .sample-box .sample-caution { font-size: 13px; line-height: 1.6; color: #334155; }
+    .sample-title { font-size: 17px; }
+    .sample-badge { font-size: 12.5px; padding: 4px 10px; }
+    .sample-guide { border: 0; background: #F1F5F9; }
+    .sp-pdf-txt strong { font-size: 15px; }
+    .sp-pdf-txt small { font-size: 13px; color: #334155; }
+
+    /* ── ④ 동행: 서비스 카드 안 svc-list 평탄화 ──────────────────── */
+    .cg-svc-card { padding: 16px 14px; border-radius: 16px; }
+    .cg-svc-card .svc-tag { font-size: 12.5px; padding: 4px 11px; }
+    .cg-svc-card h3 { font-size: 19.5px; font-weight: 800; color: #0F172A; }
+    .cg-svc-card .svc-price { font-size: 15px; }
+    .cg-svc-card .svc-price strong { font-size: 22px; }
+    .cg-svc-card .svc-price small { font-size: 13px; color: #334155; }
+    .cg-svc-card > p { font-size: 15px; line-height: 1.7; color: #1E293B; }
+    .cg-svc-card .svc-list { gap: 0; margin-bottom: 8px; }
+    .cg-svc-card .svc-list li { border: 0; border-radius: 0; background: transparent; padding: 9px 0 9px 24px; border-bottom: 1px dashed #E2E8F0; font-size: 14.5px; line-height: 1.6; color: #1E293B; }
+    .cg-svc-card .svc-list li:last-child { border-bottom: 0; }
+    .cg-svc-card .svc-list li strong { font-size: 15.5px; font-weight: 800; color: #0F172A; }
+    .cg-svc-card .svc-list li::before { top: 10px; left: 3px; font-size: 13px; color: #1D4ED8; }
+    .cg-svc-card .svc-time { font-size: 13px; color: #1D4ED8; }
+    .cg-acc-price { border: 0; background: #F8FAFC; box-shadow: none; padding: 12px 12px 13px; border-radius: 12px; }
+    .cg-acc-price span { font-size: 13px; color: #475569; }
+    .cg-acc-price strong { font-size: 18px; }
+    .cg-acc-price small { font-size: 13px; color: #334155; }
+    .cg-acc-legal { border: 1.5px solid #BFDBFE; background: #FFFFFF; padding: 14px 13px; border-radius: 14px; }
+    .cg-acc-legal > strong { font-size: 15.5px; }
+    .cg-acc-legal p { font-size: 14.5px; line-height: 1.68; color: #1E293B; }
+
+    /* ── ⑤ 가격: 요금표 글씨 확대·행 정리 ────────────────────────── */
+    .cg-course-tile { padding: 13px 13px 14px; }
+    .cg-course-tile .ct-step { font-size: 13.5px; }
+    .cg-course-tile strong { font-size: 22px; color: #0F172A; }
+    .cg-course-tile .ct-zero, .cg-course-tile .ct-weekend, .cg-course-tile .ct-delivery { font-size: 13px; }
+    .cg-course-tile small { font-size: 13.5px; line-height: 1.55; color: #334155; }
+    .cg-course-note { font-size: 13.5px; color: #334155; }
+    .cg-price-card { padding: 16px 14px 15px; border-radius: 16px; border: 1.5px solid #BFDBFE; }
+    .cg-price-title { font-size: 19px; font-weight: 800; color: #0F172A; }
+    .cg-price-badge { font-size: 13px; padding: 4px 11px; }
+    .cg-price-table { font-size: 15px; }
+    .cg-price-table th, .cg-price-table td { padding: 11px 4px; }
+    .cg-price-table thead th { font-size: 13.5px; color: #475569; font-weight: 700; }
+    .cg-price-table td small { font-size: 13px; line-height: 1.5; color: #334155; }
+    .cg-price-table tbody td.amt { font-weight: 800; }
+    .cg-lp .cg-lp-orig, .cg-lp .cg-lp-arrow { font-size: 13px; color: #475569; }
+    .cg-lp .cg-lp-deal { font-size: 15.5px; }
+    .cg-lp-note, .cg-price-launch-note { font-size: 13px; color: #334155; }
+    .cg-price-table td.cg-lp-amt .cg-lp-orig, .cg-price-table td.cg-lp-amt .cg-lp-arrow { font-size: 13px; color: #475569; }
+    .cg-price-table td.cg-lp-amt strong { font-size: 15.5px; }
+    .cg-quickpay { padding: 16px 14px; border-radius: 16px; border: 1.5px solid #BFDBFE; }
+    .cg-quickpay-badge { font-size: 12.5px; padding: 4px 11px; }
+    .cg-quickpay-head strong { font-size: 17px; line-height: 1.45; color: #0F172A; }
+    .cg-bigbtn { font-size: 17px; }
+    .cg-next-btn { min-height: 52px; font-size: 16px; font-weight: 800; }
+
+    /* ── ⑥ 신청·계약·결제: cg-wrap 큰 상자 해체 → 단계별 1겹만 ───── */
+    .cg-wrap { border: 0; background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
+    .cg-contract-note { border: 0; background: #EFF6FF; font-size: 14.5px; line-height: 1.66; padding: 13px 14px; border-radius: 12px; }
+    .cg-ticket { margin: 22px 0 10px; padding: 10px 12px; border-radius: 12px; }
+    .cg-ticket strong { font-size: 16px; font-weight: 800; }
+    .cg-ticket span.t-sub { font-size: 13px; color: #DBEAFE; font-weight: 600; }
+    .cg-ticket-no { width: 26px; height: 26px; font-size: 14px; }
+    .cg-label { font-size: 15px; }
+    .cg-block { margin-bottom: 14px; }
+    .cg-block.cg-course-block { border: 0; background: transparent; padding: 0; box-shadow: none; }
+    /* 1) 고객 유형 카드 → 평탄화 */
+    .cg-type-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; margin: 0 0 14px; }
+    .cg-type-title { font-size: 18.5px; font-weight: 800; color: #0F172A; }
+    .cg-type-title em { font-size: 12.5px; padding: 3px 10px; }
+    .cg-type-sub { font-size: 14.5px; line-height: 1.62; color: #334155; }
+    .cg-type-step { padding-top: 14px; margin-top: 14px; border-top: 1px solid #E2E8F0; }
+    .cg-type-q { font-size: 16.5px; font-weight: 800; color: #0F172A; gap: 8px; margin-bottom: 9px; }
+    .cg-type-no { width: 25px; height: 25px; font-size: 13.5px; font-weight: 800; color: #FFFFFF; }
+    .cg-type-chip { min-height: 48px; padding: 10px 13px; font-size: 15px; font-weight: 700; border-radius: 11px; }
+    .cg-type-chips-row .cg-type-chip { min-height: 44px; padding: 8px 14px; }
+    .cg-type-tynote { border: 0; border-left: 4px solid #2563EB; background: #EFF6FF; font-size: 14.5px; line-height: 1.66; padding: 11px 12px 11px 13px; border-radius: 8px; }
+    .cg-type-note { border: 0; background: #F1F5F9; font-size: 14px; line-height: 1.62; color: #1E3A8A; padding: 10px 12px; }
+    .cg-type-mini-label { font-size: 13.5px; color: #334155; }
+    .cg-type-mini-label small { font-size: 13px; color: #475569; }
+    .cg-type-qbox { border: 0; border-radius: 0; background: transparent; padding: 0; }
+    .cg-type-qbox-title { font-size: 15px; }
+    .cg-type-qbox .cg-field label { font-size: 13.5px; color: #334155; }
+    .cg-type-qbox .cg-field label small { font-size: 13px; color: #475569; }
+    .cg-type-give { border: 0; background: #EFF6FF; border-radius: 12px; padding: 12px 13px; }
+    .cg-type-give-title { font-size: 15px; }
+    .cg-type-give-sum { font-size: 13.5px; line-height: 1.58; }
+    .cg-type-give-list li { font-size: 14px; line-height: 1.6; }
+    .cg-crit-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; margin: 0 0 4px; }
+    .cg-crit-label { font-size: 16px; font-weight: 800; color: #0F172A; }
+    .cg-crit-label span { font-size: 13.5px; }
+    .cg-crit-badge { font-size: 13px; padding: 4px 10px; }
+    .cg-crit-chip { min-height: 48px; font-size: 15px; border-radius: 12px; }
+    .cg-field label, .cg-addr label, .cg-meet-field label, .inq-field label { font-size: 13.5px; color: #334155; }
+    .inq-field input, .inq-field textarea, .inq-field select { font-size: 16px; min-height: 48px; }
+    .cq-quick-detail, .cg-quick-detail { font-size: 13.5px; line-height: 1.55; color: #334155; }
+    .cg-est-sendline { font-size: 13.5px; line-height: 1.55; }
+    .cg-field input, .cg-field select, .cg-field textarea,
+    .cg-sub .cg-field input, .cg-sub .cg-field select { font-size: 16px; min-height: 48px; }
+    .cg-chip { font-size: 14.5px; }
+    .cg-chip small { font-size: 13px; color: #475569; }
+    .cg-select-chip { font-size: 14.5px; min-height: 44px; padding: 9px 13px; }
+    .cg-when-chip { font-size: 15px; min-height: 48px; }
+    .cg-budget-chip { font-size: 15px; min-height: 46px; }
+    .cg-when-label, .cg-budget-pick-label { font-size: 14px; color: #334155; }
+    .cg-when-note { font-size: 13px; color: #334155; }
+    .cg-sub { gap: 0; }
+    .cg-sub-card { border: 0; border-top: 1px dashed #BFDBFE; border-radius: 0; background: transparent; box-shadow: none; padding: 12px 0 6px; }
+    .cg-sub-card:first-child { border-top: 0; padding-top: 4px; }
+    .cg-sub-head { font-size: 15.5px; font-weight: 800; gap: 7px; margin-bottom: 9px; }
+    .cg-sub-head small { font-size: 13px; color: #475569; }
+    .cg-sub-no { width: 25px; height: 25px; background: #1D4ED8; color: #FFFFFF; font-size: 13px; font-weight: 800; }
+    .cg-sub-label { font-size: 13.5px; color: #334155; margin: 10px 0 6px; }
+    .cg-sub-label small { font-size: 13px; color: #475569; }
+    .cg-sub-chips .cg-type-chip { font-size: 14.5px; min-height: 44px; padding: 8px 13px; }
+    .cg-sub-note { font-size: 13px; line-height: 1.58; color: #334155; }
+    .cg-sub-inline .cg-type-chip { font-size: 14.5px; min-height: 46px; }
+    .cg-sub-check { font-size: 14.5px; line-height: 1.55; color: #1E293B; }
+    .cg-sub-sub { border: 0; background: #EFF6FF; border-radius: 10px; padding: 10px 11px; }
+    .cg-sub-more { border: 0; background: transparent; border-radius: 0; padding: 8px 0 0; }
+    .cg-sub-more summary { font-size: 14px; color: #334155; }
+    /* 접기(.cg-fold) 평탄화 */
+    .cg-fold { border: 0; border-top: 1px dashed #BFDBFE; border-radius: 0; background: transparent; margin-top: 12px; }
+    .cg-fold.has-selection { border-color: #BFDBFE; }
+    .cg-fold > summary.cg-fold-head { background: transparent; padding: 13px 34px 13px 2px; min-height: 48px; }
+    .cg-fold > summary.cg-fold-head:active { background: #F1F5F9; border-radius: 8px; }
+    .cg-fold-title { font-size: 15.5px; font-weight: 800; color: #1D4ED8; }
+    .cg-fold-badge { font-size: 13px; border: 0; background: #EFF6FF; color: #1D4ED8; padding: 3px 9px; }
+    .cg-fold-count { font-size: 13px; }
+    .cg-fold-body { padding: 2px 2px 14px; border-top: 0; }
+    .cg-tax { border: 0; background: transparent; border-radius: 0; padding: 4px 0 0; margin-top: 4px; }
+    .cg-tax-title { font-size: 15px; }
+    .cg-tax-note, .cg-tax-hint { font-size: 13px; color: #334155; }
+    .cg-tax-opts .cg-chip { font-size: 13.5px; }
+    .cg-receipt { border: 0; background: transparent; border-radius: 0; padding: 0; margin-top: 6px; }
+    .cg-receipt-title { font-size: 15px; }
+    .cg-receipt-default { border: 0; border-radius: 10px; font-size: 14px; padding: 10px 12px; }
+    .cg-receipt-default strong { color: #166534; }
+    .cg-receipt-default small { font-size: 13px; color: #334155; }
+    .cg-receipt-paper { border: 0; border-radius: 10px; background: #F1F5F9; font-size: 14.5px; padding: 11px 12px; }
+    .cg-receipt-paper.checked { background: #EFF6FF; border: 0; }
+    .cg-receipt-paper .cg-receipt-sub { font-size: 13px; color: #334155; }
+    .attach-box { border: 0; background: #F8FAFC; border-radius: 12px; padding: 12px 13px; }
+    .attach-title { font-size: 14px; }
+    .attach-note { font-size: 13px; color: #334155; }
+    .attach-item { font-size: 13px; }
+    .attach-size { font-size: 12.5px; }
+    .cg-cal-note, .cg-hint { font-size: 13.5px; line-height: 1.6; color: #334155; }
+    .cg-wrap .cg-cal-note { border: 0; background: #F1F5F9; border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+    /* 2) 서비스 선택·계산기·예상 금액 평탄화 */
+    .cg-quick-calc { border: 0; background: #F8FAFC; border-radius: 12px; padding: 13px 13px 12px; box-shadow: none; }
+    .cg-quick-head span { font-size: 15px; }
+    .cg-plan-chip { padding: 13px 46px 13px 14px; border-radius: 13px; }
+    .cg-plan-chip strong { font-size: 15.5px; line-height: 1.42; }
+    .cg-plan-chip em { font-size: 20px; }
+    .cg-plan-chip small { font-size: 13.5px; line-height: 1.5; color: #334155; }
+    .cg-plan-chip em.cg-lp-price .cg-lp-orig, .cg-plan-chip em.cg-lp-price .cg-lp-arrow { font-size: 13px; color: #475569; }
+    .cg-plan-chip em.cg-lp-price .cg-lp-deal { font-size: 20px; }
+    .cg-plan-chip small.cg-lp-note { font-size: 13px; color: #334155; }
+    .cg-plan-lock-note { font-size: 13.5px; line-height: 1.6; color: #334155; }
+    .cg-est { border: 0; background: #F0F7FF; border-radius: 14px; padding: 15px 14px 14px; box-shadow: none; }
+    .cg-est-label { font-size: 14px; }
+    .cg-est-tag { font-size: 13px; color: #334155; }
+    .cg-est-amount { font-size: 27px; }
+    .cg-est-amount small { font-size: 14px; color: #334155; }
+    .cg-est-detail { font-size: 14px; line-height: 1.6; color: #334155; }
+    .cg-est-split { border: 0; background: rgba(37,99,235,0.10); font-size: 14px; }
+    .cg-est-assure { font-size: 13.5px; border-top: 1px dashed #BFDBFE; }
+    .cg-est-paper-note { border: 0; background: rgba(37,99,235,0.08); font-size: 13px; }
+    .cg-est-account { border: 0; border-radius: 12px; }
+    .cg-est-acct-head { font-size: 14.5px; }
+    .cg-est-acct-info span { font-size: 13px; }
+    .cg-est-acct-note { font-size: 13px; }
+    .cg-est-acct-payamt { font-size: 14px; }
+    .cg-est-acct-payamt span { font-size: 13px; }
+    /* 3) 접수·결제 */
+    .cg-submit-box { border: 0; background: #EFF6FF; border-radius: 16px; padding: 15px 14px 14px; box-shadow: none; }
+    .cg-submit-title { font-size: 15.5px; }
+    .cg-submit-note { font-size: 13px; color: #334155; }
+    .cg-submit-msg { font-size: 14px; }
+    .cg-pay-summary { border: 0; background: #EFF6FF; border-radius: 14px; padding: 14px 14px 13px; box-shadow: none; }
+    .cg-paysum-title { font-size: 16px; }
+    .cg-paysum-tag { font-size: 13px; color: #334155; }
+    .cg-paysum-list { gap: 0; }
+    .cg-paysum-list li { border: 0; border-radius: 0; background: transparent; border-bottom: 1px dashed #BFDBFE; padding: 7px 0; font-size: 15px; }
+    .cg-paysum-list li:last-child { border-bottom: 0; }
+    .cg-paysum-list li strong { font-size: 15px; }
+    .cg-paysum-total .pt-label { font-size: 14px; }
+    .cg-paysum-total .pt-vat { font-size: 12.5px; }
+    .cg-paysum-bank { font-size: 14.5px; }
+    .cg-paysum-bank small { font-size: 13px; }
+    .cg-paysum-note { border: 0; font-size: 14px; }
+    .cg-paysum-paylink { min-height: 52px; font-size: 16px; }
+    .cg-pay-select { border: 0; border-radius: 0; background: transparent; padding: 0; }
+    .cg-est-account.cg-pay-bank { border-radius: 12px; }
+    .cg-pay-select .cg-pay-btn-card { border-radius: 13px; }
+    .cg-submit-btn { min-height: 58px; font-size: 17.5px; }
+    .cg-hours { font-size: 14px; padding: 11px 13px; border: 0; }
+    .cg-contract-final { border: 0; border-left: 4px solid #16A34A; border-radius: 8px; padding: 14px 14px 13px; }
+    .cg-contract-final-title { font-size: 16px; }
+    .cg-contract-final ol { font-size: 14.5px; line-height: 1.66; }
+    .cg-contract-final-note { font-size: 13px; color: #334155; }
+    .cg-summary { border: 0; background: #F1F5F9; padding: 14px; border-radius: 12px; }
+    .cg-summary .cg-legal, .cg-legal { font-size: 13.5px; line-height: 1.6; color: #334155; }
+    #cgTerms > summary { font-size: 16px !important; padding: 6px 0; gap: 10px; align-items: flex-start; }
+    #cgTerms > summary span:first-child { word-break: keep-all; }
+    #cgTerms > summary span:last-child { font-size: 13px !important; color: #475569 !important; white-space: nowrap; flex: 0 0 auto; padding-top: 3px; }
+    .cg-terms-body, #cgTerms > div { font-size: 14px !important; line-height: 1.72 !important; color: #1E293B !important; }
+    #cgTerms > div p { margin-bottom: 10px !important; }
+
+    /* ── ⑦ 법적 안전 기준 ────────────────────────────────────────── */
+    .cg-legal-card { border: 1.5px solid #BFDBFE; border-radius: 16px; padding: 16px 15px; background: #FFFFFF; box-shadow: var(--cg-shadow); }
+    .cg-legal-card ul { gap: 0; }
+    .cg-legal-card li { font-size: 15px; line-height: 1.68; color: #1E293B; padding: 12px 0 12px 16px; }
+    .cg-legal-card li + li { border-top: 1px dashed #DBEAFE; }
+    .cg-legal-card li strong { font-size: 15.5px; color: #1D4ED8; font-weight: 800; }
+    .cg-legal-card li::before { top: 12px; left: 2px; }
+
+    /* ── ⑧ 접수 현황 ─────────────────────────────────────────────── */
+    .cg-status-card.cg-lookup-card { border: 1.5px solid #BFDBFE; border-radius: 16px; padding: 16px 15px; box-shadow: var(--cg-shadow); }
+    .cg-lookup-head strong { font-size: 18.5px; font-weight: 800; color: #0F172A; }
+    .cg-lookup-head small { font-size: 14px; color: #334155; }
+    .cg-lookup-field { margin-top: 12px; }
+    .cg-lookup-field label { font-size: 14.5px; font-weight: 800; color: #334155; margin-bottom: 5px; }
+    .cg-lookup-field input { min-height: 52px; font-size: 16.5px; border-radius: 12px; }
+    .cg-lookup-btn { min-height: 54px; font-size: 17px; }
+    .cg-lookup-note { font-size: 13.5px; line-height: 1.6; color: #334155; }
+    .cg-admin-toggle { font-size: 14px; color: #334155; }
+    .cg-status-tab { font-size: 14px; }
+    .cg-status-note { font-size: 13.5px; color: #334155; }
+    .cg-status-main { font-size: 15.5px; }
+    .cg-status-sub { font-size: 13.5px; color: #334155; }
+    .cg-status-badge { font-size: 13px; }
+    .cg-status-tag { font-size: 12.5px; }
+    .cg-lookup-meta-row { font-size: 14px; }
+    .cg-lookup-meta-row span { font-size: 13px; }
+    .cg-step-label { font-size: 13px; }
+    .cg-step-dot { width: 28px; height: 28px; font-size: 13px; }
+    .cg-step::before { top: 13px; }
+    .cg-status-reg-btn { font-size: 15px; }
+    .cg-status-reg-btn small { font-size: 13px; }
+    .cg-status-reg-msg { font-size: 13.5px; }
+    .cg-status-empty { font-size: 14.5px; }
+    .cg-status-more { font-size: 14.5px; }
+
+    /* ── 푸터 ────────────────────────────────────────────────────── */
+    footer { font-size: 13.5px; color: #475569; }
+    .cg-foot-brand { font-size: 14px; }
+    .cg-foot-hours { font-size: 13.5px; }
+    .cg-foot-link { font-size: 14px; }
+
   </style>
 </head>
 <body>
