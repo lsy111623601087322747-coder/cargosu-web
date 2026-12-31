@@ -4621,6 +4621,35 @@
     .cg-ins-guide { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #334155; word-break: keep-all; }
     .cg-ins-injury-hint { margin-top: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: #1E3A8A; word-break: keep-all; }
 
+    /* ══════════════════════════════════════════════════════════════════════
+       카고수 v45 (2027-01-01) — 진짜 8-탭(단일 구간 표시) 모드
+       · ①소개~⑧접수현황 중 한 번에 딱 1개 구간만 표시(.cg-tab-panel.is-active)
+         — 나머지 7개는 hidden(display:none) 이라 스크롤해도 다른 구간에 닿지 않음
+       · 탭 하단 ← 이전 / 다음 → 이동 바: v41 시니어 큰 글씨 · 대비 4.5:1 이상 · 중첩 테두리 없음
+       ══════════════════════════════════════════════════════════════════════ */
+    .cg-tab-panel[hidden] { display: none !important; }
+    .cg-tab-panel { border-bottom: 0; }
+    .cg-tab-panel [id] { scroll-margin-top: calc(var(--sy-hdr-h, 190px) + 12px); }
+
+    .cg-tabnav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 24px 0 8px; }
+    .cg-tabnav-btn { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 62px; padding: 9px 13px; border: 1.5px solid #2563EB; border-radius: 14px; background: #FFFFFF; color: #1D4ED8; text-decoration: none; box-shadow: none; }
+    .cg-tabnav-btn.is-prev { align-items: flex-start; text-align: left; }
+    .cg-tabnav-btn.is-next { align-items: flex-end; text-align: right; }
+    .cg-tabnav-btn.is-single { grid-column: 1 / -1; align-items: center; text-align: center; }
+    .cg-tabnav-btn.is-primary { border-color: #1D4ED8; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #FFFFFF; }
+    .cg-tabnav-btn:active { transform: scale(0.985); }
+    .cg-tabnav-btn:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+    .cg-tabnav-dir { font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; color: #1D4ED8; }
+    .cg-tabnav-btn.is-primary .cg-tabnav-dir { color: #FFFFFF; }
+    .cg-tabnav-name { font-size: 16px; font-weight: 800; line-height: 1.32; letter-spacing: -0.02em; word-break: keep-all; }
+    @media (min-width: 760px) {
+      .cg-tabnav { max-width: 760px; margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 359px) {
+      .cg-tabnav { gap: 8px; }
+      .cg-tabnav-btn { min-height: 60px; padding: 8px 10px; }
+      .cg-tabnav-name { font-size: 15px; letter-spacing: -0.03em; }
+    }
   </style>
 </head>
 <body>
@@ -4650,7 +4679,7 @@
   <main id="top" class="wrap">
 
     <!-- ============ 01. 카고수 소개 ============ -->
-    <section class="cg-sec cg-sec-intro sy-anchor" id="cargosuIntro" aria-label="카고수 소개">
+    <section class="cg-sec cg-sec-intro sy-anchor cg-tab-panel is-active" id="cargosuIntro" data-cg-tab="intro" aria-label="카고수 소개">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="01">카고수 소개</h2>
         <p>제조사·금융사 소속이 아닌 독립 신차 구매 자문 카고수 — 계약 전에 꼭 따져야 할 8가지부터 확인하세요.</p>
@@ -4860,11 +4889,13 @@
       </details>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn" href="#cargosuFaq">② 자주 묻는 질문 보기 →</a></div>
+      <nav class="cg-tabnav" aria-label="① 소개 하단 이동">
+        <a class="cg-tabnav-btn is-next is-single" href="#cargosuFaq"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">② 자주 묻는 질문</span></a>
+      </nav>
     </section>
 
     <!-- ============ 02. 자주 묻는 질문 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuFaq" aria-label="자주 묻는 질문">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuFaq" data-cg-tab="faq" hidden aria-label="자주 묻는 질문">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="02">자주 묻는 질문</h2>
         <p>눌러서 펼쳐 보세요. 아래 10문항에서 궁금증을 먼저 확인하실 수 있습니다.</p>
@@ -5007,11 +5038,14 @@
           </div>
         </details>
       </div>
-      <div class="cg-next"><a class="cg-next-btn" href="#cargosuService">③ 풀 리포트 보기 →</a></div>
+      <nav class="cg-tabnav" aria-label="② 자주 묻는 질문 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuIntro"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">① 소개</span></a>
+        <a class="cg-tabnav-btn is-next" href="#cargosuService"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">③ 풀(Full) 리포트</span></a>
+      </nav>
     </section>
 
     <!-- ============ 03. 풀 리포트 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuService" aria-label="풀 리포트 — 카고수 신차 풀 리포트">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuService" data-cg-tab="service" hidden aria-label="풀 리포트 — 카고수 신차 풀 리포트">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="03">풀 리포트</h2>
         <p>카고수 신차 풀 리포트 — 13가지 맞춤 항목을 고객님이 결정하는 4단계 순서 그대로 담았습니다.</p>
@@ -5091,11 +5125,14 @@
 
         <a class="sp-pdf-btn" href="cargosu-sample-report-28p.pdf" target="_blank" rel="noopener noreferrer"><span class="sp-pdf-ico" aria-hidden="true">📄</span><span class="sp-pdf-txt"><strong>28쪽 샘플 리포트 PDF 통째로 보기</strong><small>1~5쪽 선명 공개 · 6~28쪽 흐림 처리 (새 창에서 열림 · 28쪽 풀 리포트 예시)</small></span></a>
       </div>
-      <div class="cg-next"><a class="cg-next-btn" href="#cargosuAccompany">④ 동행서비스 보기 →</a></div>
+      <nav class="cg-tabnav" aria-label="③ 풀(Full) 리포트 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuFaq"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">② 자주 묻는 질문</span></a>
+        <a class="cg-tabnav-btn is-next" href="#cargosuAccompany"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">④ 동행서비스</span></a>
+      </nav>
     </section>
 
     <!-- ============ 04. 동행서비스 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuAccompany" aria-label="동행서비스">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuAccompany" data-cg-tab="accompany" hidden aria-label="동행서비스">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="04">동행서비스</h2>
         <p>매장 방문·시승·계약(현장 동행)과 출고 당일 인수 확인(출고 동행)을 현장에서 함께합니다. 요금 및 장거리 실비 기준은 ⑤가격 메뉴에서 확인하실 수 있습니다.</p>
@@ -5139,11 +5176,14 @@
       <p class="cg-cal-note" id="cgAccLegal" style="margin-top:8px;">※ 차량 동승 이동은 별도 운송료 없는 <strong>무상 편의</strong>입니다. 자세한 내용은 <a href="#cargosuLegal" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">⑦법적안전 · 이용약관 제7조 →</a>에서 확인하실 수 있습니다.</p>
       <p class="cg-cal-note">※ 기본시간 초과는 시간 단위로 가산하며, 야간은 평일 18:00 이후, 주말·공휴일은 토·일요일 및 공휴일 기준입니다. 자세한 요금은 ⑤가격 메뉴에서 확인하실 수 있습니다.</p>
 
-      <div class="cg-next"><a class="cg-next-btn" href="#cargosuPricing">⑤ 가격과 서비스 보기 →</a></div>
+      <nav class="cg-tabnav" aria-label="④ 동행서비스 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuService"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">③ 풀(Full) 리포트</span></a>
+        <a class="cg-tabnav-btn is-next" href="#cargosuPricing"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">⑤ 가격과 서비스</span></a>
+      </nav>
     </section>
 
     <!-- ============ 05. 가격과 서비스 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuPricing" aria-label="가격과 서비스">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuPricing" data-cg-tab="pricing" hidden aria-label="가격과 서비스">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="05">가격과 서비스</h2>
         <p>① 카고수 신차 풀 리포트(정가 15만 → 런칭 특가 10만 원) · ② 현장 동행 서비스 · ③ 출고 동행 서비스. 모든 금액 VAT 포함·전액 일시불입니다.</p>
@@ -5195,11 +5235,14 @@
         <p class="cg-lp-note cg-price-launch-note">※ 초기 런칭 기념 특가(정가 전환 시 사전 공지)</p>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuApply">⑥ 신청·계약·결제하기 →</a></div>
+      <nav class="cg-tabnav" aria-label="⑤ 가격과 서비스 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuAccompany"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">④ 동행서비스</span></a>
+        <a class="cg-tabnav-btn is-next is-primary" href="#cargosuApply"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">⑥ 신청·계약·결제</span></a>
+      </nav>
     </section>
 
     <!-- ============ 06. 신청 · 계약 · 결제 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuApply" aria-label="신청·계약·결제">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuApply" data-cg-tab="apply" hidden aria-label="신청·계약·결제">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
         <p>① 기본자료 입력부터 ⑥ 계약서 발송까지, 아래 순서대로 진행해 주세요.</p>
@@ -6060,12 +6103,15 @@
         </details>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuLegal">⑦ 법적 안전 기준 →</a></div>
+      <nav class="cg-tabnav" aria-label="⑥ 신청·계약·결제 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuPricing"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">⑤ 가격과 서비스</span></a>
+        <a class="cg-tabnav-btn is-next is-primary" href="#cargosuLegal"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">⑦ 법적 안전 기준</span></a>
+      </nav>
     </section>
 
 
     <!-- ============ 07. 법적 안전 기준 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuLegal" aria-label="법적 안전 기준">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuLegal" data-cg-tab="legal" hidden aria-label="법적 안전 기준">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="07">법적 안전 기준</h2>
         <p>독립 자문 · 직거래 원칙 — 카고수는 자동차 제조사·영업소에 소속되지 않은 독립 자문·동행 서비스입니다.</p>
@@ -6081,11 +6127,14 @@
         </ul>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn is-primary" href="#cargosuStatus">⑧ 접수 현황 확인 →</a></div>
+      <nav class="cg-tabnav" aria-label="⑦ 법적 안전 기준 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuApply"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">⑥ 신청·계약·결제</span></a>
+        <a class="cg-tabnav-btn is-next is-primary" href="#cargosuStatus"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">⑧ 접수 현황</span></a>
+      </nav>
     </section>
 
     <!-- ============ 08. 접수 현황 확인 — 고객 본인 조회 / 운영자 전체 보드(PIN) 분리 ============ -->
-    <section class="cg-sec sy-anchor" id="cargosuStatus" aria-label="접수 현황 확인">
+    <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuStatus" data-cg-tab="status" hidden aria-label="접수 현황 확인">
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="08">접수 현황 확인</h2>
         <p>접수하실 때 입력한 <strong>휴대폰 번호 전체</strong>와 <strong>성함(또는 접수번호)</strong>으로 본인 접수 건의 진행 상태를 확인하세요.</p>
@@ -6174,7 +6223,10 @@
         <div class="cg-status-more-wrap"><button type="button" class="cg-status-more" id="cgStatusMore" hidden>더보기</button></div>
       </div>
 
-      <div class="cg-next"><a class="cg-next-btn" href="#top">① 처음으로 돌아가기 ↑</a></div>
+      <nav class="cg-tabnav" aria-label="⑧ 접수 현황 하단 이동">
+        <a class="cg-tabnav-btn is-prev" href="#cargosuLegal"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">⑦ 법적 안전 기준</span></a>
+        <a class="cg-tabnav-btn is-next" href="#cargosuIntro"><span class="cg-tabnav-dir">↩ 처음으로</span><span class="cg-tabnav-name">① 소개로</span></a>
+      </nav>
     </section>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="증서 확대 보기">
@@ -6210,7 +6262,10 @@
     const CARGOSU_API_URL = 'https://script.google.com/macros/s/AKfycbzzEDy2cv52tB4UIHDG46RU_rUfkHaU5qwmRnh_07VopIfo8Fp7Yr29lDinaEp9hiDm/exec'; // Apps Script 웹앱 URL 입력 시 자동 접수 활성화
   </script>
   <script>
-    // ── 카고수 전용 페이지: 헤더 높이 반영 · 현재 섹션 메뉴 강조 ─────────
+    // ── 카고수 v45 (2027-01-01): 진짜 8-탭(단일 구간 표시) 모드 ───────────────────
+    //    · ①소개~⑧접수현황(.cg-tab-panel) 중 한 번에 딱 1개만 표시(hidden) — 스크롤로 다른 구간에 닿지 않음
+    //    · 상단 8단 메뉴 · 하단 ← 이전/다음 → · 모든 내부 #앵커 · URL 해시가 전부 cgShowTab() 하나로 수렴
+    //    · 숨김은 hidden 속성만 바꾸므로 ⑥ 입력값·체크·합계는 DOM에 그대로 남아 탭을 옮겨도 유지
     (function () {
       const hdr = document.querySelector("header");
       function syncHdr() {
@@ -6219,25 +6274,151 @@
       syncHdr();
       window.addEventListener("resize", syncHdr);
       window.addEventListener("load", syncHdr);
+
+      const TABS = [
+        { key: "intro", id: "cargosuIntro" },
+        { key: "faq", id: "cargosuFaq" },
+        { key: "service", id: "cargosuService" },
+        { key: "accompany", id: "cargosuAccompany" },
+        { key: "pricing", id: "cargosuPricing" },
+        { key: "apply", id: "cargosuApply" },
+        { key: "legal", id: "cargosuLegal" },
+        { key: "status", id: "cargosuStatus" }
+      ];
+      const panels = TABS.map(function (t) { return document.getElementById(t.id); });
+      panels.forEach(function (p, i) {
+        if (!p) return;
+        p.classList.add("cg-tab-panel");
+        p.setAttribute("data-cg-tab", TABS[i].key);
+      });
       const navLinks = Array.from(document.querySelectorAll(".cg-nav a[href^='#']"));
-      const targets = navLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1)));
-      function syncNav() {
-        const off = (hdr ? hdr.getBoundingClientRect().height : 0) + 24;
-        let best = -1;
-        let bestTop = -Infinity;
-        targets.forEach((el, i) => {
-          if (!el) return;
-          const t = el.getBoundingClientRect().top;
-          if (t <= off && t > bestTop) { bestTop = t; best = i; }
+      let activeIdx = 0;
+
+      function indexOfTab(keyOrId) {
+        const k = String(keyOrId == null ? "" : keyOrId).replace(/^#/, "");
+        for (let i = 0; i < TABS.length; i++) if (TABS[i].key === k || TABS[i].id === k) return i;
+        return -1;
+      }
+      function panelIndexOf(el) {
+        if (!el || !el.closest) return -1;
+        const sec = el.closest("section.cg-tab-panel");
+        return sec ? panels.indexOf(sec) : -1;
+      }
+      function openAncestorDetails(el) {
+        let d = el && el.closest ? el.closest("details") : null;
+        while (d) {
+          if (!d.open) d.open = true;
+          d = d.parentElement ? d.parentElement.closest("details") : null;
+        }
+      }
+      // 즉시 스크롤(부드러운 스크롤 CSS를 건너뜀) — behavior:"instant" 우선, 미지원 브라우저는 scroll-behavior !important로 우회
+      function withInstantScroll(fn) {
+        const de = document.documentElement;
+        const prev = de.style.getPropertyValue("scroll-behavior");
+        const prio = de.style.getPropertyPriority("scroll-behavior");
+        de.style.setProperty("scroll-behavior", "auto", "important");
+        void de.offsetHeight;
+        fn();
+        if (prev) de.style.setProperty("scroll-behavior", prev, prio); else de.style.removeProperty("scroll-behavior");
+      }
+      function jumpTop() {
+        try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); return; } catch (e) {}
+        withInstantScroll(function () { window.scrollTo(0, 0); });
+      }
+      function scrollElInstant(el) {
+        try { el.scrollIntoView({ behavior: "instant", block: "start" }); return; } catch (e) {}
+        withInstantScroll(function () { el.scrollIntoView({ block: "start" }); });
+      }
+      function setHash(id) {
+        const want = "#" + id;
+        if (location.hash === want) return;
+        try { history.pushState(null, "", want); }
+        catch (e) { /* pushState 제한 환경에서는 해시 없이 탭 전환만 */ }
+      }
+
+      // 탭 열기: tabKey = 탭 키 또는 섹션 id · targetId = 열면서 함께 이동할 앵커 id(선택)
+      function cgShowTab(tabKey, targetId, opts) {
+        opts = opts || {};
+        let idx = indexOfTab(tabKey);
+        const target = targetId ? document.getElementById(String(targetId).replace(/^#/, "")) : null;
+        if (target) {
+          const ti = panelIndexOf(target);
+          if (ti >= 0) idx = ti;
+        }
+        if (idx < 0) idx = 0;
+        const changed = idx !== activeIdx;
+        activeIdx = idx;
+        panels.forEach(function (p, i) {
+          if (!p) return;
+          const on = i === idx;
+          p.hidden = !on;
+          p.classList.toggle("is-active", on);
         });
-        navLinks.forEach((a, i) => {
-          a.classList.toggle("active", i === best);
-          if (i === best) a.setAttribute("aria-current", "location");
+        navLinks.forEach(function (a) {
+          const on = a.getAttribute("href") === "#" + TABS[idx].id;
+          a.classList.toggle("active", on);
+          if (on) a.setAttribute("aria-current", "location");
           else a.removeAttribute("aria-current");
         });
+        document.documentElement.setAttribute("data-cg-active-tab", TABS[idx].key);
+
+        const jumpEl = target && target !== panels[idx] ? target : null;
+        if (target) openAncestorDetails(target);
+        if (opts.updateHash !== false) setHash(jumpEl ? jumpEl.id : TABS[idx].id);
+        if (changed || !target) jumpTop();
+
+        function scrollTarget() {
+          const instant = !!(opts.instant || changed);
+          if (jumpEl && jumpEl.getClientRects().length) {
+            if (instant) {
+              scrollElInstant(jumpEl);
+            } else {
+              try { jumpEl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+              catch (e) { window.scrollTo(0, jumpEl.getBoundingClientRect().top + window.pageYOffset - (hdr ? hdr.getBoundingClientRect().height : 0) - 12); }
+            }
+          } else {
+            jumpTop();
+          }
+        }
+        if (jumpEl || opts.instant || changed) requestAnimationFrame(function () { requestAnimationFrame(scrollTarget); });
       }
-      window.addEventListener("scroll", syncNav, { passive: true });
-      syncNav();
+      window.cgShowTab = cgShowTab;
+      window.cgActiveTab = function () { return TABS[activeIdx].key; };
+
+      // 모든 내부 #앵커 클릭을 한 곳에서 처리 — 다른 탭의 요소면 그 탭을 먼저 연 뒤 그 자리로
+      document.addEventListener("click", function (ev) {
+        if (ev.defaultPrevented) return;
+        if (ev.button && ev.button !== 0) return;
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        const a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a) return;
+        if (a.target && a.target !== "_self") return;
+        const href = a.getAttribute("href") || "";
+        if (href.charAt(0) !== "#" || href.length < 2) return;
+        let id = href.slice(1);
+        try { id = decodeURIComponent(id); } catch (e) {}
+        if (id === "top") { ev.preventDefault(); cgShowTab("intro", null, {}); return; }
+        const el = document.getElementById(id);
+        if (!el) return;
+        const ti = panelIndexOf(el);
+        if (ti < 0) return;
+        ev.preventDefault();
+        cgShowTab(TABS[ti].key, el === panels[ti] ? null : id, {});
+      });
+
+      // URL 해시(#cargosuApply · #cgSampleBox · #cargosuStatus …)로 바로 접속하거나 주소가 바뀔 때
+      function applyHash() {
+        let id = (location.hash || "").slice(1);
+        try { id = decodeURIComponent(id); } catch (e) {}
+        if (!id || id === "top") { cgShowTab("intro", null, { updateHash: false, instant: true }); return; }
+        const el = document.getElementById(id);
+        const ti = el ? panelIndexOf(el) : -1;
+        if (ti < 0) { cgShowTab("intro", null, { updateHash: false, instant: true }); return; }
+        cgShowTab(TABS[ti].key, el === panels[ti] ? null : id, { updateHash: false, instant: true });
+      }
+      window.addEventListener("hashchange", applyHash);
+      window.addEventListener("popstate", applyHash);
+      applyHash();
     })();
 
     function copyTextWithFeedback(text, btn, defaultLabel, outEl) {
@@ -10136,8 +10317,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     }
 
     function cgScrollToApply() {
-      const target = document.getElementById("cgContactBlock") || document.getElementById("cargosuApply");
-      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const jumpId = document.getElementById("cgContactBlock") ? "cgContactBlock" : null;
+      if (window.cgShowTab) window.cgShowTab("apply", jumpId, {});
+      else {
+        const target = document.getElementById(jumpId || "cargosuApply");
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       const nameEl = document.getElementById("cgName");
       if (nameEl) {
         setTimeout(function () {
@@ -10147,8 +10332,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     }
 
     function cgScrollToPlan() {
-      const target = document.getElementById("cgPlanBlock") || document.getElementById("cgStep0");
-      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const jumpId = document.getElementById("cgPlanBlock") ? "cgPlanBlock" : (document.getElementById("cgStep0") ? "cgStep0" : null);
+      if (window.cgShowTab) window.cgShowTab("apply", jumpId, {});
+      else {
+        const target = document.getElementById(jumpId || "cgStep0");
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     (function initCgPaySummary() {
@@ -11020,10 +11209,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         });
       }
       function cgJumpToStep(n) {
-        const target = document.getElementById(CG_JUMP_MAP[String(n)] || "");
+        const id = CG_JUMP_MAP[String(n)] || "";
+        const target = document.getElementById(id);
         if (!target) return;
         setActiveStep(Number(n));
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.cgShowTab) window.cgShowTab("apply", id, { updateHash: false });
+        else target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       document.querySelectorAll("[data-cg-jump]").forEach(function (btn) {
         btn.addEventListener("click", function (e) {
