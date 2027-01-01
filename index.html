@@ -794,6 +794,38 @@
       line-height: 1.45;
       word-break: keep-all;
     }
+    /* ── 2027-01-01 시행 개정 지방세특례제한법(법률 제22178호) — 친환경차 세제 안내 ── */
+    #cgEcoTaxPick.cg-eco-tax-pick {
+      display: block;
+      flex: 1 1 100%;
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      border: 1px solid #93C5FD;
+      color: #1E3A8A;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    #cgEcoTax2027.cg-eco-tax-2027 {
+      display: block;
+      flex: 1 1 100%;
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      color: #78350F;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.62;
+      word-break: keep-all;
+    }
+    #cgEcoTax2027.cg-eco-tax-2027 strong { color: #7C2D12; font-weight: 800; }
     /* 장애인 구 급수별 선택 칩 — 390px 4열 그리드 2줄 · 터치 높이 44px 이상 */
     #cgTaxDisabledOpts {
       display: grid;
@@ -5132,7 +5164,7 @@
           <ol class="offer-list">
               <li><span class="rnum">8</span><div><strong>이달의 판매조건 체크</strong><span class="rsub">제조사 공식 프로모션·할인 조건 확인</span></div></li>
               <li><span class="rnum">9</span><div><strong>중고차 처분 · 시세 체크</strong><span class="rsub">기존 보유 차량 시세 참고·처분 방법·조기폐차 체크포인트 <em>(무등록 매매·알선 아님)</em></span></div></li>
-              <li><span class="rnum">10</span><div><strong>등록비용 계산표</strong><span class="rsub">취득세·공채·부대비용 자동 계산</span></div></li>
+              <li><span class="rnum">10</span><div><strong>등록비용 계산표</strong><span class="rsub">취득세·공채·부대비용 자동 계산 <em>(2027년 시행 세제 반영 · 전기차 취득세 감면 최대 90만 원)</em></span></div></li>
               <li><span class="rnum">11</span><div><strong>공식 비교공시 금리 비교표</strong><span class="rsub">공개 비교공시 기준 공식 할부 금리·중도상환수수료율 비교</span></div></li>
               <li><span class="rnum">12</span><div><strong>구매 방식 방향 · 공식 자료 링크</strong><span class="rsub">현금·할부·렌트·리스 방향 참고 + 공식 가격표·카탈로그 링크</span></div></li>
           </ol>
@@ -5143,7 +5175,7 @@
               <li><span class="rnum">13</span><div><strong>소모품 주기 · 유지비 시산표</strong><span class="rsub">주행거리 기준 월 예상 유류·세금·교체 주기</span></div></li>
           </ol>
         </div>
-        <div class="faq-box is-blue cg-journey-note"><p>※ 11번 ‘공식 비교공시 금리 비교표’는 공개 비교공시 기준의 할부 금리·중도상환수수료율 비교표입니다. 특정 금융사 권유·중개가 아닙니다.</p></div>
+        <div class="faq-box is-blue cg-journey-note"><p>※ 10번 ‘등록비용 계산표’는 2027년 1월 1일 시행 개정 지방세특례제한법(법률 제22178호) 기준으로, 전기차 취득세 감면은 최대 90만 원(2028~2029년 최대 70만 원), 하이브리드차 개별소비세 감면은 2026년 말 종료(2027년 미적용), 수소차 취득세 감면은 최대 140만 원(2027년 말까지)을 반영합니다. 적용 기준일은 계약일·등록일이 아니라 취득일(인도일과 잔금지급일 중 빠른 날)이며, 최종 세액은 등록 지자체 기준으로 확인합니다.</p><p>※ 11번 ‘공식 비교공시 금리 비교표’는 공개 비교공시 기준의 할부 금리·중도상환수수료율 비교표입니다. 특정 금융사 권유·중개가 아닙니다.</p></div>
       </div>
 
       <div class="cg-svc-more" id="cgSvcMore" aria-label="풀 리포트 추가 구성 — 유사차종 비교·견적 요청 문구·견적서 X-Ray·PDF 발송·종이 인쇄본">
@@ -5586,7 +5618,7 @@
             <div class="cg-when-note" id="cgCarWhenNote">※ 원하는 시기를 하나 눌러 주세요. (다시 누르면 선택 해제)</div>
           </div>
           <div class="cg-cal-note" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(216,180,80,0.06);border:1px solid rgba(216,180,80,0.18);">
-            ※ <strong>구매자금 법적·비용 기준 안내:</strong> 차량대금 + 등록비용(지방세법 취득세 — 비영업 승용 7%·경차 4%(감면 한도 확인)·승합/화물 5% 등, 채권·번호판·인지대) + <strong>자동차손해배상 보장법상 의무보험 포함 자동차 종합 보험료</strong>가 모두 포함되는 총자금 기준입니다. (세액·감면은 출고 시점 법령·지자체 기준 최종 확인)
+            ※ <strong>구매자금 법적·비용 기준 안내:</strong> 차량대금 + 등록비용(지방세법 취득세 — 비영업 승용 7%·경차 4%(감면 한도 확인)·승합/화물 5% 등, 채권·번호판·인지대) + <strong>자동차손해배상 보장법상 의무보험 포함 자동차 종합 보험료</strong>가 모두 포함되는 총자금 기준입니다. (2027-01-01 시행 기준 전기차 취득세 감면 최대 90만 원 · 2028~2029년 70만 원 · 하이브리드차 개별소비세 감면 종료 · 적용 기준일은 취득일. 세액·감면은 출고 시점 법령·지자체 기준 최종 확인)
           </div>
         </div>
 
@@ -5731,7 +5763,7 @@
         </div>
 
         <div class="cg-block" id="cgTaxBlock">
-          <div class="cg-label">1-6. 취득세 감면·면세 해당 여부 (선택)</div>
+          <div class="cg-label">1-6. 취득세 감면·면세 해당 여부 (선택 · 2027년 시행 기준)</div>
           <div class="cg-survey">
             <div class="cg-tax" id="cgTaxExemptBox" aria-label="(선택) 취득세 감면·면세 해당 여부">
                 <div class="cg-tax-note">※ 세금 감면·면세 가능성 참고 확인용이며, 체크하지 않으셔도 됩니다. 증빙 서류는 홈페이지로 받지 않으며 상담 시 직접 안내해 드립니다.</div>
@@ -5773,6 +5805,8 @@
                       <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="전기차" data-text="친환경차(전기차)">전기차</button>
                       <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="하이브리드" data-text="친환경차(하이브리드)">하이브리드</button>
                       <button type="button" class="cg-chip cg-tax-chip" data-tax-group="cgTaxEco" data-value="수소차" data-text="친환경차(수소차)">수소차</button>
+                      <div class="cg-tax-hint cg-eco-tax-pick" id="cgEcoTaxPick" role="status" aria-live="polite" style="display:none;"></div>
+                      <div class="cg-tax-hint cg-eco-tax-2027" id="cgEcoTax2027"><strong>2027년 1월 1일 시행 확정</strong> (개정 지방세특례제한법 · 법률 제22178호, 2026-12-31 공포) — 전기차 취득세 감면 <strong>최대 90만 원</strong>(취득세액 90만 원 이하 면제 · 초과 시 90만 원 공제, 2028~2029년 최대 70만 원 · 2029년 12월 31일까지 연장) · 전기차 개별소비세 감면 최대 200만 원(2028년 100만 원, 2029년 폐지) · <strong>하이브리드차 개별소비세 감면(최대 100만 원)은 2026년 말 종료</strong>되어 2027년부터 적용되지 않습니다 · 수소차 취득세 감면은 <strong>최대 140만 원</strong> 그대로 유지(2027년 말까지, 화물차 제외 · 개별소비세 최대 300만 원) · 적용 기준일은 계약일·등록일이 아닌 <strong>취득일(인도일과 잔금지급일 중 빠른 날)</strong>입니다.</div>
                     </div>
                   </div>
                 </div>
@@ -9621,6 +9655,23 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (on) cgTaxParts.push(picked || (g.short + "(상담 시 확인)"));
       });
       const cgTaxText = cgTaxParts.length ? cgTaxParts.join(" / ") : "해당 없음(또는 미입력)";
+      // ── 2027-01-01 시행 세제: 친환경차 선택 시 감면 한도·종료 안내 (전기차 90만 원 · 하이브리드 개소세 종료 · 수소차 140만 원 유지) ──
+      const cgEcoCb = document.getElementById("cgTaxEco");
+      const cgEcoVal = (cgEcoCb && cgEcoCb.checked) ? (cgTaxSel.cgTaxEco || "") : "";
+      let cgEcoTaxNote = "";
+      if (cgEcoVal === "전기차") cgEcoTaxNote = "2027년 취득세 감면 최대 90만 원 적용(취득세액 90만 원 이하 면제 · 초과 시 90만 원 공제 · 2028~2029년 최대 70만 원) · 개별소비세 감면 최대 200만 원(2028년 100만 원, 2029년 폐지) · 취득일 기준";
+      else if (cgEcoVal === "하이브리드") cgEcoTaxNote = "개별소비세 감면(최대 100만 원)은 2026년 말 종료되어 2027년에는 적용되지 않습니다(취득세 감면은 2024년 말 종료)";
+      else if (cgEcoVal === "수소차") cgEcoTaxNote = "취득세 감면 최대 140만 원 유지(2027년 말까지 · 화물차 제외) · 개별소비세 감면 최대 300만 원 · 취득일 기준";
+      const cgEcoPickEl = document.getElementById("cgEcoTaxPick");
+      if (cgEcoPickEl) {
+        if (cgEcoTaxNote) {
+          cgEcoPickEl.textContent = "✔ " + cgEcoVal + " 선택 — " + cgEcoTaxNote;
+          cgEcoPickEl.style.display = "block";
+        } else {
+          cgEcoPickEl.textContent = "";
+          cgEcoPickEl.style.display = "none";
+        }
+      }
       const cgDeliveryVal = cgDeliveryRegionEl ? (cgDeliveryRegionEl.value || "").trim() : "";
       const cgRegVal = cgRegRegionEl ? (cgRegRegionEl.value || "").trim() : "";
       const cgDeliveryMapAddr = cgDeliveryRegionEl ? String(cgDeliveryRegionEl.dataset.mapAddr || cgDeliveryVal || "").trim() : "";
@@ -9819,6 +9870,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         ((usedConsultOn || usedCarHasAny || usedCarLedgerOn) ? "• 보유 차량 상세: " + usedCarDetail + "\n" : "") +
         (usedCarLedgerOn ? "• 등록원부 확인: 압류·근저당 확인 희망 (주민번호 미수집)\n" : "") +
         ((insScopeVal || insAgeVal || insCareerVal || insAccidentVal || insPropVal || insInjuryVal) ? "• 보험료 참고 조건: 운전자 범위(" + (insScopeVal || "미입력") + "), 최저 연령(" + (insAgeVal ? insAgeVal + " / 참고 특약: " + insAgeRefShort : "미입력") + "), 운전 경력(" + (insCareerVal || "미입력") + "), 최근 3년 사고·위반(" + (insAccidentVal || "미입력") + "), 대물배상 한도(" + (insPropVal || "미입력") + "), 본인 상해 담보(" + (insInjuryVal || "미입력") + ")\n" : "") +
+        (cgEcoTaxNote ? "• 2027년 시행 세제 반영(친환경차): " + cgEcoVal + " — " + cgEcoTaxNote + "\n" : "") +
         "• 세금 감면 참고: " + cgTaxText + "\n" +
         "• 출고·방문/등록 희망 지역: 출고·방문(" + (cgDeliveryVal || "미입력") + ") / 등록(" + (cgRegVal || "미정") + ")\n" +
         "• 용도/주행 조건: " + cgState.usage + (usageParts.length ? " (" + usageParts.join(", ") + ")" : "") + "\n" +
