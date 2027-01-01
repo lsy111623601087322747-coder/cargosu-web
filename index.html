@@ -4314,6 +4314,8 @@
     .cg-journey { padding: 16px 14px 14px; border-radius: 16px; border: 1.5px solid #BFDBFE; background: #FFFFFF; box-shadow: var(--cg-shadow); }
     .cg-journey-badge { font-size: 12.5px; padding: 4px 12px; color: #FFFFFF; font-weight: 800; }
     .cg-journey-tag { font-size: 12.5px; padding: 3px 10px; }
+    /* 'CARGOSU Comprehensive Report' 길어진 영문 태그 — 좁은 화면에서는 줄바꿈 허용(넘침 방지) */
+    @media (max-width: 480px) { .cg-journey-tag { white-space: normal; word-break: keep-all; } }
     .cg-journey-head strong { font-size: 17.5px; font-weight: 800; color: #0F172A; line-height: 1.42; }
     .cg-stage { border: 0; border-top: 1px solid #E2E8F0; border-radius: 0; background: transparent; padding: 12px 0 4px; margin-top: 0; }
     .cg-stage-head { border-left: 4px solid var(--stg); padding-left: 9px; margin-bottom: 6px; gap: 7px; }
