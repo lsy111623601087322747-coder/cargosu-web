@@ -3542,15 +3542,6 @@
     .cg-acc-legal p { font-size: 12px; line-height: 1.65; color: #475569; word-break: keep-all; }
     .cg-acc-legal p strong { display: inline; font-size: inherit; color: #1E3A8A; margin: 0; }
 
-    /* 가격 섹션 간편 계산기 */
-    .cg-quick-calc { margin-top: 10px; padding: 12px 12px 11px; border-radius: 14px; border: 1.5px solid #2563EB; background: linear-gradient(180deg, rgba(37,99,235,0.10), #FFFFFF 70%); box-shadow: 0 6px 18px rgba(37,99,235,0.10); }
-    .cg-quick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-    .cg-quick-head span { font-size: 13px; font-weight: 800; color: #1D4ED8; }
-    .cg-quick-head small { font-size: 12px; color: #475569; }
-    .cg-quick-amount { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.45; }
-    .cg-quick-amount strong { font-size: 23px; font-weight: 900; color: #1D4ED8; letter-spacing: -0.03em; }
-    .cg-quick-detail { margin-top: 2px; font-size: 12px; line-height: 1.5; color: #475569; word-break: keep-all; }
-    .cg-quick-note { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #475569; word-break: keep-all; }
 
     /* 3스텝 배지 · 단계 구분 티켓 */
     .cg-apply-steps { display: flex; align-items: stretch; gap: 4px; margin: 0 0 6px; }
@@ -4254,8 +4245,6 @@
     .cg-chip.active small { color: #1D4ED8; }
 
     /* ⑥ 계산기 · 동의 · 접수 · 결제 */
-    .cg-quick-calc { padding: 13px 13px 12px; border-radius: 15px; }
-    .cg-quick-head span { font-size: 14px; }
     .cg-plan-chip { padding: 12px 13px 12px 44px; border-radius: 14px; }
     .cg-plan-chip strong { font-size: 14px; line-height: 1.4; }
     .cg-plan-chip em { font-size: 18px; }
@@ -4596,7 +4585,6 @@
     .cg-crit-chip { min-height: 48px; font-size: 15px; border-radius: 12px; }
     .cg-field label, .cg-addr label, .cg-meet-field label, .inq-field label { font-size: 13.5px; color: #334155; }
     .inq-field input, .inq-field textarea, .inq-field select { font-size: 16px; min-height: 48px; }
-    .cq-quick-detail, .cg-quick-detail { font-size: 13.5px; line-height: 1.55; color: #334155; }
     .cg-est-sendline { font-size: 13.5px; line-height: 1.55; }
     .cg-field input, .cg-field select, .cg-field textarea,
     .cg-sub .cg-field input, .cg-sub .cg-field select { font-size: 16px; min-height: 48px; }
@@ -4651,8 +4639,6 @@
     .cg-cal-note, .cg-hint { font-size: 13.5px; line-height: 1.6; color: #334155; }
     .cg-wrap .cg-cal-note { border: 0; background: #F1F5F9; border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
     /* 2) 서비스 선택·계산기·예상 금액 평탄화 */
-    .cg-quick-calc { border: 0; background: #F8FAFC; border-radius: 12px; padding: 13px 13px 12px; box-shadow: none; }
-    .cg-quick-head span { font-size: 15px; }
     .cg-plan-chip { padding: 13px 14px 13px 46px; border-radius: 13px; }
     .cg-plan-chip strong { font-size: 15.5px; line-height: 1.42; }
     .cg-plan-chip em { font-size: 20px; }
@@ -6489,11 +6475,6 @@
               <span><strong>장거리 방문 동행 (실비 별도 협의)</strong> <small>왕복 2시간 이상 지방 방문 시 선택</small></span>
             </label>
           </div>
-          <div class="cg-quick-calc" id="cgQuickCalc" aria-live="polite" aria-label="예상 비용">
-            <div class="cg-quick-head"><span>예상 비용</span><small>선택 즉시 반영 · VAT 포함 · 만 원 단위 · 전액 일시불</small></div>
-            <div class="cg-quick-amount" id="cgQuickAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
-            <div class="cg-quick-detail" id="cgQuickDetail"></div>
-          </div>
           <div class="cg-cal-note">※ 종이 인쇄본 우체국 등기 발송(+20,000원 · 발송비 포함)은 아래 <strong>자료 수령 방법</strong>에서 추가하실 수 있습니다. 자세한 요금은 <a href="#cargosuPricing">⑤가격 메뉴</a>를 확인해 주세요.</div>
         </div>
 
@@ -6503,7 +6484,7 @@
               <span class="cg-est-label">선택하신 서비스 · 예상 금액</span>
               <span class="cg-est-tag">VAT 포함 · 만 원 단위 · 전액 일시불</span>
             </div>
-            <div class="cg-est-amount" id="cgEstAmount">예상 비용: 약 <strong>10만 원</strong> <small>(VAT 포함)</small></div>
+            <div class="cg-est-amount" id="cgEstAmount">예상 비용: <strong>100,000원</strong> <small>(VAT 포함)</small></div>
             <div class="cg-est-detail" id="cgEstDetail"></div>
             <div class="cg-est-split" id="cgEstSplit" hidden></div>
             <div class="cg-est-extra" id="cgEstExtra" hidden>+ 장거리 실비 별도 협의 (⑤가격 메뉴 참고)</div>
@@ -6607,9 +6588,9 @@
           </div>
           <ul class="cg-paysum-list" id="cgPaySummaryList" aria-label="선택한 서비스 목록"></ul>
           <div class="cg-paysum-total" id="cgPaySummaryTotalRow">
-            <span class="pt-label">합계</span><strong id="cgPaySummaryAmt">10만 원</strong><span class="pt-vat">(VAT 포함 · 전액 일시불)</span>
+            <span class="pt-label">합계</span><strong id="cgPaySummaryAmt">100,000원</strong><span class="pt-vat">(VAT 포함 · 전액 일시불)</span>
           </div>
-          <div class="cg-paysum-bank" id="cgPaySummaryBankRow">🏦 무통장 입금 금액 <strong id="cgPaySummaryBankAmt">10만 원</strong> <small>(VAT 포함 · 입금자명은 신청하신 성함)</small></div>
+          <div class="cg-paysum-bank" id="cgPaySummaryBankRow">🏦 무통장 입금 금액 <strong id="cgPaySummaryBankAmt">100,000원</strong> <small>(VAT 포함 · 입금자명은 신청하신 성함)</small></div>
           <div class="cg-paysum-link" id="cgPaySummaryLink"></div>
           <div class="cg-paysum-empty" id="cgPaySummaryEmpty" hidden>
             <p>② 서비스 선택에서 원하시는 서비스를 선택해 주세요</p>
@@ -6633,7 +6614,7 @@
                   <span>예금주 에스와이(SY)글로벌 이상윤</span>
                 </div>
               </div>
-              <div class="cg-est-acct-payamt">💰 입금 금액 <strong id="cgPayBankAmt">10만 원</strong> <span>(VAT 포함 · 전액 일시불)</span></div>
+              <div class="cg-est-acct-payamt">💰 입금 금액 <strong id="cgPayBankAmt">100,000원</strong> <span>(VAT 포함 · 전액 일시불)</span></div>
               <div class="cg-est-acct-note">※ 계좌번호를 누르면 복사됩니다. 복사한 계좌로 <strong>본인 은행 앱(토스·카카오뱅크 등)에서 이체</strong>해 주세요. · 입금자명은 <strong>신청하신 성함</strong>으로 · 금액은 위 5-1 결제 요약의 합계 금액(VAT 포함)입니다.</div>
             </div>
             <div class="cg-pay-select-note">※ 카드 · 간편결제 · 실시간 계좌이체를 누르시면 <strong>페이앱(PayApp) 공식 보안 결제창</strong>에서 은행 선택 · 본인인증 · 송금까지 한 번에 진행됩니다. · 무통장 입금은 위 계좌번호를 눌러 복사한 뒤 본인 은행 앱에서 이체해 주세요.</div>
@@ -7321,6 +7302,8 @@
       const m = Math.round(n / 10000);
       return m === 0 ? "0원" : m.toLocaleString("ko-KR") + "만 원";
     };
+    // 2027-01-02: 예상 비용 표기 — '약 10만 원' → '100,000원' (toLocaleString ko-KR + 원)
+    const fmtWon = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
     const cgPlanOf = (id) => CG_PLANS.find((p) => p.id === id) || CG_PLANS[0];
 
     // 카고수 카드·간편결제·실시간 계좌이체 결제 링크 (페이앱 3종 · 2026-12-29 생성) — 기본가 단독 + 옵션 없음 + 정확히 같은 금액 전용.
@@ -10003,9 +9986,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       if (cgFarEl) cgFarEl.checked = q.isAcc && cgState.far;
       if (cgFarNoteEl) cgFarNoteEl.hidden = !(q.isAcc && cgState.far);
 
-      // 2) 예상 비용
+      // 2) 예상 비용 — 2027-01-02: 위쪽 중복 카드(#cgQuickCalc) 삭제 · '약' 제거 · 100,000원 표기
       if (cgEstAmountEl) cgEstAmountEl.innerHTML = q.total > 0
-        ? "예상 비용: 약 <strong>" + fmtMan(q.total) + "</strong> <small>(VAT 포함)</small>"
+        ? "예상 비용: <strong>" + fmtWon(q.total) + "</strong> <small>(VAT 포함)</small>"
         : "예상 비용: <strong>② 서비스 선택에서 서비스를 선택해 주세요</strong>";
       if (cgEstExtraEl) {
         cgEstExtraEl.hidden = !q.far;
@@ -10013,24 +9996,12 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       }
       const accName = q.accNight ? "계약 동행(현장 동행) · 야간(18시 이후)·주말·공휴일" : "계약 동행(현장 동행) · 평일 주간";
       const parts = [];
-      if (q.reportFee > 0) parts.push("카고수 신차 종합 보고서 " + fmtMan(q.reportFee));
-      if (q.accFee > 0) parts.push(accName + " 기본 " + CG_BASE_HOURS + "시간 " + fmtMan(q.accFee));
-      if (q.deliveryFee > 0) parts.push("출고 동행 " + fmtMan(q.deliveryFee));
-      if (q.extraFee > 0) parts.push("추가 " + q.extraHours + "시간 × " + fmtMan(CG_EXTRA_HOUR_FEE) + " = " + fmtMan(q.extraFee));
-      if (q.paperFee > 0) parts.push("종이 인쇄본 우체국 등기 발송 " + fmtMan(q.paperFee));
-      const partsNoAmt = [];
-      if (q.reportFee > 0) partsNoAmt.push("카고수 신차 종합 보고서");
-      if (q.accFee > 0) partsNoAmt.push(accName + " 기본 " + CG_BASE_HOURS + "시간");
-      if (q.deliveryFee > 0) partsNoAmt.push("출고 동행");
-      if (q.extraFee > 0) partsNoAmt.push("추가 " + q.extraHours + "시간");
-      if (q.paperFee > 0) partsNoAmt.push("종이 인쇄본 우체국 등기 발송");
-      if (cgEstDetailEl) cgEstDetailEl.textContent = partsNoAmt.length > 1 ? partsNoAmt.join(" + ") : "";
-      const cgQuickAmountEl = document.getElementById("cgQuickAmount");
-      const cgQuickDetailEl = document.getElementById("cgQuickDetail");
-      if (cgQuickAmountEl) cgQuickAmountEl.innerHTML = q.total > 0
-        ? "예상 비용: 약 <strong>" + fmtMan(q.total) + "</strong> <small>(VAT 포함)</small>"
-        : "예상 비용: <strong>서비스를 선택해 주세요</strong>";
-      if (cgQuickDetailEl) cgQuickDetailEl.textContent = parts.join(" + ") + (q.far ? " + 장거리 실비 별도 협의" : "");
+      if (q.reportFee > 0) parts.push("카고수 신차 종합 보고서 " + fmtWon(q.reportFee));
+      if (q.accFee > 0) parts.push(accName + " 기본 " + CG_BASE_HOURS + "시간 " + fmtWon(q.accFee));
+      if (q.deliveryFee > 0) parts.push("출고 동행 " + fmtWon(q.deliveryFee));
+      if (q.extraFee > 0) parts.push("추가 " + q.extraHours + "시간 × " + fmtWon(CG_EXTRA_HOUR_FEE) + " = " + fmtWon(q.extraFee));
+      if (q.paperFee > 0) parts.push("종이 인쇄본 우체국 등기 발송 " + fmtWon(q.paperFee));
+      if (cgEstDetailEl) cgEstDetailEl.textContent = parts.join(" + ");
       if (cgEstSplitEl) {
         if (q.isAcc) {
           cgEstSplitEl.hidden = false;
@@ -10390,7 +10361,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         "• 선택 서비스: " + cgServiceLine + "\n" +
         "• 희망 일정: " + (cgHopeWhenVal || "협의") + "\n" +
         cgTypeText +
-        "• 예상 비용: 약 " + fmtMan(q.total) + " (VAT 포함)" + (q.far ? " + 장거리 실비 별도 협의(⑤가격 메뉴 참고)" : "") + "\n" +
+        "• 예상 비용: " + fmtWon(q.total) + " (VAT 포함)" + (q.far ? " + 장거리 실비 별도 협의(⑤가격 메뉴 참고)" : "") + "\n" +
         "• 결제 방식: " + (cgState.pay === "card" ? (cgPayBaseLink(q) ? "카드·간편결제·실시간 계좌이체(페이앱 · 바로 결제 링크: " + cgPayBaseLink(q).url + ")" : "카드·간편결제·실시간 계좌이체(페이앱 · 접수 후 맞춤 금액 결제 링크 안내)") : "무통장 입금 (입금 계좌: 카카오뱅크 3333-38-8980215 · 예금주 에스와이(SY)글로벌 이상윤)") + " · 전액 일시불\n" +
         "• 접수 안내: 이메일 주소 입력 시 접수 확인 메일을 자동으로 보내드립니다." + (q.isAcc ? " 현장 동행은 일정 조율과 확정을 위해 담당자가 유선으로 안내드립니다." : "") + "\n" +
         ((q.far || q.extraHours > 0) ? "• 차액 안내: 장거리 실비·추가 시간은 상담에서 확정 금액을 안내해 드립니다.\n" : "") +
@@ -10905,13 +10876,13 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
     //     '신청 접수 후 최종 금액에 맞는 결제 링크를 보내드립니다 · 무통장 입금 가능' 안내로 안전 분기.
     function cgPaySummaryRows(q) {
       const rows = [];
-      if (q.report) rows.push(["카고수 신차 종합 보고서", fmtMan(CG_REPORT_FEE)]);
-      if (q.accDay) rows.push(["계약 동행(현장 동행) · 평일 주간 (기본 " + CG_BASE_HOURS + "시간)", fmtMan(CG_ACC_DAY_FEE)]);
-      if (q.accNight) rows.push(["계약 동행(현장 동행) · 야간(18시 이후)·주말·공휴일 (기본 " + CG_BASE_HOURS + "시간)", fmtMan(CG_ACC_NIGHT_FEE)]);
-      if (q.delivery) rows.push(["출고 동행 (출고 당일 인수 확인)", fmtMan(CG_DELIVERY_FEE)]);
-      if (q.extraFee > 0) rows.push(["현장 동행 추가 " + q.extraHours + "시간 × " + fmtMan(CG_EXTRA_HOUR_FEE), fmtMan(q.extraFee)]);
+      if (q.report) rows.push(["카고수 신차 종합 보고서", fmtWon(CG_REPORT_FEE)]);
+      if (q.accDay) rows.push(["계약 동행(현장 동행) · 평일 주간 (기본 " + CG_BASE_HOURS + "시간)", fmtWon(CG_ACC_DAY_FEE)]);
+      if (q.accNight) rows.push(["계약 동행(현장 동행) · 야간(18시 이후)·주말·공휴일 (기본 " + CG_BASE_HOURS + "시간)", fmtWon(CG_ACC_NIGHT_FEE)]);
+      if (q.delivery) rows.push(["출고 동행 (출고 당일 인수 확인)", fmtWon(CG_DELIVERY_FEE)]);
+      if (q.extraFee > 0) rows.push(["현장 동행 추가 " + q.extraHours + "시간 × " + fmtWon(CG_EXTRA_HOUR_FEE), fmtWon(q.extraFee)]);
       if (q.far) rows.push(["장거리 방문 동행 실비", "별도 협의"]);
-      if (q.paperFee > 0) rows.push(["종이 인쇄본 우체국 등기 발송 (+20,000원)", fmtMan(q.paperFee)]);
+      if (q.paperFee > 0) rows.push(["종이 인쇄본 우체국 등기 발송 (+20,000원)", fmtWon(q.paperFee)]);
       return rows;
     }
 
@@ -10938,9 +10909,9 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       if (bankRowEl) bankRowEl.hidden = !hasSel;
       if (linkEl) linkEl.hidden = !hasSel;
       if (emptyEl) emptyEl.hidden = hasSel;
-      if (amtEl) amtEl.textContent = hasSel ? fmtMan(qq.total) : "0원";
-      if (bankAmtEl) bankAmtEl.textContent = hasSel ? fmtMan(qq.total) : "0원";
-      if (bankBoxAmtEl) bankBoxAmtEl.textContent = hasSel ? fmtMan(qq.total) : "—";
+      if (amtEl) amtEl.textContent = hasSel ? fmtWon(qq.total) : "0원";
+      if (bankAmtEl) bankAmtEl.textContent = hasSel ? fmtWon(qq.total) : "0원";
+      if (bankBoxAmtEl) bankBoxAmtEl.textContent = hasSel ? fmtWon(qq.total) : "—";
       if (linkEl) {
         if (!hasSel) {
           linkEl.innerHTML = "";
@@ -11121,7 +11092,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const metaEl = document.getElementById("cgDoneMeta");
       const payEl = document.getElementById("cgDonePay");
       if (noEl) noEl.textContent = res.id;
-      if (metaEl) metaEl.textContent = "성함 " + (res.maskedName || "") + " · 상태 " + (res.status || "접수중") + " · 접수일 " + (res.date || "") + " · 예상 금액 약 " + fmtMan(q.total) + " (VAT 포함)";
+      if (metaEl) metaEl.textContent = "성함 " + (res.maskedName || "") + " · 상태 " + (res.status || "접수중") + " · 접수일 " + (res.date || "") + " · 예상 금액 " + fmtWon(q.total) + " (VAT 포함)";
       if (payEl) {
         let html = "";
         if (cgState.pay === "card") {
@@ -11138,7 +11109,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         } else {
           html += '<strong>🏦 결제 방식: 무통장 입금 (카카오뱅크 · 전액 일시불)</strong>';
           html += '<span class="cg-done-acct">카카오뱅크 3333-38-8980215 (예금주: 에스와이(SY)글로벌 이상윤)</span>';
-          html += '예상 금액 <strong>약 ' + fmtMan(q.total) + '</strong>(VAT 포함)을 입금하시고, <strong>입금자명은 신청하신 성함</strong>으로 적어 주세요.';
+          html += '예상 금액 <strong>' + fmtWon(q.total) + '</strong>(VAT 포함)을 입금하시고, <strong>입금자명은 신청하신 성함</strong>으로 적어 주세요.';
           html += '<small>※ 추가 시간·장거리 실비 등으로 금액이 달라지면 유선 안내 후 확정 정산합니다. · 착수 전 취소 시 3영업일 이내 100% 환불</small>';
         }
         payEl.innerHTML = html;
