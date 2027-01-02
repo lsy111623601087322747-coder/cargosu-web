@@ -4898,7 +4898,7 @@
       opacity: 0.07;
     }
 
-    /* ③종합 보고서 — 무료 다운로드 박스 1·2 (2027-01-02) — 박스 전체 터치 시 바로 다운로드 */
+    /* ③종합 보고서 — 무료 미리보기 · 다운로드 박스 1·2 (2027-01-02) — 박스 전체 터치 시 미리보기 모달 오픈, PDF 내려받기는 모달 하단에서 */
     .cg-dl { position: relative; margin: 0 0 16px; padding: 16px 14px 4px; border: 1.5px solid #BFDBFE; border-radius: 16px; background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 46%); box-shadow: var(--cg-shadow); }
     .cg-dl-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: #0F2942; }
     .cg-dl-title::before { content: ""; flex: 0 0 auto; width: 5px; height: 19px; border-radius: 99px; background: linear-gradient(180deg, #2563EB, #1D4ED8); }
@@ -4914,6 +4914,7 @@
     .cg-dl-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 7px 12px; border-radius: 999px; background: #FFFFFF; color: #1D4ED8; font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; box-shadow: 0 2px 6px rgba(15,23,42,0.18); }
     .cg-dl-arrow { font-size: 14px; font-weight: 900; line-height: 1; }
     .cg-dl-desc { margin: 8px 2px 14px; font-size: 13.5px; line-height: 1.6; font-weight: 600; color: #334155; word-break: keep-all; }
+    .cg-dl-note { margin: -6px 2px 14px; font-size: 12.5px; line-height: 1.55; font-weight: 600; color: #64748B; word-break: keep-all; }
     @media (max-width: 420px) {
       .cg-dl { padding: 14px 12px 2px; }
       .cg-dl-title { font-size: 18px; }
@@ -4922,6 +4923,7 @@
       .cg-dl-go { font-size: 13px; padding: 6px 11px; }
       .cg-dl-pages { font-size: 13px; }
       .cg-dl-desc { font-size: 13px; }
+      .cg-dl-note { font-size: 12px; }
     }
 
     /* ══════════════════════════════════════════════════════════════════════
@@ -5002,6 +5004,41 @@
     .cg-cf-link { color: #BFDBFE; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     @media (max-width: 400px) {
       .cg-cf-frame { height: min(66vh, 560px); }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       카고수 무료 미리보기 · 다운로드 모달 (2027-01-02)
+       · 바깥 파란 카드 ①·②는 '미리보기'만 — 클릭 시 전체화면 모달에서 워터마크 적용 이미지로 먼저 확인
+       · 상단 고정 바(제목 + 닫기 ×) / 가운데 수직 스크롤 갤러리 / 하단 고정 바(PDF 파일로 내려받기 ↓)
+       · 닫기: [닫기 ×] 버튼 · ESC · 배경(이미지 바깥 여백) 터치 · body 스크롤 잠금
+       ══════════════════════════════════════════════════════════════════════ */
+    html.cg-pv-open, html.cg-pv-open body { overflow: hidden !important; }
+    button.cg-dl-box { font-family: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
+    .cg-pv { position: fixed; inset: 0; z-index: 95000; display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh; background: #E8EFF9; color: #0F2942; -webkit-tap-highlight-color: transparent; }
+    .cg-pv[hidden] { display: none !important; }
+    .cg-pv-head { flex: 0 0 auto; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; background: #FFFFFF; border-bottom: 1px solid #DBEAFE; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    .cg-pv-title { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; font-size: 16.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: #0F2942; word-break: keep-all; }
+    .cg-pv-title::before { content: ""; flex: 0 0 auto; width: 5px; height: 17px; border-radius: 99px; background: linear-gradient(180deg, #2563EB, #1D4ED8); }
+    .cg-pv-close { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 8px 13px; border: 1.5px solid #CBD5E1; border-radius: 999px; background: #F8FAFC; color: #0F2942; font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .cg-pv-close:active { transform: scale(0.96); }
+    .cg-pv-close:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+    .cg-pv-close-x { font-size: 17px; font-weight: 700; line-height: 1; }
+    .cg-pv-body { flex: 1 1 auto; min-height: 0; overflow: hidden auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 12px 18px; }
+    .cg-pv-gallery { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 720px; margin: 0 auto; }
+    .cg-pv-page { margin: 0; border: 1px solid #D5E2F5; border-radius: 12px; overflow: hidden; background: #FFFFFF; box-shadow: 0 6px 20px rgba(15,23,42,0.14); }
+    .cg-pv-page img { display: block; width: 100%; height: auto; }
+    .cg-pv-blind { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 15px 14px; border: 1.5px dashed #93C5FD; border-radius: 12px; background: #FFFFFF; color: #1E3A8A; font-size: 13.5px; font-weight: 700; line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; }
+    .cg-pv-blind-ico { flex: 0 0 auto; font-size: 16px; line-height: 1.35; }
+    .cg-pv-blind-txt { margin: 0; }
+    .cg-pv-foot { flex: 0 0 auto; position: relative; z-index: 2; padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); background: #FFFFFF; border-top: 1px solid #DBEAFE; box-shadow: 0 -4px 16px rgba(15,23,42,0.08); }
+    .cg-pv-dl { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 520px; min-height: 54px; margin: 0 auto; padding: 12px 16px; border: 1.5px solid #1D4ED8; border-radius: 14px; background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color: #FFFFFF; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 8px 18px -8px rgba(29,78,216,0.62); -webkit-tap-highlight-color: transparent; }
+    .cg-pv-dl:active { transform: scale(0.985); }
+    .cg-pv-dl:focus-visible { outline: 3px solid #93C5FD; outline-offset: 3px; }
+    .cg-pv-dl-arrow { font-size: 17px; font-weight: 900; line-height: 1; }
+    @media (min-width: 760px) {
+      .cg-pv-head { padding-left: 20px; padding-right: 20px; }
+      .cg-pv-body { padding: 20px 20px 24px; }
+      .cg-pv-title { font-size: 18px; }
     }
 
     /* 인쇄(@media print) 방어 — 본문 숨기고 경고 문구만 중앙 표시 */
@@ -5656,23 +5693,24 @@
       <div class="cg-sec-head">
         <h2 class="cg-sec-title" data-num="03">종합 보고서</h2>
         <p>카고수 신차 종합 보고서 — 13가지 맞춤 항목을 고객님이 결정하는 4단계 순서 그대로 담았습니다.</p>
-        <p class="cg-sec-sample-note">바로 아래에서 실제 28쪽 무료 예시 보고서와 1쪽 무료 체크리스트를 내려받으실 수 있습니다. <a href="#cgSampleBox">무료 다운로드 바로 가기 ↓</a></p>
+        <p class="cg-sec-sample-note">바로 아래에서 실제 28쪽 무료 예시 보고서와 1쪽 무료 체크리스트를 먼저 이미지로 확인하실 수 있습니다. 미리보기로 확인하신 뒤 원하시면 PDF로 내려받으실 수 있습니다. <a href="#cgSampleBox">무료 미리보기 바로 가기 ↓</a></p>
       </div>
 
-      <div class="cg-dl sy-anchor" id="cgSampleBox" aria-label="카고수 무료 다운로드 — 신차 계약 전 무료 체크리스트 1쪽 · 신차 종합 보고서 무료 예시 자료 28쪽">
-        <h3 class="cg-dl-title">무료 다운로드</h3>
+      <div class="cg-dl sy-anchor" id="cgSampleBox" aria-label="카고수 무료 미리보기 · 다운로드 — 신차 계약 전 무료 체크리스트 1쪽 · 신차 종합 보고서 무료 예시 자료 28쪽">
+        <h3 class="cg-dl-title">무료 미리보기 · 다운로드</h3>
 
-        <a class="cg-dl-box" href="./cargosu-free-checklist-1p.pdf" download type="application/pdf" aria-label="신차 계약 전 무료 체크리스트 (1쪽) PDF 바로 다운로드">
+        <button type="button" class="cg-dl-box" data-cg-pv="checklist" aria-haspopup="dialog" aria-controls="cgPvModal" aria-label="신차 계약 전 무료 체크리스트 (1쪽) 미리보기 열기">
           <span class="cg-dl-no" aria-hidden="true">①</span>
-          <span class="cg-dl-txt"><strong class="cg-dl-name">신차 계약 전 무료 체크리스트</strong><span class="cg-dl-row"><span class="cg-dl-go">바로 다운로드 <span class="cg-dl-arrow" aria-hidden="true">↓</span></span><span class="cg-dl-pages">(1쪽)</span></span></span>
-        </a>
+          <span class="cg-dl-txt"><strong class="cg-dl-name">신차 계약 전 무료 체크리스트</strong><span class="cg-dl-row"><span class="cg-dl-go">미리보기 <span class="cg-dl-arrow" aria-hidden="true">↓</span></span><span class="cg-dl-pages">(1쪽)</span></span></span>
+        </button>
         <p class="cg-dl-desc">계약 전에 꼭 챙겨야 할 6단계 핵심 점검표 (2027년 시행 세제 반영 · 28쪽 보고서 목차 1:1 구성)</p>
 
-        <a class="cg-dl-box" href="./cargosu-sample-report-28p.pdf" download type="application/pdf" aria-label="신차 종합 보고서 무료 예시 자료 (28쪽) PDF 바로 다운로드">
+        <button type="button" class="cg-dl-box" data-cg-pv="sample" aria-haspopup="dialog" aria-controls="cgPvModal" aria-label="신차 종합 보고서 무료 예시 자료 (28쪽) 미리보기 열기">
           <span class="cg-dl-no" aria-hidden="true">②</span>
-          <span class="cg-dl-txt"><strong class="cg-dl-name">신차 종합 보고서 무료 예시 자료</strong><span class="cg-dl-row"><span class="cg-dl-go">바로 다운로드 <span class="cg-dl-arrow" aria-hidden="true">↓</span></span><span class="cg-dl-pages">(28쪽)</span></span></span>
-        </a>
-        <p class="cg-dl-desc">실제 카고수 종합 보고서 예시 (1~5쪽 선명 · ※ 6쪽 이후는 개인·금융사 정보 보호를 위해 블라인드 처리되어 있습니다.)</p>
+          <span class="cg-dl-txt"><strong class="cg-dl-name">신차 종합 보고서 무료 예시 자료</strong><span class="cg-dl-row"><span class="cg-dl-go">미리보기 <span class="cg-dl-arrow" aria-hidden="true">↓</span></span><span class="cg-dl-pages">(28쪽)</span></span></span>
+        </button>
+        <p class="cg-dl-desc">실제 카고수 종합 보고서 예시 (1~5쪽 선명 공개 · 6~28쪽은 개인·금융사 정보 보호를 위해 블라인드 처리)</p>
+        <p class="cg-dl-note">※ 실제 종합 보고서의 쪽수는 차종·옵션·비교 조건 구성에 따라 달라질 수 있습니다.</p>
       </div>
 
       <div class="cg-journey" id="cgJourney" aria-label="카고수 신차 종합 보고서 13가지 맞춤 항목 — 4단계 고객 여정">
@@ -11885,7 +11923,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         window.gtag("event", name, params || {});
       }
       document.addEventListener("click", function (ev) {
-        var a = ev.target && ev.target.closest ? ev.target.closest("a.cg-dl-box") : null;
+        var a = ev.target && ev.target.closest ? ev.target.closest("a.cg-dl-box, a.cg-pv-dl") : null;
         if (!a) return;
         var href = a.getAttribute("href") || "";
         var name = href.indexOf("cargosu-free-checklist-1p.pdf") >= 0 ? "free_checklist_download"
@@ -12090,6 +12128,135 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         showMsg("", false);
         try { nameEl.focus(); } catch (e) {}
       });
+    })();
+  </script>
+  <!-- 카고수 무료 미리보기 · 다운로드 모달 (2027-01-02) — 바깥 카드 ①·② 클릭 시 전체화면으로 열리고, 워터마크 적용 이미지로 먼저 확인 후 하단 버튼으로 PDF 내려받기 -->
+  <div class="cg-pv" id="cgPvModal" role="dialog" aria-modal="true" aria-labelledby="cgPvTitle" hidden>
+    <div class="cg-pv-head">
+      <p class="cg-pv-title" id="cgPvTitle">무료 미리보기</p>
+      <button type="button" class="cg-pv-close" id="cgPvClose" aria-label="미리보기 닫기">닫기 <span class="cg-pv-close-x" aria-hidden="true">×</span></button>
+    </div>
+    <div class="cg-pv-body" id="cgPvBody" tabindex="-1">
+      <div class="cg-pv-gallery" id="cgPvGallery"></div>
+    </div>
+    <div class="cg-pv-foot">
+      <a class="cg-pv-dl" id="cgPvDl" href="./cargosu-free-checklist-1p.pdf" download type="application/pdf">PDF 파일로 내려받기 <span class="cg-pv-dl-arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var modal = document.getElementById("cgPvModal");
+      var gallery = document.getElementById("cgPvGallery");
+      var bodyEl = document.getElementById("cgPvBody");
+      var titleEl = document.getElementById("cgPvTitle");
+      var closeBtn = document.getElementById("cgPvClose");
+      var dlEl = document.getElementById("cgPvDl");
+      if (!modal || !gallery || !bodyEl || !titleEl || !closeBtn || !dlEl) return;
+
+      var BLIND_NOTE = "※ 6~28쪽은 개인·금융사 정보 보호를 위해 블라인드 처리되어 있습니다. 전체 PDF는 아래 버튼으로 받아 보실 수 있습니다.";
+      var DOCS = {
+        checklist: {
+          title: "1쪽 무료 체크리스트",
+          pdf: "./cargosu-free-checklist-1p.pdf",
+          ga: "free_checklist_preview",
+          pages: [
+            { src: "./previews/checklist-p1.webp", w: 1100, h: 1557, alt: "신차 계약 전 무료 체크리스트 1쪽 미리보기" }
+          ],
+          blind: false, built: false
+        },
+        sample: {
+          title: "28쪽 무료 예시 자료",
+          pdf: "./cargosu-sample-report-28p.pdf",
+          ga: "free_sample_preview",
+          pages: [
+            { src: "./previews/sample-p1.webp", w: 1100, h: 1557, alt: "신차 종합 보고서 무료 예시 자료 1쪽 표지" },
+            { src: "./previews/sample-p2.webp", w: 1100, h: 1557, alt: "신차 종합 보고서 무료 예시 자료 2쪽 목차" },
+            { src: "./previews/sample-p3.webp", w: 1100, h: 1557, alt: "신차 종합 보고서 무료 예시 자료 3쪽" },
+            { src: "./previews/sample-p4.webp", w: 1200, h: 848, alt: "신차 종합 보고서 무료 예시 자료 4쪽 비교표" },
+            { src: "./previews/sample-p5.webp", w: 1100, h: 1557, alt: "신차 종합 보고서 무료 예시 자료 5쪽" }
+          ],
+          blind: true, built: false
+        }
+      };
+      var lastFocus = null;
+
+      function build(doc) {
+        if (doc.built) return;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < doc.pages.length; i++) {
+          var pg = doc.pages[i];
+          var fig = document.createElement("figure");
+          fig.className = "cg-pv-page";
+          var img = document.createElement("img");
+          img.src = pg.src;
+          img.alt = pg.alt;
+          img.width = pg.w;
+          img.height = pg.h;
+          img.loading = "eager";
+          img.decoding = "async";
+          img.draggable = false;
+          fig.appendChild(img);
+          frag.appendChild(fig);
+        }
+        if (doc.blind) {
+          var note = document.createElement("div");
+          note.className = "cg-pv-blind";
+          var ico = document.createElement("span");
+          ico.className = "cg-pv-blind-ico";
+          ico.setAttribute("aria-hidden", "true");
+          ico.textContent = "🔒";
+          var txt = document.createElement("p");
+          txt.className = "cg-pv-blind-txt";
+          txt.textContent = BLIND_NOTE;
+          note.appendChild(ico);
+          note.appendChild(txt);
+          frag.appendChild(note);
+        }
+        gallery.textContent = "";
+        gallery.appendChild(frag);
+        doc.built = true;
+      }
+
+      function open(key, trigger) {
+        var doc = DOCS[key];
+        if (!doc) return;
+        lastFocus = trigger || document.activeElement;
+        build(doc);
+        titleEl.textContent = doc.title;
+        dlEl.setAttribute("href", doc.pdf);
+        dlEl.setAttribute("download", "");
+        modal.hidden = false;
+        document.documentElement.classList.add("cg-pv-open");
+        bodyEl.scrollTop = 0;
+        if (typeof window.gtag === "function") window.gtag("event", doc.ga, { doc: key, pages: doc.pages.length });
+        try { closeBtn.focus({ preventScroll: true }); } catch (e) { try { closeBtn.focus(); } catch (e2) {} }
+      }
+
+      function close() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.documentElement.classList.remove("cg-pv-open");
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+        lastFocus = null;
+      }
+
+      document.addEventListener("click", function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target.closest("[data-cg-pv]") : null;
+        if (!t) return;
+        ev.preventDefault();
+        open(t.getAttribute("data-cg-pv"), t);
+      });
+      closeBtn.addEventListener("click", close);
+      bodyEl.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest(".cg-pv-page, .cg-pv-blind")) return;
+        close();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (modal.hidden) return;
+        if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); close(); }
+      });
+      window.cgOpenPv = open;
+      window.cgClosePv = close;
     })();
   </script>
   <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
