@@ -4830,6 +4830,14 @@
       }
     }
   </style>
+  <!-- Google Analytics 4 — 카고수 홈페이지 방문자 통계 (2027-01-02) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7L3G4SKWLP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7L3G4SKWLP', { anonymize_ip: true });
+  </script>
 </head>
 <body>
   <!-- 카고수 풀스크린 터치 표지 (2027-01-02) — 첫 진입 시 로고·슬로건을 먼저 보여 주고, 화면 아무 곳이나 터치/클릭(또는 Enter·Space)하면 0.4초 페이드아웃 후 ① 소개 탭이 열립니다. 이미 이번 세션에 들어온 적이 있거나 해시로 직접 진입하면 표지를 건너뜁니다. -->
@@ -11520,6 +11528,36 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         }
         if (k === "u" || k === "s" || k === "p") { ev.preventDefault(); ev.stopPropagation(); }
       }, true);
+    })();
+  </script>
+  <!-- 카고수 GA4 이벤트 추적 (2027-01-02): 무료 체크리스트/예시 자료 다운로드 클릭 · 신청 탭 진입 -->
+  <script>
+    (function () {
+      function cgGaEvent(name, params) {
+        if (typeof window.gtag !== "function") return;
+        window.gtag("event", name, params || {});
+      }
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a.cg-dl-box") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        var name = href.indexOf("cargosu-free-checklist-1p.pdf") >= 0 ? "free_checklist_download"
+          : href.indexOf("cargosu-sample-report-28p.pdf") >= 0 ? "free_sample_download" : "";
+        if (!name) return;
+        cgGaEvent(name, { link_url: a.href, link_text: (a.textContent || "").replace(/\s+/g, " ").trim() });
+      });
+      var applyTracked = false;
+      function watchApplyTab() {
+        if (applyTracked) return;
+        if (document.documentElement.getAttribute("data-cg-active-tab") === "apply") {
+          applyTracked = true;
+          cgGaEvent("apply_tab_view", { tab: "apply" });
+        }
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(watchApplyTab).observe(document.documentElement, { attributes: true, attributeFilter: ["data-cg-active-tab"] });
+      }
+      watchApplyTab();
     })();
   </script>
 </body>
