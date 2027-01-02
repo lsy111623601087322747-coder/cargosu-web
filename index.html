@@ -4652,6 +4652,12 @@
     .cg-est-tag { font-size: 13px; color: #334155; }
     .cg-est-amount { font-size: 27px; }
     .cg-est-amount small { font-size: 14px; color: #334155; }
+    .cg-est-oneline { display: inline-block; white-space: nowrap; }
+    /* 2027-01-02: 모바일 360~390px 에서도 '예상 비용: 100,000원 (VAT 포함)' 한 줄 유지 */
+    @media (max-width: 420px) {
+      .cg-est-amount { font-size: clamp(16px, 6vw, 27px); line-height: 1.4; }
+      .cg-est-amount small { font-size: 0.62em; }
+    }
     .cg-est-detail { font-size: 14px; line-height: 1.6; color: #334155; }
     .cg-est-split { border: 0; background: rgba(37,99,235,0.10); font-size: 14px; }
     .cg-est-assure { font-size: 13.5px; border-top: 1px dashed #BFDBFE; }
@@ -6484,7 +6490,7 @@
               <span class="cg-est-label">선택하신 서비스 · 예상 금액</span>
               <span class="cg-est-tag">VAT 포함 · 만 원 단위 · 전액 일시불</span>
             </div>
-            <div class="cg-est-amount" id="cgEstAmount">예상 비용: <strong>100,000원</strong> <small>(VAT 포함)</small></div>
+            <div class="cg-est-amount" id="cgEstAmount"><span class="cg-est-oneline">예상 비용: <strong>100,000원</strong> <small><span style="white-space:nowrap">(VAT 포함)</span></small></span></div>
             <div class="cg-est-detail" id="cgEstDetail"></div>
             <div class="cg-est-split" id="cgEstSplit" hidden></div>
             <div class="cg-est-extra" id="cgEstExtra" hidden>+ 장거리 실비 별도 협의 (⑤가격 메뉴 참고)</div>
@@ -9987,21 +9993,24 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       if (cgFarNoteEl) cgFarNoteEl.hidden = !(q.isAcc && cgState.far);
 
       // 2) 예상 비용 — 2027-01-02: 위쪽 중복 카드(#cgQuickCalc) 삭제 · '약' 제거 · 100,000원 표기
+      // 2027-01-02: (VAT 포함) 줄바꿈 방지 — 한 줄 span(nowrap)으로 감싸고 모바일 폰트 clamp 로 360px 한 줄 유지
       if (cgEstAmountEl) cgEstAmountEl.innerHTML = q.total > 0
-        ? "예상 비용: <strong>" + fmtWon(q.total) + "</strong> <small>(VAT 포함)</small>"
+        ? '<span class="cg-est-oneline">예상 비용: <strong>' + fmtWon(q.total) + '</strong> <small><span style="white-space:nowrap">(VAT 포함)</span></small></span>'
         : "예상 비용: <strong>② 서비스 선택에서 서비스를 선택해 주세요</strong>";
       if (cgEstExtraEl) {
         cgEstExtraEl.hidden = !q.far;
         cgEstExtraEl.textContent = q.far ? "+ 장거리 실비 별도 협의 (⑤가격 메뉴 참고)" : "";
       }
       const accName = q.accNight ? "계약 동행(현장 동행) · 야간(18시 이후)·주말·공휴일" : "계약 동행(현장 동행) · 평일 주간";
-      const parts = [];
-      if (q.reportFee > 0) parts.push("카고수 신차 종합 보고서 " + fmtWon(q.reportFee));
-      if (q.accFee > 0) parts.push(accName + " 기본 " + CG_BASE_HOURS + "시간 " + fmtWon(q.accFee));
-      if (q.deliveryFee > 0) parts.push("출고 동행 " + fmtWon(q.deliveryFee));
-      if (q.extraFee > 0) parts.push("추가 " + q.extraHours + "시간 × " + fmtWon(CG_EXTRA_HOUR_FEE) + " = " + fmtWon(q.extraFee));
-      if (q.paperFee > 0) parts.push("종이 인쇄본 우체국 등기 발송 " + fmtWon(q.paperFee));
-      if (cgEstDetailEl) cgEstDetailEl.textContent = parts.join(" + ");
+      // 2027-01-02: 내역이 1개뿐이면 총액과 같은 금액을 옆에 중복 표기하지 않음(예: 신차 종합 보고서 단독 → 이름만) · 2개 이상일 때만 항목별 금액 표시
+      const detailItems = [];
+      if (q.reportFee > 0) detailItems.push(["카고수 신차 종합 보고서", q.reportFee]);
+      if (q.accFee > 0) detailItems.push([accName + " 기본 " + CG_BASE_HOURS + "시간", q.accFee]);
+      if (q.deliveryFee > 0) detailItems.push(["출고 동행", q.deliveryFee]);
+      if (q.extraFee > 0) detailItems.push(["추가 " + q.extraHours + "시간 × " + fmtWon(CG_EXTRA_HOUR_FEE) + " = " + fmtWon(q.extraFee), null]);
+      if (q.paperFee > 0) detailItems.push(["종이 인쇄본 우체국 등기 발송", q.paperFee]);
+      const detailItemized = detailItems.length > 1;
+      if (cgEstDetailEl) cgEstDetailEl.textContent = detailItems.map((it) => (detailItemized && it[1] !== null) ? it[0] + " " + fmtWon(it[1]) : it[0]).join(" + ");
       if (cgEstSplitEl) {
         if (q.isAcc) {
           cgEstSplitEl.hidden = false;
