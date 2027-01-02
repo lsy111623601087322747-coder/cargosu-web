@@ -5866,7 +5866,7 @@
           <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="1" aria-label="1 기본자료 입력 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">1</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">기본자료 입력</strong></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
           <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="2" aria-label="2 서비스 선택 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">2</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">서비스 선택</strong><span class="cg-stepflow-d"> — 종합 보고서·계약 동행·출고 동행·예상 금액 VAT 포함</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
           <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="3" aria-label="3 약관 동의 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">3</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">약관 동의</strong><span class="cg-stepflow-d"> — 취소·환불·유효기간 등 주요 조건 확인</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
-          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="4" aria-label="4 신청 접수 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">4</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">신청 접수</strong><span class="cg-stepflow-d"> — 신청 접수하기 누르면 접수번호 즉시 발급</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
+          <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="4" aria-label="4 신청 접수 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">4</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">신청 접수</strong><span class="cg-stepflow-d"> — 신청 접수번호 받기 누르면 접수번호 즉시 발급</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
           <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="5" aria-label="5 결제 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">5</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">결제</strong><span class="cg-stepflow-d"> — 접수번호 확인 후 카드·간편결제(페이앱) 또는 무통장 입금 (장거리·추가 옵션 등 변동 건은 접수 후 확정 금액 안내)</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
           <li class="cg-stepflow-item"><button type="button" class="cg-stepflow-btn" data-cg-jump="6" aria-label="6 계약서 발송 위치로 이동"><span class="cg-stepflow-no" aria-hidden="true">6</span><span class="cg-stepflow-txt"><strong class="cg-stepflow-t">계약서 발송</strong><span class="cg-stepflow-d"> — 결제 완료 직후 계약서 PDF를 이메일·카카오톡으로 발송</span></span><span class="cg-stepflow-go" aria-hidden="true">이동 ›</span></button></li>
         </ol>
@@ -6560,12 +6560,12 @@
         </div>
 
         <!-- ── STEP 4: 신청 접수 ─────────────────────────────────── -->
-        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>신청 접수</strong><span class="t-sub">입력·동의를 마치고 [📨 신청 접수하기]를 누르면 접수번호가 바로 발급됩니다 · 접수번호 확인 후 아래 ⑤ 결제로 진행해 주세요</span></div></div>
+        <div class="cg-ticket" id="cgStep4"><span class="cg-ticket-no">④</span><div><strong>신청 접수</strong></div></div>
 
         <div class="cg-block" id="cgOutputBlock">
           <div class="cg-submit-box" id="cgSubmitBox">
             <div class="cg-submit-title">4-1. 신청 내용 확인 후 버튼 한 번으로 접수해 주세요</div>
-            <button type="button" class="cg-submit-btn" id="cgSubmitBtn">📨 신청 접수하기</button>
+            <button type="button" class="cg-submit-btn" id="cgSubmitBtn">📨 신청 접수번호 받기</button>
             <div class="cg-submit-note" id="cgSubmitNote">※ 버튼을 누르면 접수번호가 즉시 발급되고, 상담 담당자(에스와이(SY)글로벌 카고수)에게 접수 알림이 바로 전달됩니다. 이메일을 입력하셨다면 접수 확인 안내가 입력하신 이메일로 자동 발송됩니다. 입력하신 정보는 상담·견적·자료 발송 목적으로만 사용됩니다.</div>
             <div class="cg-submit-msg" id="cgSubmitMsg" role="status" aria-live="polite" hidden></div>
           </div>
@@ -11022,7 +11022,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
 
     // ════════════════════════════════════════════════════════════════════════
     // 카고수 v24 — 원클릭 자동 접수 (Google Sheets + Apps Script 웹앱)
-    //   · CARGOSU_API_URL 이 비어 있으면 [신청 접수하기] 클릭 시 비상용(문자·이메일) 안내로 폴백
+    //   · CARGOSU_API_URL 이 비어 있으면 [신청 접수번호 받기] 클릭 시 비상용(문자·이메일) 안내로 폴백
     //   · POST는 CORS preflight 회피를 위해 Content-Type: text/plain 으로 JSON 전송
     // ════════════════════════════════════════════════════════════════════════
     const CG_API_READY = typeof CARGOSU_API_URL === "string" && /^https?:\/\//.test(CARGOSU_API_URL.trim());
@@ -11141,7 +11141,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       if (payBlock) payBlock.hidden = false;
       cgShowSubmitMsg("", "");
       const btn = document.getElementById("cgSubmitBtn");
-      if (btn) { btn.disabled = false; btn.textContent = "📨 신청 접수하기"; }
+      if (btn) { btn.disabled = false; btn.textContent = "📨 신청 접수번호 받기"; }
       try { if (box && box.scrollIntoView) box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
     }
 
@@ -11194,7 +11194,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         res = await resp.json();
       } catch (err) { res = null; }
       cgSubmitting = false;
-      if (btn) { btn.disabled = false; btn.textContent = "📨 신청 접수하기"; }
+      if (btn) { btn.disabled = false; btn.textContent = "📨 신청 접수번호 받기"; }
       if (!res || res.ok !== true || !res.id) {
         const errMsg = res && res.error ? String(res.error) : "";
         cgShowSubmitMsg((errMsg ? "접수하지 못했습니다: " + errMsg + "<br>" : "접수 중 일시적인 네트워크 오류가 발생했습니다.<br>") + "잠시 후 다시 시도하시거나, 아래 <strong>[문자·이메일로 직접 보내기]</strong>로 보내 주세요.", "is-err");
@@ -11216,7 +11216,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       if (again) again.addEventListener("click", cgResetSubmit);
       if (!CG_API_READY) {
         const note = document.getElementById("cgSubmitNote");
-        if (note) note.innerHTML = "※ 지금은 자동 접수 서버가 연결되기 전입니다. [신청 접수하기]를 누르면 <strong>문자·이메일로 직접 보내기</strong> 안내가 열립니다.";
+        if (note) note.innerHTML = "※ 지금은 자동 접수 서버가 연결되기 전입니다. [신청 접수번호 받기]를 누르면 <strong>문자·이메일로 직접 보내기</strong> 안내가 열립니다.";
         cgRevealFallback(false);
       }
     })();
