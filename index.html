@@ -5170,6 +5170,34 @@
       .cg-ask-field input::placeholder, .cg-ask-field textarea::placeholder { font-size: 13px; }
       .cg-ask-sum-row { grid-template-columns: 68px minmax(0, 1fr); }
     }
+
+    /* ── ⑤ 가격: 🎁 지인 추천 이벤트 카드 (v24.3 · 2027-01-02) ─────────── */
+    .cg-referral-card {
+      margin: 14px 0 0; padding: 14px 14px 13px; border-radius: 16px;
+      border: 1.5px solid #F5C451; background: #FFFBEB;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    }
+    .cg-referral-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .cg-referral-title { margin: 0; font-size: 17px; font-weight: 900; color: #78350F; letter-spacing: -0.02em; line-height: 1.3; }
+    .cg-referral-tag { font-size: 12px; font-weight: 800; color: #92400E; background: #FEF3C7; border: 1px solid #FCD34D; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+    .cg-referral-lead { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #1F2937; line-height: 1.55; word-break: keep-all; }
+    .cg-referral-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+    .cg-referral-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; line-height: 1.55; color: #1F2937; word-break: keep-all; }
+    .cg-referral-list li > b { display: inline-block; font-size: 12.5px; font-weight: 800; color: #92400E; background: #FEF3C7; border-radius: 8px; padding: 2px 6px; text-align: center; white-space: nowrap; }
+    .cg-referral-list li strong { color: #0F172A; font-weight: 800; }
+    .cg-referral-list .cg-ref-price { font-weight: 900; color: #B45309; white-space: nowrap; }
+    .cg-referral-list .cg-ref-small { display: inline-block; white-space: nowrap; font-size: 12.5px; color: #57534E; }
+    .cg-referral-note { margin: 0; font-size: 12.5px; line-height: 1.6; color: #57534E; word-break: keep-all; }
+    @media (max-width: 360px) {
+      .cg-referral-list li { grid-template-columns: 86px minmax(0, 1fr); gap: 6px; font-size: 13.5px; }
+    }
+
+    /* ── ⑥ 신청: 추천인(선택) 입력칸 (v24.3 · 2027-01-02) ────────────── */
+    .cg-referral-field { margin-top: 8px; }
+    .cg-referral-field input { width: 100%; box-sizing: border-box; }
+    .cg-referral-applied { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #FFFBEB; border: 1px solid #FCD34D; font-size: 13px; font-weight: 700; line-height: 1.55; color: #78350F; word-break: keep-all; }
+    .cg-referral-applied[hidden] { display: none; }
+    .cg-referral-hint { margin-top: 5px; font-size: 12.5px; line-height: 1.55; color: #475569; word-break: keep-all; }
   </style>
   <!-- Google Analytics 4 — 카고수 홈페이지 방문자 통계 (2027-01-02) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7L3G4SKWLP"></script>
@@ -5871,6 +5899,19 @@
         <p class="cg-lp-note cg-price-launch-note">※ 초기 런칭 기념 특가(정가 전환 시 사전 공지)</p>
       </div>
 
+      <div class="cg-referral-card sy-anchor" id="cgReferralEvent" aria-label="지인 추천 이벤트">
+        <div class="cg-referral-head">
+          <h3 class="cg-referral-title">🎁 지인 추천 이벤트</h3>
+          <span class="cg-referral-tag">기존 고객 소개 한정</span>
+        </div>
+        <p class="cg-referral-lead">기존 고객 소개로 신청하시면</p>
+        <ul class="cg-referral-list">
+          <li><b>추천받은 분</b><span><strong>카고수 신차 종합 보고서</strong> 10,000원 할인 → <span class="cg-ref-price">90,000원</span> <small class="cg-ref-small">(VAT 포함 · 기존 100,000원)</small></span></li>
+          <li><b>추천해 준 분</b><span><strong>메가커피 아메리카노 모바일 쿠폰 1매</strong> <small>(지인 입금·발송 확인 후 지급)</small></span></li>
+        </ul>
+        <p class="cg-referral-note">※ 영업소·카마스터 추천 제외 · 지인 입금·발송 확인 후 지급 · 추천인 확인 시 적용. <strong>⑥ 신청·계약·결제</strong>의 <strong>추천인 (선택)</strong> 1칸에 기존 고객의 접수번호 또는 성함 + 휴대폰 뒷 4자리를 입력해 주세요.</p>
+      </div>
+
       <nav class="cg-tabnav" aria-label="⑤ 가격과 서비스 하단 이동">
         <a class="cg-tabnav-btn is-prev" href="#cargosuAccompany"><span class="cg-tabnav-dir">← 이전</span><span class="cg-tabnav-name">④ 동행서비스</span></a>
         <a class="cg-tabnav-btn is-next is-primary" href="#cargosuApply"><span class="cg-tabnav-dir">다음 →</span><span class="cg-tabnav-name">⑥ 신청·계약·결제</span></a>
@@ -6499,6 +6540,17 @@
             <div class="attach-list" id="cgFileList"></div>
             <div class="attach-note">현장·차량 사진, 견적서·계약서 초안 등은 접수 후 담당자가 안내드리는 문자·카톡·이메일로 보내 주세요. (파일 자체는 자동 접수에 포함되지 않으며, 선택하신 파일 이름 목록만 접수 내용에 함께 표시됩니다.)</div>
           </div>
+
+        <!-- ── 1-10. 지인 추천인 (선택) — v24.3 (2027-01-02) ───────────────── -->
+        <div class="cg-block sy-anchor" id="cgReferrerBlock" aria-label="지인 추천인 (선택)">
+          <div class="cg-label">1-10. 추천인 (선택) — 기존 고객 소개로 신청하시는 경우에만 입력</div>
+          <div class="inq-field cg-referral-field">
+            <label for="cgReferrer">추천인 (선택) <small style="color:var(--muted);font-weight:600;">※ 기존 고객의 접수번호 또는 성함 + 휴대폰 뒷 4자리 · 모르시면 비워 두세요</small></label>
+            <input id="cgReferrer" type="text" maxlength="60" placeholder="예: CG-270102-01 또는 김철수 1234" autocomplete="off" autocapitalize="none" spellcheck="false" />
+          </div>
+          <div class="cg-referral-applied" id="cgReferralApplied" hidden>※ 추천인 확인 시 종합 보고서 10,000원 할인(90,000원) 적용 · 추천인께 메가커피 쿠폰 발송</div>
+          <div class="cg-referral-hint">※ 추천인은 담당자가 확인 후 적용합니다. 영업소·카마스터 추천은 제외이며, 추천인께는 지인 입금·발송 확인 후 메가커피 아메리카노 쿠폰 1매를 보내드립니다.</div>
+        </div>
 
         <!-- ── STEP 2: 서비스 선택 · 예상 금액 확인 ───────────────────── -->
         <div class="cg-ticket" id="cgStep0"><span class="cg-ticket-no">②</span><div><strong>서비스 선택</strong></div></div>
@@ -11091,7 +11143,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         car = ["차종 미정", val("cgTyYearKm") ? "연 " + val("cgTyYearKm") : ""].filter(Boolean).join(" / ");
       }
       if (!car) car = "미정";
-      return {
+      const payload = {
         name: val("cgName"),
         phone: val("cgPhone"),
         email: email,
@@ -11108,6 +11160,10 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         pay: cgState.pay === "card" ? "card" : "bank",
         hopeWhen: val("cgHopeWhen")
       };
+      // v24.3 🎁 지인 추천인 (선택) — 입력한 경우에만 전송 (빈 값이면 서버로 보내지 않음 · 금액 자동 할인 없음)
+      const referrerText = val("cgReferrer");
+      if (referrerText) payload.referrer = referrerText;
+      return payload;
     }
 
     function cgShowSubmitMsg(html, cls) {
@@ -11134,7 +11190,7 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       const metaEl = document.getElementById("cgDoneMeta");
       const payEl = document.getElementById("cgDonePay");
       if (noEl) noEl.textContent = res.id;
-      if (metaEl) metaEl.textContent = "성함 " + (res.maskedName || "") + " · 상태 " + (res.status || "접수중") + " · 접수일 " + (res.date || "") + " · 예상 금액 " + fmtWon(q.total) + " (VAT 포함)";
+      if (metaEl) metaEl.textContent = "성함 " + (res.maskedName || "") + " · 상태 " + (res.status || "접수중") + " · 접수일 " + (res.date || "") + " · 예상 금액 " + fmtWon(q.total) + " (VAT 포함)" + (res.referrer ? " · 지인 추천 " + res.referrer : "");
       if (payEl) {
         let html = "";
         if (cgState.pay === "card") {
@@ -11250,6 +11306,17 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         if (note) note.innerHTML = "※ 지금은 자동 접수 서버가 연결되기 전입니다. [신청 접수번호 받기]를 누르면 <strong>문자·이메일로 직접 보내기</strong> 안내가 열립니다.";
         cgRevealFallback(false);
       }
+    })();
+
+    // 🎁 지인 추천인 (선택) — 입력한 때만 할인 안내 한 줄 표시 (입력만으로 금액을 깎지 않음 · 추천인 확인 시 적용)
+    (function initCgReferrer() {
+      const inEl = document.getElementById("cgReferrer");
+      const noteEl = document.getElementById("cgReferralApplied");
+      if (!inEl || !noteEl) return;
+      const sync = () => { noteEl.hidden = !String(inEl.value || "").trim(); };
+      inEl.addEventListener("input", sync);
+      inEl.addEventListener("change", sync);
+      sync();
     })();
 
     // ── 카고수 v24.1: ⑧ 접수 현황 — 고객 본인 조회(기본) / 운영자 전체 보드(PIN 인증 후) ──
