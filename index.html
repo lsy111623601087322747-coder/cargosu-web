@@ -5720,7 +5720,10 @@
     <!-- ============ 03. 종합 보고서 ============ -->
     <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuService" data-cg-tab="service" hidden aria-label="종합 보고서 — 카고수 신차 종합 보고서">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="03">종합 보고서</h2>
+        <div class="cg-intro-title-row">
+          <h2 class="cg-sec-title" data-num="03">종합 보고서</h2>
+          <a class="cg-cf-btn" id="cgVidZeroBtn" data-cg-vid="mR-AWBNQnvo" data-cg-vid-title="4방식 비교 영상" data-cg-vid-ga="vid_zero_modal_open" href="https://youtube.com/shorts/mR-AWBNQnvo" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="cgVidModal"><span class="cg-cf-play" aria-hidden="true">▶</span><span>4방식 비교 영상 (55초)</span></a>
+        </div>
         <p>카고수 신차 종합 보고서 — 13가지 맞춤 항목을 고객님이 결정하는 4단계 순서 그대로 담았습니다.</p>
         <p class="cg-sec-sample-note">바로 아래에서 실제 28쪽 무료 예시 보고서와 1쪽 무료 체크리스트를 먼저 이미지로 확인하실 수 있습니다. 미리보기로 확인하신 뒤 원하시면 PDF로 내려받으실 수 있습니다. <a href="#cgSampleBox">무료 미리보기 바로 가기 ↓</a></p>
       </div>
@@ -5924,7 +5927,10 @@
     <!-- ============ 06. 신청 · 계약 · 결제 ============ -->
     <section class="cg-sec sy-anchor cg-tab-panel" id="cargosuApply" data-cg-tab="apply" hidden aria-label="신청·계약·결제">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
+        <div class="cg-intro-title-row">
+          <h2 class="cg-sec-title" data-num="06">신청·계약·결제</h2>
+          <a class="cg-cf-btn" id="cgVidVoiceBtn" data-cg-vid="32qYHzMhwRI" data-cg-vid-title="말로 신청 안내" data-cg-vid-ga="vid_voice_modal_open" href="https://youtube.com/shorts/32qYHzMhwRI" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="cgVidModal"><span class="cg-cf-play" aria-hidden="true">▶</span><span>말로 신청 안내 (30초)</span></a>
+        </div>
         <p>① 기본자료 입력부터 ⑥ 계약서 발송까지, 아래 순서대로 진행해 주세요.</p>
       </div>
 
@@ -12066,6 +12072,77 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       });
       window.cgOpenCf = openModal;
       window.cgCloseCf = closeModal;
+    })();
+  </script>
+  <!-- 카고수 ③·⑥ 탭 영상 모달 (2027-01-02) — ① 소개 CF 모달과 같은 디자인·같은 방식(버튼을 눌렀을 때만 iframe 생성). 닫기 버튼·배경 터치·Esc로 닫으며 닫으면 재생을 멈춥니다. -->
+  <div class="cg-cf-modal" id="cgVidModal" role="dialog" aria-modal="true" aria-label="카고수 영상" hidden>
+    <div class="cg-cf-card">
+      <div class="cg-cf-bar">
+        <p class="cg-cf-title">카고수 <em id="cgVidTitle">영상</em></p>
+        <button type="button" class="cg-cf-close" id="cgVidClose" aria-label="영상 닫기">✕</button>
+      </div>
+      <div class="cg-cf-frame" id="cgVidFrame"></div>
+      <a class="cg-cf-link" id="cgVidLink" href="#" target="_blank" rel="noopener">유튜브에서 크게 보기 ↗</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var modal = document.getElementById("cgVidModal");
+      var frame = document.getElementById("cgVidFrame");
+      var titleEl = document.getElementById("cgVidTitle");
+      var linkEl = document.getElementById("cgVidLink");
+      var closeBtn = document.getElementById("cgVidClose");
+      if (!modal || !frame || !titleEl || !linkEl || !closeBtn) return;
+      var buttons = document.querySelectorAll("[data-cg-vid]");
+      if (!buttons.length) return;
+      var current = null;
+      var lastFocus = null;
+      function openModal(btn, ev) {
+        if (ev) ev.preventDefault();
+        var vid = btn.getAttribute("data-cg-vid");
+        if (!vid) return;
+        var name = btn.getAttribute("data-cg-vid-title") || "영상";
+        lastFocus = document.activeElement;
+        current = vid;
+        frame.innerHTML = "";
+        var ifr = document.createElement("iframe");
+        ifr.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&playsinline=1&rel=0";
+        ifr.title = "카고수 " + name;
+        ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        ifr.setAttribute("allowfullscreen", "");
+        ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        frame.appendChild(ifr);
+        titleEl.textContent = name;
+        modal.setAttribute("aria-label", "카고수 " + name);
+        linkEl.href = "https://youtube.com/shorts/" + vid;
+        modal.hidden = false;
+        document.documentElement.classList.add("cg-cf-open");
+        if (typeof window.gtag === "function") window.gtag("event", btn.getAttribute("data-cg-vid-ga") || "vid_modal_open", { video_id: vid, label: name });
+        try { closeBtn.focus(); } catch (e) {}
+      }
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        frame.innerHTML = "";
+        current = null;
+        document.documentElement.classList.remove("cg-cf-open");
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      }
+      Array.prototype.forEach.call(buttons, function (btn) {
+        btn.addEventListener("click", function (ev) { openModal(btn, ev); });
+      });
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (ev) { if (ev.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (ev) {
+        if (modal.hidden) return;
+        if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); closeModal(); }
+      });
+      window.cgOpenVid = function (vid) {
+        var sel = vid ? '[data-cg-vid="' + vid + '"]' : null;
+        var btn = sel ? document.querySelector(sel) : buttons[0];
+        if (btn) openModal(btn, null);
+      };
+      window.cgCloseVid = closeModal;
     })();
   </script>
   <!-- 카고수 ② FAQ 하단 초간단 문의란 — 1:1 비공개 접수 (v24.2 action=quick_inquiry) · GA4 quick_inquiry_submit -->
