@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1933" />
+  <title>개인정보처리방침 | 카고수(CARGOSU)</title>
+  <meta name="description" content="카고수(CARGOSU) 개인정보처리방침 — 에스와이(SY)글로벌이 운영하는 카고수 웹사이트·앱의 개인정보 수집 항목, 이용 목적, 보유·파기, 제3자 제공, 이용자 권리 안내. 시행일 2027년 1월 2일." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://cargosu.sy-global.kr/privacy.html" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="카고수(CARGOSU)" />
+  <meta property="og:title" content="개인정보처리방침 | 카고수(CARGOSU)" />
+  <meta property="og:description" content="카고수(CARGOSU)가 수집하는 개인정보 항목과 이용 목적, 보유·파기, 이용자 권리를 안내합니다." />
+  <meta property="og:url" content="https://cargosu.sy-global.kr/privacy.html" />
+  <meta property="og:image" content="https://cargosu.sy-global.kr/og-cargosu-2027.png" />
+  <style>
+    :root {
+      --navy: #0b1933;
+      --navy-2: #0b1f3a;
+      --navy-3: #122e56;
+      --gold: #d4af37;
+      --gold-soft: #f3d98b;
+      --blue: #2563eb;
+      --blue-d: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-line: #bfdbfe;
+      --ink: #111827;
+      --muted: #334155;
+      --dim: #475569;
+      --line: #d6e2f5;
+      --line-soft: #e2e8f0;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(900px 520px at 50% -10%, rgba(37, 99, 235, 0.10), transparent 62%),
+        var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--blue-d); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+    /* ── 상단 바 ─────────────────────────────────────────────── */
+    .pv-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .pv-topbar-in {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pv-brand { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; }
+    .pv-brand-ko { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; color: var(--navy); line-height: 1; }
+    .pv-brand-en { font-size: 12.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--blue); line-height: 1; }
+    .pv-home {
+      display: inline-flex; align-items: center; gap: 4px;
+      min-height: 36px; padding: 6px 13px;
+      border-radius: 999px; background: var(--navy); color: #ffffff;
+      font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+    }
+    .pv-home:hover { background: var(--navy-3); }
+
+    /* ── 히어로 ──────────────────────────────────────────────── */
+    .pv-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #071224 0%, #0b1f3a 55%, #122e56 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px 62px;
+    }
+    .pv-hero::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 62% 46% at 12% 6%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 70%),
+        radial-gradient(ellipse 72% 56% at 90% 98%, rgba(66, 134, 228, 0.22) 0%, rgba(66, 134, 228, 0) 72%);
+    }
+    .pv-hero-frame {
+      position: absolute; inset: 12px; border: 1px solid rgba(212, 175, 55, 0.26); border-radius: 4px; pointer-events: none;
+    }
+    .pv-hero-in { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+    .pv-eyebrow {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.28em; padding-left: 0.28em;
+      color: var(--gold); white-space: nowrap; line-height: 1.2;
+    }
+    .pv-eyebrow::before, .pv-eyebrow::after {
+      content: ""; display: block; width: 26px; height: 1px;
+    }
+    .pv-eyebrow::before { background: linear-gradient(90deg, rgba(212, 175, 55, 0), var(--gold)); }
+    .pv-eyebrow::after { background: linear-gradient(90deg, var(--gold), rgba(212, 175, 55, 0)); }
+    .pv-hero h1 {
+      margin: 12px 0 0;
+      font-size: clamp(30px, 8.4vw, 46px);
+      font-weight: 900; letter-spacing: -0.03em; line-height: 1.2;
+      text-shadow: 0 0 38px rgba(212, 175, 55, 0.20), 0 10px 30px rgba(2, 8, 20, 0.55);
+    }
+    .pv-hero-sub {
+      margin: 12px auto 0; max-width: 560px;
+      font-size: 14.5px; font-weight: 500; line-height: 1.65; color: rgba(226, 235, 250, 0.9);
+    }
+    .pv-hero-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 18px;
+    }
+    .pv-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.10);
+      color: var(--gold-soft); font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    }
+    .pv-pill.is-blue { border-color: rgba(147, 197, 253, 0.4); background: rgba(37, 99, 235, 0.22); color: #dbeafe; }
+
+    /* ── 본문 카드 ───────────────────────────────────────────── */
+    .pv-main { padding: 0 14px 28px; }
+    .pv-card {
+      position: relative;
+      max-width: 820px;
+      margin: -30px auto 0;
+      padding: 24px 18px 22px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.10);
+    }
+
+    /* 운영자 요약 */
+    .pv-op {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 14px 14px 10px;
+    }
+    .pv-op-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 8px;
+    }
+    .pv-op-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--blue); }
+    .pv-op dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 10px; }
+    .pv-op dt { font-size: 12.5px; font-weight: 800; color: var(--dim); line-height: 1.55; }
+    .pv-op dd { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+    .pv-op dd a { font-weight: 800; text-decoration: none; }
+
+    /* 목차 */
+    .pv-toc { margin-top: 18px; }
+    .pv-toc-title { font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 8px; }
+    .pv-toc ol {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .pv-toc a {
+      display: flex; align-items: baseline; gap: 6px;
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--blue-soft); border: 1px solid #dbeafe;
+      color: #1e3a8a; font-size: 12.5px; font-weight: 700; text-decoration: none; line-height: 1.4;
+    }
+    .pv-toc a:hover { background: #dbeafe; }
+    .pv-toc a b { flex: 0 0 auto; font-size: 11.5px; font-weight: 900; color: var(--blue-d); }
+
+    /* 조문 */
+    .pv-sec { margin-top: 26px; scroll-margin-top: 14px; }
+    .pv-sec + .pv-sec { padding-top: 22px; border-top: 1px solid var(--line-soft); }
+    .pv-sec h2 {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 17px; font-weight: 900; color: var(--navy); line-height: 1.4; letter-spacing: -0.02em;
+    }
+    .pv-no {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 24px; margin-top: 1px; padding: 0 6px;
+      border-radius: 8px; background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff; font-size: 12px; font-weight: 900; letter-spacing: 0;
+    }
+    .pv-sec h3 {
+      margin: 14px 0 6px; font-size: 14px; font-weight: 800; color: #1e3a8a;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pv-sec h3::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
+    .pv-sec p { margin: 6px 0; color: var(--muted); font-size: 14.5px; }
+    .pv-sec ul, .pv-sec ol.pv-list { margin: 6px 0 6px 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+    .pv-sec li { margin: 3px 0; }
+    .pv-sec li::marker { color: var(--blue); font-weight: 800; }
+    .pv-sec strong { color: var(--ink); font-weight: 800; }
+
+    .pv-note {
+      margin-top: 10px; padding: 10px 12px;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+      font-size: 13px; line-height: 1.62; color: #78350f;
+    }
+    .pv-note.is-blue { background: var(--blue-soft); border-color: var(--blue-line); color: #1e3a8a; }
+    .pv-note strong { color: inherit; }
+
+    /* 수집 항목 카드 */
+    .pv-items { display: grid; gap: 9px; margin-top: 8px; }
+    .pv-item {
+      border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px 10px;
+      background: #ffffff;
+    }
+    .pv-item-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 4px; }
+    .pv-tag {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; line-height: 1.35; white-space: nowrap;
+    }
+    .pv-tag.is-req { background: #1d4ed8; color: #ffffff; }
+    .pv-tag.is-opt { background: #e0e7ff; color: #3730a3; }
+    .pv-tag.is-auto { background: #fef3c7; color: #92400e; }
+    .pv-item-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .pv-item-body { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    .pv-item-body b { color: var(--ink); font-weight: 800; }
+    .pv-item-body + .pv-item-body { margin-top: 2px; }
+
+    /* 표 (위탁·국외 이전 등) */
+    .pv-table-wrap { margin-top: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.pv-table {
+      width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55;
+      min-width: 320px;
+    }
+    table.pv-table th, table.pv-table td {
+      padding: 9px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top;
+    }
+    table.pv-table th { background: var(--blue-soft); color: #1e3a8a; font-weight: 800; white-space: nowrap; }
+    table.pv-table td { color: var(--muted); background: #ffffff; }
+    table.pv-table td b { color: var(--ink); }
+
+    /* 모바일에서는 표를 카드로 펼쳐 좌우 잘림 없이 표시 */
+    @media (max-width: 559px) {
+      .pv-table-wrap { overflow-x: visible; }
+      table.pv-table { min-width: 0; display: block; }
+      table.pv-table thead { display: none; }
+      table.pv-table tbody { display: grid; gap: 9px; }
+      table.pv-table tr { display: block; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: #ffffff; }
+      table.pv-table td { display: block; width: 100%; border: 0; border-top: 1px dashed #dbeafe; padding: 8px 11px; font-size: 13.5px; }
+      table.pv-table td:first-child { border-top: 0; background: var(--blue-soft); }
+      table.pv-table td::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: 11.5px; font-weight: 800; color: var(--blue-d); }
+    }
+
+    /* 문의 박스 */
+    .pv-contact {
+      margin-top: 10px; padding: 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, #071224 0%, #0b1f3a 55%, #122e56 100%);
+      color: #ffffff;
+    }
+    .pv-contact-title { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 6px; }
+    .pv-contact-name { font-size: 16px; font-weight: 900; line-height: 1.45; }
+    .pv-contact-lines { margin-top: 6px; display: grid; gap: 3px; font-size: 14px; color: #dbe6f7; }
+    .pv-contact-lines a { color: #ffffff; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+    .pv-contact-lines span.k { display: inline-block; min-width: 58px; color: #93c5fd; font-size: 12.5px; font-weight: 700; }
+
+    .pv-back {
+      display: flex; justify-content: center; margin-top: 24px;
+    }
+    .pv-back a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 48px; padding: 10px 22px; border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff;
+      font-size: 14.5px; font-weight: 800; text-decoration: none;
+    }
+
+    /* 푸터 */
+    .pv-foot {
+      background: #071224; color: #b8c4d8; padding: 26px 18px 30px; font-size: 12.5px; line-height: 1.75;
+    }
+    .pv-foot-in { max-width: 820px; margin: 0 auto; }
+    .pv-foot-brand { font-size: 14px; font-weight: 900; color: #ffffff; }
+    .pv-foot-brand em { font-style: normal; color: var(--gold); }
+    .pv-foot a { color: #dbeafe; text-decoration: none; font-weight: 700; }
+    .pv-foot a:hover { text-decoration: underline; }
+    .pv-foot-links { margin: 8px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .pv-foot-copy { margin-top: 12px; color: #7f8ea8; font-size: 11.5px; }
+
+    @media (min-width: 560px) {
+      .pv-card { padding: 30px 28px 28px; }
+      .pv-toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pv-items { grid-template-columns: 1fr 1fr; }
+      .pv-items .pv-item.is-wide { grid-column: 1 / -1; }
+    }
+    @media (max-width: 359px) {
+      .pv-toc ol { grid-template-columns: 1fr; }
+      .pv-op dl { grid-template-columns: 1fr; gap: 0; }
+      .pv-op dt { margin-top: 6px; }
+    }
+    @media print {
+      body { background: #ffffff; }
+      .pv-topbar, .pv-back { display: none; }
+      .pv-hero { background: #0b1933 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .pv-card { box-shadow: none; margin-top: 0; border: 0; }
+      .pv-sec { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="pv-topbar">
+  <div class="pv-topbar-in">
+    <a class="pv-brand" href="/" aria-label="카고수(CARGOSU) 홈페이지">
+      <span class="pv-brand-ko">카고수</span><span class="pv-brand-en">CARGOSU</span>
+    </a>
+    <a class="pv-home" href="/">카고수 홈 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<section class="pv-hero" aria-labelledby="pvTitle">
+  <span class="pv-hero-frame" aria-hidden="true"></span>
+  <div class="pv-hero-in">
+    <p class="pv-eyebrow">CARGOSU · PRIVACY POLICY</p>
+    <h1 id="pvTitle">개인정보처리방침</h1>
+    <p class="pv-hero-sub">에스와이(SY)글로벌이 운영하는 카고수(CARGOSU) 웹사이트와 앱이 이용자의 개인정보를 어떻게 수집하고, 이용하고, 보호하는지 안내합니다.</p>
+    <div class="pv-hero-meta">
+      <span class="pv-pill">시행일 2027년 1월 2일</span>
+      <span class="pv-pill is-blue">버전 1.0</span>
+      <span class="pv-pill is-blue">운영: 에스와이(SY)글로벌</span>
+    </div>
+  </div>
+</section>
+
+<main class="pv-main">
+  <article class="pv-card">
+
+    <section class="pv-op" aria-label="운영자 정보">
+      <div class="pv-op-title">운영자 및 문의처</div>
+      <dl>
+        <dt>상호·운영자</dt>
+        <dd>에스와이(SY)글로벌 (카고수 CARGOSU)</dd>
+        <dt>대표·책임자</dt>
+        <dd>이상윤 (개인정보 보호책임자)</dd>
+        <dt>사업자등록번호</dt>
+        <dd>664-50-01040 · 통신판매업 신고 제 2026-부천오정-0480호</dd>
+        <dt>사업장 주소</dt>
+        <dd>경기도 부천시 오정구 신흥로441번길 46, 4층 (삼정동)</dd>
+        <dt>대표전화</dt>
+        <dd><a href="tel:010-5590-8204">010-5590-8204</a></dd>
+        <dt>이메일</dt>
+        <dd><a href="mailto:lsy1116236@naver.com">lsy1116236@naver.com</a></dd>
+        <dt>적용 대상</dt>
+        <dd>카고수 웹사이트(<a href="https://cargosu.sy-global.kr/">cargosu.sy-global.kr</a>) 및 카고수 Android 앱</dd>
+      </dl>
+    </section>
+
+    <nav class="pv-toc" aria-label="목차">
+      <div class="pv-toc-title">목차</div>
+      <ol>
+        <li><a href="#s01"><b>01</b>목적</a></li>
+        <li><a href="#s02"><b>02</b>수집 항목·방법</a></li>
+        <li><a href="#s03"><b>03</b>처리 목적</a></li>
+        <li><a href="#s04"><b>04</b>보유 기간·파기</a></li>
+        <li><a href="#s05"><b>05</b>제3자 제공</a></li>
+        <li><a href="#s06"><b>06</b>위탁·국외 이전</a></li>
+        <li><a href="#s07"><b>07</b>쿠키·접속 통계</a></li>
+        <li><a href="#s08"><b>08</b>이용자 권리</a></li>
+        <li><a href="#s09"><b>09</b>앱·삭제 요청</a></li>
+        <li><a href="#s10"><b>10</b>안전성 확보 조치</a></li>
+        <li><a href="#s11"><b>11</b>만 14세 미만 아동</a></li>
+        <li><a href="#s12"><b>12</b>보호책임자·문의</a></li>
+        <li><a href="#s13"><b>13</b>권익 침해 구제</a></li>
+        <li><a href="#s14"><b>14</b>방침의 변경</a></li>
+      </ol>
+    </nav>
+
+    <section class="pv-sec" id="s01">
+      <h2><span class="pv-no">01</span>목적</h2>
+      <p>에스와이(SY)글로벌(이하 “회사”)은 「개인정보 보호법」 등 관계 법령에 따라 카고수(CARGOSU) 서비스(웹사이트 cargosu.sy-global.kr 및 카고수 Android 앱, 이하 “서비스”) 이용자의 개인정보를 안전하게 처리하고, 이용자가 자신의 개인정보에 관한 권리를 행사할 수 있도록 본 개인정보처리방침을 공개합니다.</p>
+      <p>본 방침은 회사가 운영하는 카고수 서비스에 적용되며, 이용자가 서비스를 이용하는 과정에서 회사가 처리하는 개인정보의 항목, 목적, 보유 기간, 제3자 제공, 위탁, 이용자의 권리와 행사 방법을 안내합니다.</p>
+    </section>
+
+    <section class="pv-sec" id="s02">
+      <h2><span class="pv-no">02</span>수집하는 개인정보 항목 및 수집 방법</h2>
+      <p>회사는 서비스 제공에 꼭 필요한 최소한의 개인정보만 수집합니다. 선택 항목은 입력하지 않으셔도 서비스 이용에 불편이 없습니다.</p>
+
+      <div class="pv-items">
+        <div class="pv-item is-wide">
+          <div class="pv-item-head">
+            <span class="pv-tag is-req">필수</span>
+            <span class="pv-item-title">신차 구매 자문 신청(접수) 시</span>
+          </div>
+          <div class="pv-item-body">성함, 회신받을 연락처(전화·문자), 고객 유형, 희망 차종·트림·조건, 운전 면허·구매자금 정보, 자동차 용도·주행 정보, 선택한 서비스, 약관 동의 여부</div>
+        </div>
+
+        <div class="pv-item is-wide">
+          <div class="pv-item-head">
+            <span class="pv-tag is-opt">선택</span>
+            <span class="pv-item-title">신청서에서 선택적으로 입력하는 항목</span>
+          </div>
+          <div class="pv-item-body">이메일 주소, 카카오톡 ID, 주소, 공동명의 메모, 현금영수증 번호·사업자등록번호·세금계산서 이메일, 보유 차량·중고차 처분 참고 정보(번호판·주행거리·메모), 보험료 참고 정보, 취득세 감면 해당 여부, 출고·방문 희망 지역, 동행 미팅 장소, 배송지(주소·수령인), 추천인 정보</div>
+        </div>
+
+        <div class="pv-item">
+          <div class="pv-item-head">
+            <span class="pv-tag is-req">필수</span>
+            <span class="pv-item-title">1:1 간단문의 시</span>
+          </div>
+          <div class="pv-item-body">이름(또는 닉네임), 답변받을 이메일 또는 휴대폰 번호, 문의 내용</div>
+        </div>
+
+        <div class="pv-item">
+          <div class="pv-item-head">
+            <span class="pv-tag is-req">필수</span>
+            <span class="pv-item-title">접수 현황 확인 시</span>
+          </div>
+          <div class="pv-item-body">휴대폰 번호, 성함 또는 접수번호(본인 확인을 위해 두 항목이 모두 일치해야 표시)</div>
+        </div>
+
+        <div class="pv-item is-wide">
+          <div class="pv-item-head">
+            <span class="pv-tag is-auto">자동 수집</span>
+            <span class="pv-item-title">서비스 이용 과정에서 자동으로 수집될 수 있는 정보</span>
+          </div>
+          <div class="pv-item-body">접속 일시, IP 주소, 기기 종류·운영체제·브라우저 정보, 방문 페이지·이용 기록, 쿠키 — <b>Google Analytics 4 익명 방문 통계</b>로 수집됩니다.</div>
+        </div>
+      </div>
+
+      <h3>수집 방법</h3>
+      <ul>
+        <li>웹사이트·앱의 신청서, 1:1 간단문의란, 접수 현황 조회 화면에 직접 입력</li>
+        <li>접수 확인·상담·일정 안내 과정의 전화, 문자, 이메일, 카카오톡</li>
+        <li>쿠키 등 자동 수집 도구를 통한 접속 통계</li>
+      </ul>
+      <div class="pv-note">필수 항목의 수집·이용에 동의하지 않으실 수 있으나, 이 경우 접수 및 상담 회신이 제한됩니다.</div>
+    </section>
+
+    <section class="pv-sec" id="s03">
+      <h2><span class="pv-no">03</span>개인정보의 처리 목적</h2>
+      <ol class="pv-list">
+        <li><strong>접수 및 진행 관리</strong> — 접수번호 발급, 접수·진행 현황 안내</li>
+        <li><strong>상담 회신 및 서비스 제공</strong> — 맞춤 신차 종합 보고서 작성·제공, 현장 동행·출고 동행 및 일정 안내</li>
+        <li><strong>지인 추천 확인</strong> — 추천인이 입력한 접수번호·성함·휴대폰 뒷자리를 서버에서 비공개로 대조</li>
+        <li><strong>결제 및 세무 증빙</strong> — 입금 확인, 세금계산서·현금영수증 발급</li>
+        <li><strong>서비스 개선</strong> — 익명 접속 통계 분석</li>
+        <li><strong>문의·불만 처리 및 분쟁 대응</strong></li>
+      </ol>
+      <p>회사는 수집한 개인정보를 위 목적 이외의 용도로 이용하지 않으며, 이용 목적이 변경되는 경우에는 관계 법령에 따라 별도의 동의를 받거나 필요한 조치를 하겠습니다.</p>
+    </section>
+
+    <section class="pv-sec" id="s04">
+      <h2><span class="pv-no">04</span>개인정보의 보유 기간 및 파기</h2>
+      <p>회사는 개인정보 처리 목적이 달성되면 지체 없이 해당 개인정보를 파기합니다. 다만, 아래 기간 동안은 보관합니다.</p>
+      <ul>
+        <li><strong>신청·상담 접수 기록</strong>: 상담 종료 후 <strong>1년</strong>간 보관 후 파기합니다. 이용자가 삭제를 요청하면 지체 없이 파기합니다. (카고수 이용약관 제8조와 동일)</li>
+        <li><strong>1:1 간단문의 기록</strong>: 답변 완료 후 지체 없이 파기합니다.</li>
+        <li><strong>관계 법령에 따른 보존</strong>: 계약 또는 청약철회 등에 관한 기록(전자상거래 등에서의 소비자보호에 관한 법률) 5년, 대금결제 및 재화·용역 공급에 관한 기록 5년, 소비자 불만·분쟁 처리 기록 3년, 세금계산서·현금영수증 등 세무 증빙(국세기본법·부가가치세법 등)은 해당 법령이 정한 기간 동안 보관합니다.</li>
+      </ul>
+      <h3>파기 방법</h3>
+      <ul>
+        <li>전자적 파일 형태: 복구·재생이 불가능한 방법으로 삭제</li>
+        <li>종이 문서: 파쇄하거나 소각</li>
+      </ul>
+    </section>
+
+    <section class="pv-sec" id="s05">
+      <h2><span class="pv-no">05</span>개인정보의 제3자 제공</h2>
+      <p>회사는 이용자의 개인정보를 제3자에게 판매·대여·공유하지 않으며, 원칙적으로 제3자에게 제공하지 않습니다.</p>
+      <p>다만, 이용자가 「개인정보 보호법」 제17조에 따라 별도로 동의한 경우(신청서의 <strong>‘개인정보·구매조건 제3자 제공 동의’</strong>)에 한하여 아래 범위에서 제공합니다.</p>
+      <ul>
+        <li><strong>제공받는 자</strong>: 견적 비교 대상 판매점(신차 판매점)</li>
+        <li><strong>제공 목적</strong>: 신차 견적 수집·비교</li>
+        <li><strong>제공 항목</strong>: 희망 차종·구매 조건 (성명·연락처는 이용자가 승인한 경우에만 제공)</li>
+        <li><strong>보유·이용 기간</strong>: 제공 목적 달성 시까지</li>
+      </ul>
+      <p>제3자 제공 동의를 거부하실 수 있으며, 이 경우 비교 견적 수집이 제한될 수 있습니다. 법령에 따라 수사기관 등이 적법한 절차로 요청하는 경우에는 관계 법령에 따라 제공할 수 있습니다.</p>
+    </section>
+
+    <section class="pv-sec" id="s06">
+      <h2><span class="pv-no">06</span>개인정보 처리의 위탁 및 국외 이전</h2>
+      <p>회사는 서비스 제공을 위해 아래와 같이 개인정보 처리 업무를 위탁하고 있으며, 수탁자가 개인정보를 안전하게 처리하도록 관리·감독합니다.</p>
+      <div class="pv-table-wrap">
+        <table class="pv-table">
+          <thead>
+            <tr><th>수탁자</th><th>위탁 업무</th><th>이전 항목</th><th>이전 방법·시점</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="수탁자"><b>Google LLC</b> (미국)</td>
+              <td data-label="위탁 업무">접수·문의 데이터 저장(Google Workspace·Apps Script·스프레드시트), 접수 확인 메일 발송, 접속 통계 분석(Google Analytics 4)</td>
+              <td data-label="이전 항목">제2조의 수집 항목</td>
+              <td data-label="이전 방법·시점">인터넷(HTTPS) 전송 · 서비스 이용 시</td>
+            </tr>
+            <tr>
+              <td data-label="수탁자"><b>GitHub, Inc.</b> (미국)</td>
+              <td data-label="위탁 업무">웹사이트 호스팅(GitHub Pages)</td>
+              <td data-label="이전 항목">접속 기록 등 자동 수집 정보</td>
+              <td data-label="이전 방법·시점">인터넷(HTTPS) 전송 · 웹사이트 접속 시</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pv-note is-blue">위탁·국외 이전을 원하지 않으시면 서비스 이용을 중단하실 수 있으며, 이 경우 접수·상담 등 서비스 제공이 제한됩니다. 위탁 내용이 변경되면 본 방침을 통해 공개합니다.</div>
+    </section>
+
+    <section class="pv-sec" id="s07">
+      <h2><span class="pv-no">07</span>쿠키 및 접속 통계 도구</h2>
+      <ul>
+        <li>회사는 이용자의 접속 통계를 파악하고 서비스를 개선하기 위해 <strong>Google Analytics 4</strong>(측정 ID: <strong>G-7L3G4SKWLP</strong>)를 사용합니다. 이 도구는 쿠키를 통해 방문 페이지, 체류 시간, 기기·브라우저 종류 등 익명의 이용 정보를 수집하며, 이름·연락처 등 개인을 직접 식별하는 정보는 수집하지 않습니다.</li>
+        <li>쿠키는 브라우저 설정에서 거부하거나 삭제할 수 있습니다. 다만 쿠키를 거부하면 일부 통계 수집이 제한될 수 있습니다.</li>
+        <li>회사는 광고 목적의 개인 맞춤형 광고를 위해 이용자의 개인정보를 제3자에게 제공하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section class="pv-sec" id="s08">
+      <h2><span class="pv-no">08</span>이용자와 법정대리인의 권리 및 행사 방법</h2>
+      <ul>
+        <li>이용자는 언제든지 자신의 개인정보에 대해 <strong>열람, 정정·삭제, 처리 정지, 동의 철회</strong>를 요청할 수 있습니다.</li>
+        <li><strong>요청 방법</strong>: 대표전화 <a href="tel:010-5590-8204">010-5590-8204</a> 또는 이메일 <a href="mailto:lsy1116236@naver.com">lsy1116236@naver.com</a>으로 성함과 연락처(본인 확인용)를 알려 주시면 됩니다. 신청·문의 시 사용하신 연락처로도 확인합니다.</li>
+        <li>회사는 요청을 받은 날부터 지체 없이(늦어도 10일 이내) 조치하고 그 결과를 알려 드립니다.</li>
+        <li>법령에서 개인정보의 수집·보관을 의무로 정한 경우에는 삭제 요청을 거절할 수 있으며, 이 경우 사유와 보관 기간을 알려 드립니다.</li>
+        <li>이용자는 법정대리인을 통하여 권리를 행사할 수 있습니다. 만 14세 미만 아동의 경우 법정대리인이 권리를 행사합니다.</li>
+      </ul>
+    </section>
+
+    <section class="pv-sec" id="s09">
+      <h2><span class="pv-no">09</span>카고수 Android 앱 관련 안내 및 데이터 삭제 요청</h2>
+      <ul>
+        <li>카고수 앱은 웹사이트(cargosu.sy-global.kr)를 앱 화면으로 표시하는 방식으로, 앱 자체 계정을 따로 만들지 않으며 <strong>위치·연락처·카메라·사진·마이크 등 기기 권한을 요청하지 않습니다.</strong></li>
+        <li>앱을 통해 접수·문의하신 정보의 삭제를 원하시면 전화 <a href="tel:010-5590-8204">010-5590-8204</a> 또는 이메일 <a href="mailto:lsy1116236@naver.com">lsy1116236@naver.com</a>으로 요청하실 수 있습니다. 본인 확인 후 관계 법령상 보존 의무가 있는 정보를 제외하고 지체 없이 삭제합니다.</li>
+        <li>앱을 삭제(제거)하더라도 회사가 보관 중인 접수·상담 기록은 삭제를 요청하시기 전까지 제4조의 기간 동안 보관됩니다.</li>
+      </ul>
+    </section>
+
+    <section class="pv-sec" id="s10">
+      <h2><span class="pv-no">10</span>개인정보의 안전성 확보 조치</h2>
+      <ul>
+        <li><strong>접근 권한 최소화</strong>: 접수·상담 데이터에 접근할 수 있는 인원을 운영 담당자로 한정하고, 운영자 화면은 비밀번호(PIN)로 보호합니다.</li>
+        <li><strong>전송 구간 암호화</strong>: 웹사이트와 앱은 HTTPS(SSL/TLS) 암호화 통신을 사용합니다.</li>
+        <li><strong>본인 확인 절차</strong>: 접수 현황 조회는 휴대폰 번호와 성함(또는 접수번호)이 모두 일치해야 표시됩니다.</li>
+        <li><strong>접속 기록 보관 및 점검</strong>: 개인정보 처리 현황을 점검하고, 침해 사고가 발생하면 지체 없이 이용자와 관계 당국에 알리고 대응합니다.</li>
+      </ul>
+    </section>
+
+    <section class="pv-sec" id="s11">
+      <h2><span class="pv-no">11</span>만 14세 미만 아동의 개인정보</h2>
+      <ul>
+        <li>회사는 만 14세 미만 아동을 대상으로 서비스를 제공하지 않으며, 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</li>
+        <li>아동의 개인정보가 법정대리인의 동의 없이 입력된 사실을 확인한 경우 지체 없이 해당 정보를 삭제합니다.</li>
+      </ul>
+    </section>
+
+    <section class="pv-sec" id="s12">
+      <h2><span class="pv-no">12</span>개인정보 보호책임자 및 문의처</h2>
+      <p>이용자는 서비스 이용 중 발생한 개인정보 관련 문의·불만·피해 구제를 아래 개인정보 보호책임자에게 요청할 수 있으며, 회사는 지체 없이 답변·처리합니다.</p>
+      <div class="pv-contact">
+        <div class="pv-contact-title">PRIVACY CONTACT</div>
+        <div class="pv-contact-name">개인정보 보호책임자 · 이상윤<br /><span style="font-size:13px;font-weight:700;color:#dbe6f7;">에스와이(SY)글로벌 대표 (카고수 CARGOSU)</span></div>
+        <div class="pv-contact-lines">
+          <div><span class="k">전화</span><a href="tel:010-5590-8204">010-5590-8204</a></div>
+          <div><span class="k">이메일</span><a href="mailto:lsy1116236@naver.com">lsy1116236@naver.com</a></div>
+          <div><span class="k">주소</span>경기도 부천시 오정구 신흥로441번길 46, 4층 (삼정동)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-sec" id="s13">
+      <h2><span class="pv-no">13</span>권익 침해 구제 방법</h2>
+      <p>이용자는 개인정보 침해로 인한 구제를 받기 위해 아래 기관에 분쟁 해결이나 상담을 신청할 수 있습니다.</p>
+      <ul>
+        <li><strong>개인정보분쟁조정위원회</strong> — 1833-6972 (www.kopico.go.kr)</li>
+        <li><strong>개인정보침해신고센터</strong> — 118 (privacy.kisa.or.kr)</li>
+        <li><strong>대검찰청</strong> — 1301 (www.spo.go.kr)</li>
+        <li><strong>경찰청</strong> — 182 (ecrm.police.go.kr)</li>
+      </ul>
+      <p>이용자는 「개인정보 보호법」에 따라 개인정보 열람 청구, 정정·삭제, 처리 정지를 요구할 수 있으며, 회사는 관계 법령에 따른 절차로 처리합니다.</p>
+    </section>
+
+    <section class="pv-sec" id="s14">
+      <h2><span class="pv-no">14</span>방침의 변경 및 시행</h2>
+      <ul>
+        <li>본 개인정보처리방침은 <strong>2027년 1월 2일</strong>부터 시행합니다.</li>
+        <li>내용이 추가·삭제·수정되는 경우 시행 7일 전부터 웹사이트를 통해 공지하며, 이용자의 권리에 중요한 변경이 있는 경우에는 시행 30일 전부터 공지합니다.</li>
+        <li>이전에 시행한 방침은 요청하시면 제공해 드립니다.</li>
+      </ul>
+    </section>
+
+    <div class="pv-back">
+      <a href="/">카고수(CARGOSU) 홈페이지로 돌아가기</a>
+    </div>
+  </article>
+</main>
+
+<footer class="pv-foot">
+  <div class="pv-foot-in">
+    <div class="pv-foot-brand">카고수 <em>CARGOSU</em> · 에스와이(SY)글로벌</div>
+    <div class="pv-foot-links">
+      <a href="/">카고수 홈페이지</a>
+      <a href="/#cargosuApply">이용약관</a>
+      <a href="tel:010-5590-8204">☎ 010-5590-8204</a>
+      <a href="mailto:lsy1116236@naver.com">lsy1116236@naver.com</a>
+    </div>
+    <div>사업자등록번호 664-50-01040 · 통신판매업 신고 제 2026-부천오정-0480호 · 대표 이상윤</div>
+    <div>경기도 부천시 오정구 신흥로441번길 46, 4층 (삼정동)</div>
+    <div class="pv-foot-copy">© 2027 CARGOSU · 에스와이(SY)글로벌. 개인정보처리방침 시행일 2027년 1월 2일 (버전 1.0)</div>
+  </div>
+</footer>
+
+</body>
+</html>
