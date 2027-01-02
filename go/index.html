@@ -231,6 +231,29 @@
     footer .f-brand img { height: 16px; width: auto; display: block; }
     footer a { color: #BFDBFE; }
 
+    /* ── 입력칸 지우기 · 되돌리기 (터치 버튼 — 2027-01-02 추가) ────────── */
+    .edit-btn { min-height: 38px; padding: 0 11px; font-size: 12.5px; border-color: rgba(147,197,253,.45); background: rgba(147,197,253,.10); color: #BFDBFE; }
+    .edit-btn.clr { border-color: rgba(252,165,165,.5); background: rgba(252,165,165,.10); color: #FECACA; }
+    .edit-btn:active { transform: scale(.97); }
+    .voice-tip { margin: 0 2px 10px; font-size: 12px; font-weight: 800; color: #BFDBFE; letter-spacing: -.02em; line-height: 1.45; word-break: keep-all; }
+    .voice-tip b { color: #FDE68A; }
+
+    /* ── 화면·글자 확대 (가 / 가+ / 가++ — 2027-01-02 추가) ─────────────── */
+    .zoom-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .zoom-label { font-size: 11.5px; font-weight: 800; color: #9FB0C9; letter-spacing: -.02em; }
+    .zoom-ctl { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px; border: 1px solid rgba(147,197,253,.30); background: rgba(6,16,34,.55); }
+    .z-btn { min-height: 32px; min-width: 40px; padding: 0 9px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #BFDBFE; font-size: 12.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1; cursor: pointer; }
+    .z-btn[data-zoom="1.25"] { font-size: 13.5px; }
+    .z-btn[data-zoom="1.5"] { font-size: 14.5px; }
+    .z-btn.is-on { border-color: #F6C453; background: rgba(246,196,83,.16); color: #FFF7DC; box-shadow: 0 0 0 2px rgba(246,196,83,.14) inset; }
+    .z-btn:active { transform: scale(.96); }
+    /* 100%일 때는 기존처럼 가로 넘침 0 · 가+/가++ 확대 시에는 전체 화면을 통째로 키우고
+       body가 스크롤 컨테이너(overflow:auto)가 되어 손가락으로 좌우·상하 자유롭게 이동 */
+    .go-page { width: 100%; transform-origin: 0 0; transform: scale(var(--go-zoom, 1)); }
+    html.zoom-on { height: 100%; overflow: hidden; }
+    html.zoom-on .go-page { width: 100vw; }
+    html.zoom-on body { height: 100vh; height: 100dvh; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; overscroll-behavior: contain; }
+
     /* ── 영상 모달 (클릭 시에만 iframe 생성) ──────────────────────────── */
     html.go-modal-open, html.go-modal-open body { overflow: hidden; }
     .go-modal { position: fixed; inset: 0; z-index: 90000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px)); background: rgba(7,18,36,.9); }
@@ -239,10 +262,19 @@
     .go-modal-title { margin: 0; color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
     .go-modal-title em { font-style: normal; color: #FDE68A; }
     .go-modal-close { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #FFFFFF; font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer; }
-    .go-modal-frame { width: auto; height: min(70vh, 607px); aspect-ratio: 9 / 16; max-width: calc(100vw - 24px); border-radius: 14px; overflow: hidden; background: #000000; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    .go-modal-zoombar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+    .go-modal-zlabel { font-size: 11.5px; font-weight: 800; color: #9FB0C9; letter-spacing: -.02em; }
+    .mz-btn { min-height: 34px; min-width: 46px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(147,197,253,.4); background: rgba(37,99,235,.22); color: #BFDBFE; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .mz-btn.is-on { border-color: #F6C453; background: rgba(246,196,83,.18); color: #FFF7DC; }
+    .mz-btn:active { transform: scale(.96); }
+    .go-modal-zhelp { flex: 1 1 100%; margin: 0; text-align: center; font-size: 11px; font-weight: 700; color: #9FB0C9; line-height: 1.4; word-break: keep-all; }
+    /* 확대(1.5×·2×) 시 손가락으로 좌우·상하 자유 이동 — overflow:auto 컨테이너 안에서 transform: scale */
+    .go-modal-stage { width: 100%; height: min(70vh, 607px); overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; overscroll-behavior: contain; border-radius: 14px; }
+    .go-modal-zoomwrap { position: relative; margin: 0 auto; }
+    .go-modal-frame { width: auto; height: min(70vh, 607px); aspect-ratio: 9 / 16; max-width: calc(100vw - 24px); border-radius: 14px; overflow: hidden; background: #000000; box-shadow: 0 12px 32px rgba(0,0,0,.5); transform-origin: 0 0; }
     .go-modal-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
     .go-modal-link { color: #BFDBFE; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-    @media (max-width: 400px) { .go-modal-frame { height: min(66vh, 560px); } }
+    @media (max-width: 400px) { .go-modal-frame, .go-modal-stage { height: min(66vh, 560px); } }
     @media (max-width: 360px) {
       .chips6 li { font-size: 12px; height: 34px; }
       .hero-killer strong { font-size: 19px; }
@@ -251,6 +283,8 @@
 </head>
 <body>
 
+  <div class="go-page" id="goPage">
+
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="/go/" aria-label="카고수 신청 첫 화면">
@@ -258,6 +292,14 @@
         <span><b>카고수</b><em>CARGOSU</em></span>
       </a>
       <span class="top-tag">영상 신청 전용</span>
+    </div>
+    <div class="wrap zoom-bar">
+      <span class="zoom-label" id="goZoomLabel" aria-live="polite">화면 크기 100%</span>
+      <div class="zoom-ctl" role="group" aria-label="화면·글자 확대">
+        <button type="button" class="z-btn is-on" data-zoom="1" aria-pressed="true" title="보통 크기 100%" aria-label="보통 크기 100%">가</button>
+        <button type="button" class="z-btn" data-zoom="1.25" aria-pressed="false" title="크게 125%" aria-label="크게 125%">가+</button>
+        <button type="button" class="z-btn" data-zoom="1.5" aria-pressed="false" title="특대 150%" aria-label="특대 150%">가++</button>
+      </div>
     </div>
   </header>
 
@@ -312,6 +354,7 @@
       </div>
 
       <p class="mic-status voice-status" id="goVoiceStatus" role="status" aria-live="polite"></p>
+      <p class="voice-tip">🎤 <b>"지우기·다시·수정"</b>이라고 하셔도 돼요</p>
       <p class="mic-unsupported" hidden>※ 이 브라우저에서는 음성 진행을 지원하지 않아요. Chrome·Samsung Internet에서 사용하실 수 있어요. 터치로 진행해 주세요.</p>
 
       <div class="form-card" id="goFormCard">
@@ -353,6 +396,8 @@
               <textarea id="goCar" rows="2" maxlength="200" placeholder="예: 카니발 9인승 시그니처, 예산 4,500만 원"></textarea>
               <div class="mic-row">
                 <button type="button" class="mic-btn" data-mic-for="goCar" data-status-for="micStatusCar" aria-pressed="false">🎤 말로 입력하기</button>
+                <button type="button" class="mic-btn edit-btn clr" data-clear-for="goCar" data-status-for="micStatusCar" aria-label="관심 차종·예산 입력칸 지우기">🧹 지우기</button>
+                <button type="button" class="mic-btn edit-btn" data-undo-for="goCar" data-status-for="micStatusCar" aria-label="관심 차종·예산 마지막 구절 되돌리기">↩ 되돌리기</button>
               </div>
               <p class="mic-status" id="micStatusCar" role="status" aria-live="polite"></p>
               <p class="mic-unsupported" hidden>※ 이 브라우저에서는 음성 입력을 지원하지 않아요. Chrome·Samsung Internet에서 사용하실 수 있어요. 키보드로 입력해 주세요.</p>
@@ -382,6 +427,8 @@
               <input type="text" id="goOldDetail" maxlength="60" placeholder="예: 2018년 쏘렌토 12만 km" />
               <div class="mic-row">
                 <button type="button" class="mic-btn" data-mic-for="goOldDetail" data-status-for="micStatusOld" aria-pressed="false">🎤 말로 입력하기</button>
+                <button type="button" class="mic-btn edit-btn clr" data-clear-for="goOldDetail" data-status-for="micStatusOld" aria-label="기존 차량 정보 입력칸 지우기">🧹 지우기</button>
+                <button type="button" class="mic-btn edit-btn" data-undo-for="goOldDetail" data-status-for="micStatusOld" aria-label="기존 차량 정보 마지막 구절 되돌리기">↩ 되돌리기</button>
               </div>
               <p class="mic-status" id="micStatusOld" role="status" aria-live="polite"></p>
               <p class="mic-unsupported" hidden>※ 이 브라우저에서는 음성 입력을 지원하지 않아요. Chrome·Samsung Internet에서 사용하실 수 있어요. 키보드로 입력해 주세요.</p>
@@ -473,6 +520,8 @@
               <textarea id="goMemo" rows="2" maxlength="300" placeholder="궁금한 점이나 원하시는 일정을 적어 주세요"></textarea>
               <div class="mic-row">
                 <button type="button" class="mic-btn" data-mic-for="goMemo" data-status-for="micStatusMemo" aria-pressed="false">🎤 말로 입력하기</button>
+                <button type="button" class="mic-btn edit-btn clr" data-clear-for="goMemo" data-status-for="micStatusMemo" aria-label="추가 요청사항 입력칸 지우기">🧹 지우기</button>
+                <button type="button" class="mic-btn edit-btn" data-undo-for="goMemo" data-status-for="micStatusMemo" aria-label="추가 요청사항 마지막 구절 되돌리기">↩ 되돌리기</button>
               </div>
               <p class="mic-status" id="micStatusMemo" role="status" aria-live="polite"></p>
               <p class="mic-unsupported" hidden>※ 이 브라우저에서는 음성 입력을 지원하지 않아요. Chrome·Samsung Internet에서 사용하실 수 있어요. 키보드로 입력해 주세요.</p>
@@ -491,7 +540,7 @@
             <p class="q-sub">아래 내용으로 접수할게요. 고치실 곳이 있으면 [수정]을 눌러 주세요.</p>
             <div class="voice-bar">
               <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
-              <p class="voice-hint">"동의"라고 말해 체크하고 "접수"라고 말하면 접수해요</p>
+              <p class="voice-hint">"동의"라고 말해 체크하고 "접수"라고 말하면 접수해요 · "차종 수정"처럼 말하면 바로 고쳐요</p>
             </div>
 
             <div class="review" id="goReview" aria-label="신청 내용 확인"></div>
@@ -577,6 +626,8 @@
     </div>
   </footer>
 
+  </div><!-- /.go-page -->
+
   <!-- 영상 모달 — 버튼을 눌렀을 때만 iframe 생성, 닫으면 재생 중지 -->
   <div class="go-modal" id="goVidModal" role="dialog" aria-modal="true" aria-label="카고수 영상" hidden>
     <div class="go-modal-card">
@@ -584,7 +635,18 @@
         <p class="go-modal-title">카고수 <em id="goVidTitle">영상</em></p>
         <button type="button" class="go-modal-close" id="goVidClose" aria-label="영상 닫기">✕</button>
       </div>
-      <div class="go-modal-frame" id="goVidFrame"></div>
+      <div class="go-modal-zoombar" role="group" aria-label="영상 확대">
+        <span class="go-modal-zlabel">영상 확대</span>
+        <button type="button" class="mz-btn is-on" data-mzoom="1" aria-pressed="true" aria-label="영상 원래 크기 1배">1×</button>
+        <button type="button" class="mz-btn" data-mzoom="1.5" aria-pressed="false" aria-label="영상 1.5배 확대">1.5×</button>
+        <button type="button" class="mz-btn" data-mzoom="2" aria-pressed="false" aria-label="영상 2배 확대">2×</button>
+        <p class="go-modal-zhelp" id="goVidZoomHelp" hidden>확대하면 손가락으로 좌우·상하로 밀어서 보세요</p>
+      </div>
+      <div class="go-modal-stage" id="goVidStage">
+        <div class="go-modal-zoomwrap" id="goVidZoomWrap">
+          <div class="go-modal-frame" id="goVidFrame"></div>
+        </div>
+      </div>
       <a class="go-modal-link" id="goVidLink" href="https://youtube.com/shorts/mR-AWBNQnvo" target="_blank" rel="noopener">유튜브에서 크게 보기 ↗</a>
     </div>
   </div>
@@ -617,7 +679,11 @@
         q3: '',
         q4: { report: true, paper: false, accDay: false, accNight: false, delivery: false },
         submitting: false,
-        autoTimer: null
+        autoTimer: null,
+        hist: {},
+        lastField: '',
+        undoQ4: [],
+        zoom: '1'
       };
 
       function $(id) { return document.getElementById(id); }
@@ -1023,6 +1089,7 @@
         voiceSay('');
         S.q1 = ''; S.q3 = '';
         S.q4 = { report: true, paper: false, accDay: false, accNight: false, delivery: false };
+        S.hist = {}; S.lastField = ''; S.undoQ4 = [];
         ['goCar', 'goOldDetail', 'goName', 'goPhone', 'goEmail', 'goReferrer', 'goAddr', 'goMemo'].forEach(function (id) {
           var el = $(id); if (el) el.value = '';
         });
@@ -1085,7 +1152,7 @@
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
       var VOICE_FIELD_LABEL = '🎤 말로 입력하기';
       var VOICE_STEP_LABEL = '🎤 말로 진행';
-      var V = { active: false, mode: null, field: null, fstatus: null, rec: null, timer: null, fatal: false, err: '', silent: 0, base: '', acc: '', got: false };
+      var V = { active: false, mode: null, field: null, fstatus: null, rec: null, timer: null, fatal: false, err: '', silent: 0, base: '', acc: '', got: false, feedback: false };
       var voiceStatusEl = $('goVoiceStatus');
       function voiceSay(msg) { if (voiceStatusEl) voiceStatusEl.textContent = msg || ''; }
       function normSpeech(s) {
@@ -1135,6 +1202,203 @@
         return '';
       }
 
+      // ── 음성·터치 지우기 · 다시 · 되돌리기 · 수정 (2027-01-02 추가) ────────
+      var FIELD_LABELS = { goCar: '관심 차종·예산', goOldDetail: '기존 차량 정보', goName: '성함', goPhone: '휴대폰 번호', goEmail: '이메일', goReferrer: '추천인', goAddr: '주소', goMemo: '추가 요청사항' };
+      var Q5_FIELD_IDS = ['goName', 'goPhone', 'goEmail', 'goReferrer', 'goAddr', 'goMemo'];
+      var STEP_NAMES = { 1: '구매 방식', 2: '관심 차종·예산', 3: '기존 차량', 4: '서비스 선택', 5: '받으실 분 정보', 6: '확인' };
+
+      function fieldHist(id) { if (!S.hist[id]) S.hist[id] = []; return S.hist[id]; }
+      function pushFieldHist(el, prev) {
+        if (!el) return;
+        var h = fieldHist(el.id);
+        if (h.length >= 30) h.shift();
+        h.push(String(prev == null ? '' : prev));
+      }
+      function resetField(el) {
+        if (!el) return;
+        el.value = '';
+        S.hist[el.id] = [];
+        if (V.active && V.mode === 'field' && V.field === el) { V.base = ''; V.acc = ''; V.got = false; }
+      }
+      function undoFieldAction(el) {
+        if (!el) return { changed: false, cleared: false, empty: true };
+        var h = fieldHist(el.id);
+        if (h.length) {
+          var prev = h.pop();
+          el.value = prev;
+          var emptyNow = !String(prev || '').trim();
+          if (V.active && V.mode === 'field' && V.field === el) { V.base = String(prev || '').trim(); V.acc = ''; V.got = !emptyNow; }
+          return { changed: true, cleared: emptyNow, empty: emptyNow };
+        }
+        if (String(el.value || '').trim()) {
+          el.value = '';
+          if (V.active && V.mode === 'field' && V.field === el) { V.base = ''; V.acc = ''; V.got = false; }
+          return { changed: true, cleared: true, empty: true };
+        }
+        return { changed: false, cleared: false, empty: true };
+      }
+      function currentTextFieldId(step) {
+        if (step === 2) return 'goCar';
+        if (step === 3) { var f = $('oldDetailField'); return (f && !f.hidden) ? 'goOldDetail' : ''; }
+        if (step === 5) {
+          if (S.lastField && Q5_FIELD_IDS.indexOf(S.lastField) >= 0) return S.lastField;
+          return 'goMemo';
+        }
+        return '';
+      }
+      function sayBack(mode, msg) {
+        if (mode === 'field' && V.fstatus) V.fstatus.textContent = msg; else voiceSay(msg);
+      }
+      function undoResultMsg(r) {
+        if (!r.changed) return '되돌릴 내용이 없어요.';
+        return r.empty ? '비웠어요! 다시 말씀해 주세요.' : '마지막에 더한 구절을 되돌렸어요. ✓';
+      }
+
+      // 음성 명령어 파싱 — 되돌리기(마지막 지워·취소) → 지우기 → 다시 → 수정/고치기 순으로 판별
+      var RE_CMD_UNDO = /^(?:마지막|마지막으로|방금|한줄|한줄만|제일마지막|끝에|끝)(?:거|것|부분|입력|문장|토막|줄)?(?:을|를|좀)?(?:지워|지워줘|지워주세요|지워줄래|삭제|삭제해|삭제해줘|빼|빼줘|취소|취소해|취소해줘)$|^(?:취소|취소해|취소해줘|되돌려|되돌려줘|되돌리기|되돌림)$/;
+      var RE_CMD_CLEAR = /^(?:다|모두|전부|싹|전체|아예|좀|그냥)*(?:지우기|지워기|지워|지워줘|지워주세요|지워줄래|지워버려|지우세요|삭제|삭제해|삭제해줘|삭제해주세요|초기화|초기화해|초기화해줘|초기화해주세요|비우기|비워|비워줘|비워주세요)$/;
+      var RE_CMD_AGAIN = /^(?:다시|다시말할게|다시말할께|다시말할게요|다시입력|다시입력할게|다시할게|다시해|다시해줘|다시말해|다시말해줘|다시말씀할게|다시쓸게|다시적을게)$/;
+      var RE_CMD_REVISE = /(?:수정|고치기|고쳐|고쳐줘|고칠게|바꾸기|바꿔|바꿔줘|변경)(?:해줄래|해주세요|해줘|해요|해|요|할게|할게요|할래|주세요|줘)?$/;
+      function reviseTarget(prefix) {
+        var p = String(prefix || '').toLowerCase().replace(/\s+/g, '');
+        var prev;
+        do { prev = p; p = p.replace(/(?:을|를|좀|은|는|이|가|의|부분|곳|거|것|내용)$/g, ''); } while (p !== prev);
+        if (!p) return 0;
+        var m = p.match(/^(?:q|큐)?([1-6])(?:번|단계|번째|번으로|단계로)?$/);
+        if (m) return Number(m[1]);
+        if (/^(?:구매|구매방식|결제|결제방식|방식|계약방식)$/.test(p)) return 1;
+        if (/^(?:차종|차량|관심차종|관심차량|차종트림|트림|예산|관심차종예산|차종예산|차)$/.test(p)) return 2;
+        if (/^(?:중고차|기존차|기존차량|타던차|타던차량|보유차량|기존|처분|차량처분)$/.test(p)) return 3;
+        if (/^(?:서비스|옵션|서비스옵션|선택서비스|인쇄|동행|출고|상품)$/.test(p)) return 4;
+        if (/^(?:연락처|받으실분|받을분|성함|이름|전화|전화번호|휴대폰|이메일|메일|추천인|주소|요청사항|메모|정보|개인정보|기본정보)$/.test(p)) return 5;
+        return -1;
+      }
+      function parseVoiceCmd(text) {
+        var sq = String(text || '').toLowerCase().replace(/\s+/g, '');
+        if (!sq) return null;
+        if (RE_CMD_UNDO.test(sq)) return { type: 'undo' };
+        if (RE_CMD_CLEAR.test(sq)) return { type: 'clear' };
+        if (RE_CMD_AGAIN.test(sq)) return { type: 'again' };
+        var m = sq.match(RE_CMD_REVISE);
+        if (m) {
+          var target = reviseTarget(sq.slice(0, m.index));
+          if (target >= 0) return { type: 'revise', target: target };
+        }
+        return null;
+      }
+
+      function handleFieldCmd(cmd) {
+        var field = V.field;
+        if (!field) return;
+        var fstatus = V.fstatus;
+        var label = FIELD_LABELS[field.id] || '입력칸';
+        V.feedback = true;   // 명령 안내를 입력칸 상태줄에 그대로 유지 (인식 종료 시 덮어쓰기 방지)
+        if (cmd.type === 'clear' || cmd.type === 'again') {
+          resetField(field);
+          if (fstatus) fstatus.textContent = (cmd.type === 'again' ? '비웠어요. 다시 말씀하세요!' : label + ' 칸을 비웠어요! 다시 말씀해 주세요.');
+          ga('go_voice_cmd', { cmd: cmd.type, step: S.step, mode: 'field', field: field.id });
+          return;
+        }
+        if (cmd.type === 'undo') {
+          var r = undoFieldAction(field);
+          if (fstatus) fstatus.textContent = undoResultMsg(r);
+          ga('go_voice_cmd', { cmd: 'undo', step: S.step, mode: 'field', field: field.id });
+          return;
+        }
+        if (cmd.type === 'revise') doRevise(cmd.target, 'field');
+      }
+
+      function doClearStep(step, isAgain, mode) {
+        var suf = isAgain ? '비웠어요. 다시 말씀하세요!' : '비웠어요! 다시 말씀해 주세요.';
+        if (step === 1) {
+          S.q1 = ''; syncOpts('q1');
+          sayBack(mode, '구매 방식 선택을 ' + suf);
+        } else if (step === 2) {
+          resetField($('goCar'));
+          sayBack(mode, '관심 차종·예산 칸을 ' + suf);
+        } else if (step === 3) {
+          S.q3 = ''; syncOpts('q3'); resetField($('goOldDetail'));
+          var f3 = $('oldDetailField'); if (f3) f3.hidden = true;
+          sayBack(mode, '기존 차량 선택을 ' + suf);
+        } else if (step === 4) {
+          SVC_KEYS.forEach(function (k) { S.q4[k] = false; });
+          syncQ4UI(); renderTotal();
+          sayBack(mode, '선택한 서비스를 모두 ' + suf);
+        } else if (step === 5) {
+          var fid = currentTextFieldId(5); var el = fid ? $(fid) : null;
+          resetField(el);
+          sayBack(mode, (FIELD_LABELS[fid] || '입력칸') + ' 칸을 ' + suf);
+        } else {
+          sayBack(mode, 'Q6 확인 단계에는 비울 입력칸이 없어요. "차종 수정"처럼 말해 고칠 곳을 알려 주세요.');
+        }
+        ga('go_voice_cmd', { cmd: isAgain ? 'again' : 'clear', step: step, mode: mode });
+      }
+
+      function doUndoStep(step, mode) {
+        if (step === 1) {
+          if (S.q1) { S.q1 = ''; syncOpts('q1'); sayBack(mode, '구매 방식 선택을 비웠어요! 다시 말씀해 주세요.'); }
+          else sayBack(mode, '되돌릴 내용이 없어요.');
+        } else if (step === 2) {
+          sayBack(mode, undoResultMsg(undoFieldAction($('goCar'))));
+        } else if (step === 3) {
+          var od = $('goOldDetail'); var f3 = $('oldDetailField');
+          if (f3 && !f3.hidden && (String((od && od.value) || '').trim() || fieldHist('goOldDetail').length)) {
+            sayBack(mode, undoResultMsg(undoFieldAction(od)));
+          } else if (S.q3) {
+            S.q3 = ''; syncOpts('q3'); resetField(od); if (f3) f3.hidden = true;
+            sayBack(mode, '기존 차량 선택을 비웠어요! 다시 말씀해 주세요.');
+          } else sayBack(mode, '되돌릴 내용이 없어요.');
+        } else if (step === 4) {
+          if (S.undoQ4.length) {
+            var snap = S.undoQ4.pop();
+            SVC_KEYS.forEach(function (k) { S.q4[k] = !!snap[k]; });
+            syncQ4UI(); renderTotal();
+            sayBack(mode, '마지막 선택 변경을 되돌렸어요. 예상 합계 ' + fmtWon(total()));
+          } else if (SVC_KEYS.some(function (k) { return S.q4[k]; })) {
+            SVC_KEYS.forEach(function (k) { S.q4[k] = false; });
+            syncQ4UI(); renderTotal();
+            sayBack(mode, '선택한 서비스를 모두 비웠어요! 다시 말씀해 주세요.');
+          } else sayBack(mode, '되돌릴 내용이 없어요.');
+        } else if (step === 5) {
+          var fid = currentTextFieldId(5); var el = fid ? $(fid) : null;
+          sayBack(mode, undoResultMsg(undoFieldAction(el)));
+        } else {
+          sayBack(mode, 'Q6 확인 단계에서는 "차종 수정"처럼 고칠 곳을 말해 주세요.');
+        }
+        ga('go_voice_cmd', { cmd: 'undo', step: step, mode: mode });
+      }
+
+      function doRevise(target, mode) {
+        var cur = S.step;
+        var to = target > 0 ? target : cur;
+        if (target > 0 && to !== cur) {
+          if (mode === 'field') stopVoice();
+          showStep(to);
+          voiceSay('"' + STEP_NAMES[to] + '" 단계로 이동했어요. 고치신 뒤 "다음"이라고 하시면 돼요.');
+          ga('go_voice_cmd', { cmd: 'revise', step: cur, to: to, mode: mode });
+          return;
+        }
+        var msg = '';
+        if (to === 1) msg = '구매 방식은 그대로 두고 다시 고르시면 돼요. "할부"처럼 말하거나 "지우기"라고 해서 비울 수 있어요.';
+        else if (to === 2) msg = '"관심 차종·예산" 칸은 그대로 두고 이어서 말씀하시면 돼요. 다시 말하려면 "다시", 지우려면 "지우기"라고 하세요.';
+        else if (to === 3) {
+          var f3 = $('oldDetailField');
+          msg = (f3 && !f3.hidden) ? '"기존 차량 정보" 칸은 그대로 두고 이어서 말씀하시면 돼요. 다시 말하려면 "다시", 지우려면 "지우기"라고 하세요.' : '기존 차량 처분은 그대로 두고 다시 고르시면 돼요. "매각"처럼 말하거나 "지우기"라고 해서 비울 수 있어요.';
+        } else if (to === 4) msg = '서비스 선택은 그대로 두고 다시 고르시면 돼요. "인쇄"처럼 말하거나 "지우기"라고 해서 비울 수 있어요.';
+        else if (to === 5) {
+          var fid5 = currentTextFieldId(5);
+          msg = '"' + (FIELD_LABELS[fid5] || '받으실 분 정보') + '" 칸은 그대로 두고 고치실 수 있어요. 칸을 눌러 직접 고치거나 🎤를 눌러 다시 말씀하시고, 비우려면 "지우기"라고 하세요.';
+        } else msg = '"차종 수정"·"구매방식 수정"·"중고차 수정"·"서비스 수정"·"연락처 수정"처럼 고칠 곳을 말해 주세요.';
+        sayBack(mode, msg);
+        ga('go_voice_cmd', { cmd: 'revise_here', step: cur, mode: mode });
+      }
+
+      function handleStepCmd(cmd) {
+        if (cmd.type === 'clear' || cmd.type === 'again') { doClearStep(S.step, cmd.type === 'again', 'step'); return; }
+        if (cmd.type === 'undo') { doUndoStep(S.step, 'step'); return; }
+        if (cmd.type === 'revise') doRevise(cmd.target, 'step');
+      }
+
       function setVoiceBtn(btn, listening) {
         if (!btn) return;
         var idle = btn.getAttribute('data-idle-label') || VOICE_FIELD_LABEL;
@@ -1147,7 +1411,7 @@
       }
       function stopVoice() {
         V.active = false; V.mode = null; V.field = null; V.fstatus = null;
-        V.fatal = false; V.err = ''; V.silent = 0; V.base = ''; V.acc = ''; V.got = false;
+        V.fatal = false; V.err = ''; V.silent = 0; V.base = ''; V.acc = ''; V.got = false; V.feedback = false;
         if (V.timer) { clearTimeout(V.timer); V.timer = null; }
         if (V.rec) {
           var r = V.rec; V.rec = null;
@@ -1159,7 +1423,7 @@
         if (V.active) stopVoice();
         if (!SR) { voiceSay('이 브라우저에서는 음성 명령을 지원하지 않아요. 터치로 진행해 주세요.'); return; }
         V.active = true; V.mode = mode; V.field = field || null; V.fstatus = statusEl || null;
-        V.fatal = false; V.err = ''; V.silent = 0; V.got = false; V.acc = '';
+        V.fatal = false; V.err = ''; V.silent = 0; V.got = false; V.acc = ''; V.feedback = false;
         V.base = field ? String(field.value || '').trim() : '';
         resetVoiceBtns();
         if (mode === 'field') {
@@ -1193,14 +1457,20 @@
           ga('go_voice_cmd', { cmd: 'prev', step: prevFrom, mode: 'field' });
           return;
         }
+        var cmd = parseVoiceCmd(text);
+        if (cmd) { handleFieldCmd(cmd); return; }
         var p = extractNext(text);
         var fstatus = V.fstatus;
         if (p.content) {
+          var prevVal = String(field.value || '');
           V.acc = V.acc ? (V.acc + ' ' + p.content) : p.content;
           var maxLen = field.maxLength && field.maxLength > 0 ? field.maxLength : 2000;
           var joined = ((V.base ? V.base + ' ' : '') + V.acc).trim();
-          field.value = joined.slice(0, maxLen);
+          var newVal = joined.slice(0, maxLen);
+          if (newVal !== prevVal) pushFieldHist(field, prevVal);
+          field.value = newVal;
           V.got = true;
+          V.feedback = false;
           if (fstatus) fstatus.textContent = '말씀하신 내용을 입력했어요. ✓';
         }
         if (p.hasNext) {
@@ -1224,6 +1494,8 @@
           }
           return;
         }
+        var cmd = parseVoiceCmd(text);
+        if (cmd) { handleStepCmd(cmd); return; }
         var p = extractNext(text);
         var content = p.content;
 
@@ -1251,8 +1523,11 @@
           var carEl = $('goCar');
           if (content && carEl) {
             var maxLen = carEl.maxLength > 0 ? carEl.maxLength : 200;
-            var cur = String(carEl.value || '').trim();
-            carEl.value = ((cur ? cur + ' ' : '') + content).slice(0, maxLen);
+            var curRaw = String(carEl.value || '');
+            var cur = curRaw.trim();
+            var carNew = ((cur ? cur + ' ' : '') + content).slice(0, maxLen);
+            if (carNew !== curRaw) pushFieldHist(carEl, curRaw);
+            carEl.value = carNew;
             ga('go_voice_cmd', { cmd: 'q2', step: 2 });
             voiceSay('관심 차종·예산을 받아 적었어요.' + (p.hasNext ? '' : ' "다음"이라고 하면 넘어가요.'));
           }
@@ -1290,8 +1565,11 @@
           var od = $('goOldDetail');
           if (content && od && f3 && !f3.hidden) {
             var odMax = od.maxLength > 0 ? od.maxLength : 60;
-            var odCur = String(od.value || '').trim();
-            od.value = ((odCur ? odCur + ' ' : '') + content).slice(0, odMax);
+            var odRaw = String(od.value || '');
+            var odCur = odRaw.trim();
+            var odNew = ((odCur ? odCur + ' ' : '') + content).slice(0, odMax);
+            if (odNew !== odRaw) pushFieldHist(od, odRaw);
+            od.value = odNew;
             ga('go_voice_cmd', { cmd: 'q3detail', step: 3 });
             if (!p.hasNext) { voiceSay('기존 차량 정보를 받아 적었어요. "다음"이라고 하면 넘어가요.'); return; }
           }
@@ -1308,6 +1586,10 @@
           if (/주말|야간|공휴일/.test(content)) keys.push('accNight');
           if (/출고/.test(content)) keys.push('delivery');
           if (keys.length) {
+            var snapQ4 = {};
+            SVC_KEYS.forEach(function (k) { snapQ4[k] = !!S.q4[k]; });
+            if (S.undoQ4.length >= 20) S.undoQ4.shift();
+            S.undoQ4.push(snapQ4);
             var beforeQ4 = {};
             SVC_KEYS.forEach(function (k) { beforeQ4[k] = !!S.q4[k]; });
             hideAlert();
@@ -1428,7 +1710,7 @@
             voiceSay(em || '음성 인식을 사용할 수 없어요. 터치로 진행해 주세요.');
             return;
           }
-          if (V.got && V.mode === 'field' && V.fstatus) V.fstatus.textContent = '말씀하신 내용을 입력했어요. ✓ 필요하면 직접 고쳐 주세요.';
+          if (V.got && V.mode === 'field' && V.fstatus && !V.feedback) V.fstatus.textContent = '말씀하신 내용을 입력했어요. ✓ 필요하면 직접 고쳐 주세요.';
           V.timer = setTimeout(spawnRec, 260);
         };
         try { rec.start(); } catch (e) {
@@ -1470,6 +1752,43 @@
         });
       })();
 
+      // ── 터치 🧹 지우기 · ↩ 되돌리기 (음성 지원과 무관하게 항상 동작) ──────
+      (function initEditBtns() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-clear-for], [data-undo-for]'), function (b) {
+          b.addEventListener('click', function () {
+            var cid = b.getAttribute('data-clear-for');
+            var uid = b.getAttribute('data-undo-for');
+            var fid = cid || uid;
+            var field = fid ? $(fid) : null;
+            if (!field) return;
+            var statusId = b.getAttribute('data-status-for');
+            var status = statusId ? $(statusId) : null;
+            var label = FIELD_LABELS[fid] || '입력칸';
+            var msg = '';
+            if (cid) {
+              resetField(field);
+              msg = label + ' 칸을 비웠어요! 다시 말씀해 주세요.';
+              ga('go_field_btn', { cmd: 'clear', field: fid });
+            } else {
+              var r = undoFieldAction(field);
+              msg = !r.changed ? '되돌릴 내용이 없어요.' : (r.empty ? label + ' 칸을 비웠어요! 다시 말씀해 주세요.' : '마지막에 더한 구절을 되돌렸어요. ✓');
+              ga('go_field_btn', { cmd: 'undo', field: fid });
+            }
+            if (status) status.textContent = msg;
+            if (V.active && V.mode === 'field' && V.field === field) V.feedback = true;
+            if (V.active && V.mode === 'step') voiceSay(msg);
+          });
+        });
+        document.addEventListener('focusin', function (ev) {
+          var t = ev.target;
+          if (t && t.id && FIELD_LABELS[t.id]) S.lastField = t.id;
+        });
+        // 직접 타이핑으로 고치면 음성으로 더했던 구절 되돌리기 기록은 초기화(되돌리면 전체 비우기)
+        Array.prototype.forEach.call(document.querySelectorAll('#goForm input[type="text"], #goForm input[type="tel"], #goForm input[type="email"], #goForm textarea'), function (el) {
+          el.addEventListener('input', function () { S.hist[el.id] = []; });
+        });
+      })();
+
       // ── 영상 모달 (버튼을 눌렀을 때만 youtube-nocookie iframe 생성) ────
       (function initVideo() {
         var modal = $('goVidModal');
@@ -1478,8 +1797,42 @@
         var link = $('goVidLink');
         var titleEl = $('goVidTitle');
         var opener = $('goVidBtn');
+        var stage = $('goVidStage');
+        var wrap = $('goVidZoomWrap');
+        var zhelp = $('goVidZoomHelp');
         if (!modal || !frame || !closeBtn || !opener) return;
         var lastFocus = null;
+        var mZoom = 1;
+        // 영상 모달 확대(1× / 1.5× / 2×) — transform: scale + overflow:auto 컨테이너에서 좌우·상하 터치 이동
+        function applyMZoom(z, quiet) {
+          mZoom = z;
+          var bw = frame.offsetWidth, bh = frame.offsetHeight;
+          if (wrap && bw > 0 && bh > 0) {
+            frame.style.transform = (z === 1) ? '' : ('scale(' + z + ')');
+            wrap.style.width = Math.round(bw * z) + 'px';
+            wrap.style.height = Math.round(bh * z) + 'px';
+          }
+          Array.prototype.forEach.call(modal.querySelectorAll('.mz-btn'), function (b) {
+            var on = Number(b.getAttribute('data-mzoom')) === z;
+            b.classList.toggle('is-on', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          if (zhelp) zhelp.hidden = (z === 1);
+          if (stage) {
+            if (z !== 1) {
+              try {
+                stage.scrollLeft = Math.max(0, Math.round((wrap.offsetWidth - stage.clientWidth) / 2));
+                stage.scrollTop = Math.max(0, Math.round((wrap.offsetHeight - stage.clientHeight) / 2));
+              } catch (e) {}
+            } else { stage.scrollLeft = 0; stage.scrollTop = 0; }
+          }
+          if (!quiet) ga('go_video_zoom', { zoom: z });
+        }
+        Array.prototype.forEach.call(modal.querySelectorAll('.mz-btn'), function (b) {
+          b.addEventListener('click', function () {
+            applyMZoom(Number(b.getAttribute('data-mzoom')) || 1, false);
+          });
+        });
         function open(ev) {
           if (ev) ev.preventDefault();
           var vid = opener.getAttribute('data-video');
@@ -1498,11 +1851,13 @@
           if (titleEl) titleEl.textContent = name;
           modal.hidden = false;
           document.documentElement.classList.add('go-modal-open');
+          applyMZoom(1, true);
           ga('go_video_open', { video_id: vid, label: name });
           try { closeBtn.focus(); } catch (e) {}
         }
         function close() {
           if (modal.hidden) return;
+          applyMZoom(1, true);   // 모달을 닫으면 1×로 자동 초기화
           modal.hidden = true;
           frame.innerHTML = '';
           document.documentElement.classList.remove('go-modal-open');
@@ -1519,6 +1874,51 @@
       // ── 첫 화면 CTA 클릭 GA ─────────────────────────────────────────
       var cta = $('goCta');
       if (cta) cta.addEventListener('click', function () { ga('go_cta_click', { location: 'hero' }); });
+
+      // ── 화면·글자 확대 (가 / 가+ / 가++ · localStorage 유지) ────────────
+      var ZOOM_KEY = 'cargosuGoZoom';
+      var ZOOM_STEPS = ['1', '1.25', '1.5'];
+      function applyZoom(z, save) {
+        var v = ZOOM_STEPS.indexOf(String(z)) >= 0 ? String(z) : '1';
+        var root = document.documentElement;
+        var wasZoom = root.classList.contains('zoom-on');
+        var prevEl = wasZoom ? document.body : document.scrollingElement;
+        var prevTop = prevEl ? prevEl.scrollTop : 0;
+        var prevLeft = prevEl ? prevEl.scrollLeft : 0;
+        var prevMaxY = prevEl ? Math.max(1, prevEl.scrollHeight - prevEl.clientHeight) : 1;
+        var prevMaxX = prevEl ? Math.max(1, prevEl.scrollWidth - prevEl.clientWidth) : 1;
+        var rY = prevTop / prevMaxY;
+        var rX = (prevMaxX > 1) ? (prevLeft / prevMaxX) : 0;
+        S.zoom = v;
+        root.style.setProperty('--go-zoom', v);
+        root.classList.toggle('zoom-on', v !== '1');
+        var newEl = (v !== '1') ? document.body : document.scrollingElement;
+        if (newEl) {
+          var maxY = Math.max(0, newEl.scrollHeight - newEl.clientHeight);
+          var maxX = Math.max(0, newEl.scrollWidth - newEl.clientWidth);
+          newEl.scrollTop = Math.round(rY * maxY);
+          newEl.scrollLeft = Math.round(rX * maxX);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('.z-btn'), function (b) {
+          var on = b.getAttribute('data-zoom') === v;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var lab = $('goZoomLabel');
+        if (lab) lab.textContent = '화면 크기 ' + Math.round(Number(v) * 100) + '%';
+        if (save) {
+          try { localStorage.setItem(ZOOM_KEY, v); } catch (e) {}
+          ga('go_zoom', { zoom: v });
+        }
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.z-btn'), function (b) {
+        b.addEventListener('click', function () { applyZoom(b.getAttribute('data-zoom'), true); });
+      });
+      (function initZoom() {
+        var saved = '1';
+        try { saved = localStorage.getItem(ZOOM_KEY) || '1'; } catch (e) {}
+        applyZoom(saved, false);
+      })();
 
       // ── 초기화 ───────────────────────────────────────────────────────
       syncQ4UI();
