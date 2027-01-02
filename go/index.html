@@ -149,6 +149,11 @@
     .mic-status { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: #BFDBFE; line-height: 1.45; }
     .mic-status:empty { display: none; }
     .mic-unsupported { margin: 6px 0 0; font-size: 11.5px; color: #9FB0C9; line-height: 1.5; }
+    /* ── 말로 진행 (🎤 단계 이동) ─────────────────────────────────────── */
+    .voice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(147,197,253,.24); background: rgba(37,99,235,.14); }
+    .voice-go { min-height: 38px; padding: 0 12px; font-size: 13px; }
+    .voice-hint { flex: 1 1 170px; min-width: 0; margin: 0; font-size: 11.5px; font-weight: 700; color: #BFDBFE; line-height: 1.45; letter-spacing: -.02em; word-break: keep-all; }
+    .voice-status { margin: 0 2px 10px; }
     .svc-list { display: grid; gap: 8px; margin-bottom: 10px; }
     .svc { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: 13px; border: 1.5px solid rgba(147,197,253,.28); background: rgba(255,255,255,.045); cursor: pointer; }
     .svc input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: #F6C453; margin: 0; }
@@ -306,6 +311,9 @@
         <span class="prog-count" id="goStepCount">1 / 6</span>
       </div>
 
+      <p class="mic-status voice-status" id="goVoiceStatus" role="status" aria-live="polite"></p>
+      <p class="mic-unsupported" hidden>※ 이 브라우저에서는 음성 진행을 지원하지 않아요. Chrome·Samsung Internet에서 사용하실 수 있어요. 터치로 진행해 주세요.</p>
+
       <div class="form-card" id="goFormCard">
         <form id="goForm" novalidate autocomplete="on">
 
@@ -314,6 +322,10 @@
             <p class="q-no">Q1</p>
             <h3 class="q-title" tabindex="-1">차를 어떻게 사실 계획인가요?</h3>
             <p class="q-sub">구매 방식을 골라 주세요</p>
+            <div class="voice-bar">
+              <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
+              <p class="voice-hint">"할부"처럼 말하면 고르고 넘어가요 · "이전"이라고 하면 뒤로</p>
+            </div>
             <div class="opts two-col" role="group" aria-label="구매 방식">
               <button type="button" class="opt" data-q="q1" data-val="일시불" aria-pressed="false">일시불</button>
               <button type="button" class="opt" data-q="q1" data-val="할부" aria-pressed="false">할부</button>
@@ -332,6 +344,10 @@
             <p class="q-no">Q2</p>
             <h3 class="q-title" tabindex="-1">관심 있는 차종·트림·예산을 알려 주세요</h3>
             <p class="q-sub">예: 카니발 9인승 시그니처, 예산 4,500만 원 · 아직 못 정하셨으면 비워 두고 넘어가셔도 됩니다</p>
+            <div class="voice-bar">
+              <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
+              <p class="voice-hint">말하고 "다음"이라고 하셔도 넘어가요 · "이전"이라고 하면 뒤로</p>
+            </div>
             <div class="field">
               <label class="sr-only" for="goCar">관심 차종·트림·예산</label>
               <textarea id="goCar" rows="2" maxlength="200" placeholder="예: 카니발 9인승 시그니처, 예산 4,500만 원"></textarea>
@@ -352,6 +368,10 @@
             <p class="q-no">Q3</p>
             <h3 class="q-title" tabindex="-1">지금 타시는 차는 어떻게 하실 계획인가요?</h3>
             <p class="q-sub">기존 타던 차량의 처분 계획을 골라 주세요</p>
+            <div class="voice-bar">
+              <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
+              <p class="voice-hint">"없어"·"매각"·"수출"이라고 말하고 "다음"이라고 하세요</p>
+            </div>
             <div class="opts" role="group" aria-label="기존 타던 차량 처분 여부">
               <button type="button" class="opt" data-q="q3" data-val="없음" aria-pressed="false">없음</button>
               <button type="button" class="opt" data-q="q3" data-val="매각·대차 비교 필요" aria-pressed="false">매각·대차 비교 필요</button>
@@ -377,6 +397,10 @@
             <p class="q-no">Q4</p>
             <h3 class="q-title" tabindex="-1">필요한 서비스를 골라 주세요</h3>
             <p class="q-sub">여러 개 선택하실 수 있고, 합계가 바로 계산됩니다</p>
+            <div class="voice-bar">
+              <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
+              <p class="voice-hint">"인쇄"·"평일"·"주말"·"출고"를 말해 고르고 "다음"이라고 하세요</p>
+            </div>
             <div class="svc-list">
               <label class="svc is-on" for="svcReport">
                 <input type="checkbox" id="svcReport" data-svc="report" checked />
@@ -414,6 +438,10 @@
             <p class="q-no">Q5</p>
             <h3 class="q-title" tabindex="-1">받으실 분 정보를 알려 주세요</h3>
             <p class="q-sub">접수번호 발급과 회신에 필요한 정보만 받습니다</p>
+            <div class="voice-bar">
+              <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
+              <p class="voice-hint">말로 "다음"·"이전"이라고 하면 이동해요 · 입력칸은 🎤로 말해도 돼요</p>
+            </div>
 
             <div class="field">
               <label for="goName">성함 / 닉네임 <span class="req">필수</span></label>
@@ -461,6 +489,10 @@
             <p class="q-no">Q6</p>
             <h3 class="q-title" tabindex="-1">확인하시고 접수번호를 받아 주세요</h3>
             <p class="q-sub">아래 내용으로 접수할게요. 고치실 곳이 있으면 [수정]을 눌러 주세요.</p>
+            <div class="voice-bar">
+              <button type="button" class="mic-btn voice-go" data-voice-step aria-pressed="false">🎤 말로 진행</button>
+              <p class="voice-hint">"동의"라고 말해 체크하고 "접수"라고 말하면 접수해요</p>
+            </div>
 
             <div class="review" id="goReview" aria-label="신청 내용 확인"></div>
 
@@ -633,7 +665,8 @@
         if (pb) pb.setAttribute('aria-valuenow', String(n));
         Array.prototype.forEach.call(document.querySelectorAll('.prev-btn'), function (b) { b.hidden = (n === 1); });
         hideAlert();
-        stopMic();
+        if (V && V.active && V.mode === 'field') stopVoice();   // 입력칸 음성은 단계가 바뀌면 종료 · 단계 음성(말로 진행)은 이어서 유지
+        if (!V || !V.active) voiceSay('');
         if (n === 3) { var of = $('oldDetailField'); if (of) of.hidden = !S.q3 || S.q3 === '없음'; }
         if (n === 4) { syncQ4UI(); renderTotal(); }
         if (n === 5) { var af = $('addrField'); if (af) af.hidden = !S.q4.paper; }
@@ -943,6 +976,8 @@
 
       async function doSubmit() {
         if (S.submitting) return;
+        if (V.active) stopVoice();
+        voiceSay('');
         readQ4UI();
         if (!S.q1) { showStep(1); showAlert('구매 방식을 하나 골라 주세요.'); return; }
         if (!S.q3) { showStep(3); showAlert('기존 타던 차량의 처분 계획을 골라 주세요.'); return; }
@@ -984,6 +1019,8 @@
       // ── 새로 신청하기 ────────────────────────────────────────────────
       var againBtn = $('goAgain');
       if (againBtn) againBtn.addEventListener('click', function () {
+        if (V.active) stopVoice();
+        voiceSay('');
         S.q1 = ''; S.q3 = '';
         S.q4 = { report: true, paper: false, accDay: false, accNight: false, delivery: false };
         ['goCar', 'goOldDetail', 'goName', 'goPhone', 'goEmail', 'goReferrer', 'goAddr', 'goMemo'].forEach(function (id) {
@@ -1041,111 +1078,396 @@
         copyToClipboard(text, btn);
       });
 
-      // ── 🎤 말로 입력하기 (Web Speech API · ko-KR) ────────────────────
+      // ── 🎤 말로 진행 · 말로 입력 (Web Speech API · ko-KR · 연속 재인식) ──
+      //  · 단계별 [🎤 말로 진행]: 선택(Q1·Q3·Q4·Q6) · "다음" · "이전"을 말로 이어서 진행
+      //  · 입력칸 [🎤 말로 입력하기]: 말한 내용을 입력칸에 넣고, 끝의 "다음"은 잘라내고 다음 단계로
+      //  · 브라우저 정책상 첫 시작은 🎤 버튼 터치 1번이 필요하며, 켜진 동안은 자동 재인식으로 이어서 듣는다
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-      var micState = { rec: null, btn: null, base: '', acc: '', status: null, got: false, errorMsg: '' };
+      var VOICE_FIELD_LABEL = '🎤 말로 입력하기';
+      var VOICE_STEP_LABEL = '🎤 말로 진행';
+      var V = { active: false, mode: null, field: null, fstatus: null, rec: null, timer: null, fatal: false, err: '', silent: 0, base: '', acc: '', got: false };
+      var voiceStatusEl = $('goVoiceStatus');
+      function voiceSay(msg) { if (voiceStatusEl) voiceStatusEl.textContent = msg || ''; }
+      function normSpeech(s) {
+        return String(s == null ? '' : s)
+          .replace(/[\u200B-\u200D\uFEFF]/g, '')
+          .replace(/[.,!?~"'“”‘’()\[\]]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      var PREV_WORDS = ['이전', '이전으로', '이전단계', '이전단계로', '뒤로', '뒤로가', '뒤로가줘', '뒤로가기', '돌아가', '돌아가줘'];
+      function isPrevWord(text) {
+        var s = text.replace(/\s+/g, '');
+        if (PREV_WORDS.indexOf(s) >= 0) return true;
+        if (/요$/.test(s) && PREV_WORDS.indexOf(s.replace(/요$/, '')) >= 0) return true;
+        return false;
+      }
+      var RE_NEXT_TAIL = /(?:^|\s)(다음으로|다음|넘어가줄게|넘어갈게|넘어가줘|넘어가볼게|넘어가|계속해줄게|계속해줘|계속해|계속|진행해줘|진행)(?:요)?$/;
+      function extractNext(text) {
+        var m = text.match(RE_NEXT_TAIL);
+        if (!m) {
+          // 띄어쓰기 없이 붙어 들어온 경우도 끝의 명령어만 떼어 낸다 (예: "할부다음")
+          var tails = ['다음으로', '넘어갈게', '넘어가줘', '넘어가', '계속해줘', '계속해', '계속', '다음'];
+          for (var i = 0; i < tails.length; i++) {
+            var t = tails[i];
+            if (text.length > t.length && text.slice(-t.length) === t) {
+              return { hasNext: true, content: text.slice(0, -t.length).trim() };
+            }
+          }
+          return { hasNext: false, content: text };
+        }
+        return { hasNext: true, content: text.slice(0, m.index).trim() };
+      }
+      function matchQ1(t) {
+        if (!t) return '';
+        if (/일시불|현금\s*완납|목돈/.test(t)) return '일시불';
+        if (/할부/.test(t)) return '할부';
+        if (/장기\s*렌트|렌트/.test(t)) return '장기렌트';
+        if (/리스/.test(t)) return '리스';
+        if (/고민|모르|글쎄|아직/.test(t)) return '아직 고민 중';
+        return '';
+      }
+      function matchQ3(t) {
+        if (!t) return '';
+        if (/없(?:어|음|어요|는|습니다)/.test(t)) return '없음';
+        if (/매각|대차|팔|처분/.test(t)) return '매각·대차 비교 필요';
+        if (/수출|폐차/.test(t)) return '수출·폐차 고민';
+        return '';
+      }
 
-      function setMicBtn(btn, listening) {
+      function setVoiceBtn(btn, listening) {
         if (!btn) return;
+        var idle = btn.getAttribute('data-idle-label') || VOICE_FIELD_LABEL;
         btn.classList.toggle('is-listening', listening);
         btn.setAttribute('aria-pressed', listening ? 'true' : 'false');
-        btn.textContent = listening ? '🔴 듣고 있어요… (터치해서 멈추기)' : '🎤 말로 입력하기';
+        btn.textContent = listening ? '🔴 듣고 있어요… (터치해서 멈추기)' : idle;
       }
-      function stopMic() {
-        if (micState.rec) {
-          try { micState.rec.onend = null; micState.rec.onerror = null; micState.rec.stop(); } catch (e) {}
-          micState.rec = null;
+      function resetVoiceBtns() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-voice-step], [data-mic-for]'), function (b) { setVoiceBtn(b, false); });
+      }
+      function stopVoice() {
+        V.active = false; V.mode = null; V.field = null; V.fstatus = null;
+        V.fatal = false; V.err = ''; V.silent = 0; V.base = ''; V.acc = ''; V.got = false;
+        if (V.timer) { clearTimeout(V.timer); V.timer = null; }
+        if (V.rec) {
+          var r = V.rec; V.rec = null;
+          try { r.onresult = null; r.onerror = null; r.onend = null; if (r.abort) r.abort(); else r.stop(); } catch (e) {}
         }
-        if (micState.btn) { setMicBtn(micState.btn, false); micState.btn = null; }
-        micState.acc = ''; micState.base = ''; micState.got = false; micState.errorMsg = '';
+        resetVoiceBtns();
       }
-      function onMicClick(btn) {
-        if (micState.rec) {
-          var same = micState.btn === btn;
-          var stopStatusId = btn.getAttribute('data-status-for');
-          stopMic();
-          if (same) {
-            var stopStatus = stopStatusId ? document.getElementById(stopStatusId) : null;
-            if (stopStatus) stopStatus.textContent = '음성 입력을 멈췄어요.';
+      function startVoice(mode, field, statusEl) {
+        if (V.active) stopVoice();
+        if (!SR) { voiceSay('이 브라우저에서는 음성 명령을 지원하지 않아요. 터치로 진행해 주세요.'); return; }
+        V.active = true; V.mode = mode; V.field = field || null; V.fstatus = statusEl || null;
+        V.fatal = false; V.err = ''; V.silent = 0; V.got = false; V.acc = '';
+        V.base = field ? String(field.value || '').trim() : '';
+        resetVoiceBtns();
+        if (mode === 'field') {
+          var fb = field ? document.querySelector('[data-mic-for="' + field.id + '"]') : null;
+          if (fb) setVoiceBtn(fb, true);
+          if (statusEl) statusEl.textContent = '말씀하세요… (마이크 권한을 허용해 주세요)';
+        } else {
+          Array.prototype.forEach.call(document.querySelectorAll('[data-voice-step]'), function (b) { setVoiceBtn(b, true); });
+          voiceSay('말씀하세요… "다음"·"이전"이라고 하면 이동해요. (🎤를 다시 누르면 멈춤)');
+        }
+        ga('go_voice_start', { mode: mode, step: S.step, field: field ? field.id : '' });
+        spawnRec();
+      }
+
+      function handleUtterance(raw) {
+        V.silent = 0;
+        var text = normSpeech(raw);
+        if (!text) return;
+        if (V.mode === 'field' && V.field) onFieldUtterance(text);
+        else if (V.mode === 'step') onStepUtterance(text);
+      }
+
+      function onFieldUtterance(text) {
+        var field = V.field;
+        if (!field) return;
+        if (isPrevWord(text)) {
+          var prevFrom = S.step;
+          stopVoice();
+          showStep(prevFrom - 1);
+          voiceSay('이전 단계로 이동했어요.');
+          ga('go_voice_cmd', { cmd: 'prev', step: prevFrom, mode: 'field' });
+          return;
+        }
+        var p = extractNext(text);
+        var fstatus = V.fstatus;
+        if (p.content) {
+          V.acc = V.acc ? (V.acc + ' ' + p.content) : p.content;
+          var maxLen = field.maxLength && field.maxLength > 0 ? field.maxLength : 2000;
+          var joined = ((V.base ? V.base + ' ' : '') + V.acc).trim();
+          field.value = joined.slice(0, maxLen);
+          V.got = true;
+          if (fstatus) fstatus.textContent = '말씀하신 내용을 입력했어요. ✓';
+        }
+        if (p.hasNext) {
+          ga('go_voice_cmd', { cmd: 'next', step: S.step, mode: 'field' });
+          var before = S.step;
+          handleNext();
+          if (S.step !== before) voiceSay('다음 단계로 이동했어요.');
+          else if (fstatus) fstatus.textContent = '';
+        }
+      }
+
+      function onStepUtterance(text) {
+        var step = S.step;
+        if (isPrevWord(text)) {
+          if (step > 1) {
+            showStep(step - 1);
+            voiceSay('이전 단계로 이동했어요.');
+            ga('go_voice_cmd', { cmd: 'prev', step: step, mode: 'step' });
+          } else {
+            voiceSay('첫 단계예요.');
+          }
+          return;
+        }
+        var p = extractNext(text);
+        var content = p.content;
+
+        if (step === 1) {
+          var v1 = matchQ1(content);
+          if (v1) {
+            clearAuto();
+            S.q1 = v1; syncOpts('q1');
+            ga('go_voice_cmd', { cmd: 'q1', value: v1, step: 1 });
+            if (p.hasNext) {
+              handleNext();
+              if (S.step !== 1) voiceSay(v1 + ' 선택 — 다음 단계로 이동했어요.');
+            } else {
+              voiceSay(v1 + ' 선택 — 다음 단계로 넘어가요.');
+              S.autoTimer = setTimeout(function () { if (S.step === 1) { showStep(2); voiceSay('다음 단계로 이동했어요.'); } }, 420);
+            }
             return;
           }
+          if (p.hasNext) { handleNext(); if (S.step !== 1) voiceSay('다음 단계로 이동했어요.'); return; }
+          if (content) voiceSay('"일시불"·"할부"·"장기렌트"·"리스"·"고민 중" 중 하나로 말씀해 주세요.');
+          return;
         }
-        var fieldId = btn.getAttribute('data-mic-for');
-        var statusId = btn.getAttribute('data-status-for');
-        var field = fieldId ? document.getElementById(fieldId) : null;
-        if (!field) return;
-        var status = statusId ? document.getElementById(statusId) : null;
+
+        if (step === 2) {
+          var carEl = $('goCar');
+          if (content && carEl) {
+            var maxLen = carEl.maxLength > 0 ? carEl.maxLength : 200;
+            var cur = String(carEl.value || '').trim();
+            carEl.value = ((cur ? cur + ' ' : '') + content).slice(0, maxLen);
+            ga('go_voice_cmd', { cmd: 'q2', step: 2 });
+            voiceSay('관심 차종·예산을 받아 적었어요.' + (p.hasNext ? '' : ' "다음"이라고 하면 넘어가요.'));
+          }
+          if (p.hasNext) { handleNext(); if (S.step !== 2) voiceSay('다음 단계로 이동했어요.'); }
+          return;
+        }
+
+        if (step === 3) {
+          var v3 = matchQ3(content);
+          var f3 = $('oldDetailField');
+          if (v3) {
+            clearAuto();
+            S.q3 = v3; syncOpts('q3');
+            ga('go_voice_cmd', { cmd: 'q3', value: v3, step: 3 });
+            if (v3 === '없음') {
+              if (f3) f3.hidden = true;
+              if (p.hasNext) {
+                handleNext();
+                if (S.step !== 3) voiceSay('다음 단계로 이동했어요.');
+              } else {
+                voiceSay('없음 선택 — 다음 단계로 넘어가요.');
+                S.autoTimer = setTimeout(function () { if (S.step === 3) { showStep(4); voiceSay('다음 단계로 이동했어요.'); } }, 420);
+              }
+            } else {
+              if (f3) f3.hidden = false;
+              if (p.hasNext) {
+                handleNext();
+                if (S.step !== 3) voiceSay('다음 단계로 이동했어요.');
+              } else {
+                voiceSay(v3 + ' 선택 — 있으시면 차종·연식을 말하고 "다음"이라고 하세요.');
+              }
+            }
+            return;
+          }
+          var od = $('goOldDetail');
+          if (content && od && f3 && !f3.hidden) {
+            var odMax = od.maxLength > 0 ? od.maxLength : 60;
+            var odCur = String(od.value || '').trim();
+            od.value = ((odCur ? odCur + ' ' : '') + content).slice(0, odMax);
+            ga('go_voice_cmd', { cmd: 'q3detail', step: 3 });
+            if (!p.hasNext) { voiceSay('기존 차량 정보를 받아 적었어요. "다음"이라고 하면 넘어가요.'); return; }
+          }
+          if (p.hasNext) { handleNext(); if (S.step !== 3) voiceSay('다음 단계로 이동했어요.'); return; }
+          if (content) voiceSay('"없어"·"매각"·"수출" 중 하나로 말씀해 주세요.');
+          return;
+        }
+
+        if (step === 4) {
+          var keys = [];
+          if (/종합|보고서/.test(content)) keys.push('report');
+          if (/인쇄|종이/.test(content)) keys.push('paper');
+          if (/평일/.test(content)) keys.push('accDay');
+          if (/주말|야간|공휴일/.test(content)) keys.push('accNight');
+          if (/출고/.test(content)) keys.push('delivery');
+          if (keys.length) {
+            var beforeQ4 = {};
+            SVC_KEYS.forEach(function (k) { beforeQ4[k] = !!S.q4[k]; });
+            hideAlert();
+            keys.forEach(function (k) {
+              var cb = svcInput(k); if (!cb) return;
+              cb.checked = !cb.checked;
+              onSvcChange({ target: cb });
+            });
+            readQ4UI(); renderTotal();
+            var names = { report: '신차 종합 보고서', paper: '종이 인쇄본', accDay: '현장 동행 평일', accNight: '현장 동행 야간·주말', delivery: '출고 동행' };
+            var onL = [], offL = [];
+            keys.forEach(function (k) {
+              if (S.q4[k] && !beforeQ4[k]) onL.push(names[k]);
+              else if (!S.q4[k] && beforeQ4[k]) offL.push(names[k]);
+            });
+            var parts = [];
+            if (onL.length) parts.push(onL.join('·') + ' 선택');
+            if (offL.length) parts.push(offL.join('·') + ' 해제');
+            if (!parts.length) parts.push('변경 없음');
+            voiceSay(parts.join(', ') + ' — 예상 합계 ' + fmtWon(total()));
+            ga('go_voice_cmd', { cmd: 'q4', value: keys.join(','), step: 4 });
+            if (p.hasNext) { handleNext(); if (S.step !== 4) voiceSay('다음 단계로 이동했어요.'); }
+            return;
+          }
+          if (p.hasNext) { handleNext(); if (S.step !== 4) voiceSay('다음 단계로 이동했어요.'); return; }
+          if (content) voiceSay('"종합"·"인쇄"·"평일"·"주말"·"출고" 중에서 말씀해 주세요.');
+          return;
+        }
+
+        if (step === 5) {
+          if (p.hasNext) {
+            handleNext();
+            if (S.step !== 5) voiceSay('다음 단계로 이동했어요.');
+            return;
+          }
+          if (content) voiceSay('성함·연락처는 입력칸에 직접 적어 주세요. 말로는 "다음"·"이전"이라고 하시면 돼요.');
+          return;
+        }
+
+        if (step === 6) {
+          var ag = $('goAgree');
+          var saidAgree = /동의|체크/.test(content);
+          var saidSubmit = /접수|신청\s*완료|신청|제출|보내/.test(content);
+          if (saidAgree && ag) {
+            ag.checked = true;
+            ga('go_voice_cmd', { cmd: 'agree', step: 6 });
+            if (!saidSubmit) { voiceSay('개인정보 수집·이용에 동의 체크했어요. "접수"라고 말하면 접수해요.'); return; }
+          }
+          if (saidSubmit) {
+            ga('go_voice_cmd', { cmd: 'submit', step: 6 });
+            if (!ag || !ag.checked) {
+              showSubmitMsg('(필수) 개인정보 수집·이용 동의에 체크해 주세요. "동의"라고 말하거나 동의 칸을 눌러 주세요.', true);
+              voiceSay('먼저 "동의"라고 말해 동의 체크를 해 주세요.');
+              return;
+            }
+            voiceSay('접수합니다… 잠시만 기다려 주세요.');
+            doSubmit();
+            return;
+          }
+          if (content) voiceSay('"동의"라고 말해 체크하고, "접수"라고 말하면 접수해요.');
+          return;
+        }
+      }
+
+      function spawnRec() {
+        if (!V.active) return;
+        if (V.timer) { clearTimeout(V.timer); V.timer = null; }
         var rec;
         try { rec = new SR(); } catch (e) {
-          if (status) status.textContent = '음성 입력을 시작하지 못했어요. 키보드로 입력해 주세요.';
+          stopVoice();
+          voiceSay('음성 인식을 시작하지 못했어요. 터치로 진행해 주세요.');
           return;
         }
         rec.lang = 'ko-KR';
         rec.interimResults = true;
         rec.continuous = false;
         rec.maxAlternatives = 1;
-        micState.rec = rec; micState.btn = btn; micState.status = status;
-        micState.base = String(field.value || '').trim();
-        micState.acc = ''; micState.got = false; micState.errorMsg = '';
-        setMicBtn(btn, true);
-        if (status) status.textContent = '말씀하세요… (마이크 권한을 허용해 주세요)';
-        ga('go_voice_start', { field: fieldId });
-
+        V.rec = rec;
         rec.onresult = function (ev) {
-          var interim = '';
-          var finalTxt = '';
-          for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          if (!V.active || V.rec !== rec) return;
+          var interim = '', finalTxt = '';
+          var start = (typeof ev.resultIndex === 'number') ? ev.resultIndex : 0;
+          for (var i = start; i < ev.results.length; i++) {
             var r = ev.results[i];
             if (r.isFinal) finalTxt += r[0].transcript; else interim += r[0].transcript;
           }
-          if (finalTxt) {
-            micState.acc += finalTxt;
-            micState.got = true;
-            var joined = (micState.base ? micState.base + ' ' : '') + micState.acc.trim();
-            var maxLen = field.maxLength && field.maxLength > 0 ? field.maxLength : 2000;
-            field.value = joined.slice(0, maxLen);
+          if (V.mode === 'field' && V.fstatus) {
+            if (interim) V.fstatus.textContent = '듣는 중: ' + interim;
+          } else if (interim) {
+            voiceSay('듣는 중: ' + interim);
           }
-          if (status) status.textContent = interim ? ('듣는 중: ' + interim) : (micState.got ? '말씀하신 내용을 입력했어요.' : '말씀하세요…');
+          if (finalTxt.trim()) handleUtterance(finalTxt.trim());
         };
         rec.onerror = function (ev) {
+          if (V.rec !== rec) return;
           var code = (ev && ev.error) ? ev.error : '';
+          if (code === 'aborted') return;
+          if (code === 'no-speech') {
+            V.silent += 1;
+            if (V.silent < 6) return;
+          }
           var msg = '';
-          if (code === 'not-allowed' || code === 'service-not-allowed') msg = '마이크 권한이 필요해요. 주소창의 자물쇠(사이트 설정)에서 마이크를 허용해 주세요.';
-          else if (code === 'no-speech') msg = '소리가 들리지 않았어요. 다시 눌러 말씀해 주세요.';
+          if (code === 'not-allowed' || code === 'service-not-allowed') msg = '마이크 권한이 필요해요. 주소창의 자물쇠(사이트 설정)에서 마이크를 허용한 뒤 🎤 버튼을 다시 눌러 주세요.';
           else if (code === 'audio-capture') msg = '마이크를 찾지 못했어요. 마이크가 연결되어 있는지 확인해 주세요.';
-          else if (code === 'network') msg = '음성 인식 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
-          else if (code === 'aborted') msg = '';
-          else msg = '음성 입력을 사용할 수 없어요. 키보드로 입력해 주세요.';
-          micState.errorMsg = msg;
-          if (status && msg) status.textContent = msg;
+          else if (code === 'network') msg = '음성 인식 서버에 연결하지 못했어요. 잠시 후 🎤 버튼을 다시 눌러 주세요.';
+          else if (code === 'no-speech') msg = '소리가 들리지 않아 음성 인식을 멈췄어요. 🎤 버튼을 다시 눌러 주세요.';
+          else msg = '음성 인식을 사용할 수 없어요. 터치로 진행해 주세요.';
+          V.err = msg; V.fatal = true;
+          if (V.mode === 'field' && V.fstatus) V.fstatus.textContent = msg; else voiceSay(msg);
         };
         rec.onend = function () {
-          var b = micState.btn;
-          var st = micState.status;
-          var got = micState.got;
-          if (b) setMicBtn(b, false);
-          micState.rec = null; micState.btn = null;
-          if (got) {
-            if (st) st.textContent = '말씀하신 내용을 입력했어요. ✓ 필요하면 직접 고쳐 주세요.';
-            ga('go_voice_result', { field: fieldId });
-          } else if (st && !micState.errorMsg) {
-            st.textContent = '음성이 들어오지 않았어요. 다시 눌러 말씀해 주세요.';
+          if (V.rec !== rec) return;
+          V.rec = null;
+          if (!V.active) return;
+          if (V.fatal) {
+            var em = V.err;
+            stopVoice();
+            voiceSay(em || '음성 인식을 사용할 수 없어요. 터치로 진행해 주세요.');
+            return;
           }
-          micState.errorMsg = '';
+          if (V.got && V.mode === 'field' && V.fstatus) V.fstatus.textContent = '말씀하신 내용을 입력했어요. ✓ 필요하면 직접 고쳐 주세요.';
+          V.timer = setTimeout(spawnRec, 260);
         };
         try { rec.start(); } catch (e) {
-          stopMic();
-          if (status) status.textContent = '음성 입력을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.';
+          if (V.rec === rec) V.rec = null;
+          if (V.active) V.timer = setTimeout(spawnRec, 400);
         }
       }
+
       (function initMic() {
-        var btns = Array.prototype.slice.call(document.querySelectorAll('[data-mic-for]'));
+        var stepBtns = Array.prototype.slice.call(document.querySelectorAll('[data-voice-step]'));
+        var fieldBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mic-for]'));
+        stepBtns.forEach(function (b) { b.setAttribute('data-idle-label', VOICE_STEP_LABEL); });
+        fieldBtns.forEach(function (b) { b.setAttribute('data-idle-label', VOICE_FIELD_LABEL); });
         if (!SR) {
-          btns.forEach(function (b) { b.classList.add('is-unsupported'); b.setAttribute('aria-disabled', 'true'); });
+          stepBtns.concat(fieldBtns).forEach(function (b) { b.classList.add('is-unsupported'); b.setAttribute('aria-disabled', 'true'); });
           Array.prototype.forEach.call(document.querySelectorAll('.mic-unsupported'), function (n) { n.hidden = false; });
           return;
         }
-        btns.forEach(function (b) { b.addEventListener('click', function () { onMicClick(b); }); });
+        stepBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (V.active && V.mode === 'step') { stopVoice(); voiceSay('음성 진행을 멈췄어요.'); }
+            else startVoice('step', null, null);
+          });
+        });
+        fieldBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var fieldId = b.getAttribute('data-mic-for');
+            var statusId = b.getAttribute('data-status-for');
+            var field = fieldId ? document.getElementById(fieldId) : null;
+            if (!field) return;
+            var status = statusId ? document.getElementById(statusId) : null;
+            if (V.active && V.mode === 'field' && V.field === field) {
+              stopVoice();
+              if (status) status.textContent = '음성 입력을 멈췄어요.';
+            } else {
+              startVoice('field', field, status);
+            }
+          });
+        });
       })();
 
       // ── 영상 모달 (버튼을 눌렀을 때만 youtube-nocookie iframe 생성) ────
