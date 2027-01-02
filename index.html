@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#0b1933" />
+  <!-- PWA(홈 화면·앱 서랍 설치) — 2027-01-02 -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <title>카고수(CARGOSU)</title>
   <meta name="description" content="카고수(CARGOSU) — 전국 온라인 독립 신차 구매 자문. 현대·기아·제네시스 등 비교 분석 가능 차종의 신차 종합 보고서(건당 10만 원 · 전국 비대면) · 현장 동행(평일 주간 기본 2시간 20만 원 / 야간·주말·공휴일 25만 원 · 초과 시간당 3만 원 · 장거리 실비 협의) · 출고 동행(출고 당일 인수 확인 10만 원) · 등록비용·취득세·할부 금리·보험료·중고차 시세·처분(수출·폐차·보상판매) 안내 · 부천·인천·서울·경기 신차 구매동행 · 요금표 · 상담 신청." />
   <!-- Open Graph / KakaoTalk link preview (2027-01-01) -->
@@ -12110,5 +12114,6 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
       });
     })();
   </script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>
