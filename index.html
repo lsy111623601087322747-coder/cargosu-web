@@ -5201,6 +5201,38 @@
     .cg-referral-applied { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #FFFBEB; border: 1px solid #FCD34D; font-size: 13px; font-weight: 700; line-height: 1.55; color: #78350F; word-break: keep-all; }
     .cg-referral-applied[hidden] { display: none; }
     .cg-referral-hint { margin-top: 5px; font-size: 12.5px; line-height: 1.55; color: #475569; word-break: keep-all; }
+
+    /* ── ⑤ 가격: 🔁 재신청 할인 · 세금계산서 발행 안내 카드 (v24.4 · 2027-01-02) ── */
+    .cg-reapply-card {
+      margin: 14px 0 0; padding: 14px 14px 13px; border-radius: 16px;
+      border: 1.5px solid #93C5FD; background: #EFF6FF;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    }
+    .cg-reapply-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .cg-reapply-title { margin: 0; font-size: 17px; font-weight: 900; color: #1E3A8A; letter-spacing: -0.02em; line-height: 1.3; }
+    .cg-reapply-tag { font-size: 12px; font-weight: 800; color: #1D4ED8; background: #DBEAFE; border: 1px solid #93C5FD; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+    .cg-reapply-lead { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #1F2937; line-height: 1.55; word-break: keep-all; }
+    .cg-reapply-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+    .cg-reapply-list li { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid #BFDBFE; font-size: 14px; line-height: 1.5; color: #1F2937; word-break: keep-all; }
+    .cg-reapply-period { display: inline-block; font-size: 12.5px; font-weight: 800; color: #1E40AF; background: #DBEAFE; border-radius: 8px; padding: 3px 8px; white-space: nowrap; }
+    .cg-reapply-off strong { font-weight: 900; color: #1D4ED8; }
+    .cg-reapply-price { font-weight: 900; color: #0F172A; white-space: nowrap; }
+    .cg-reapply-off small { font-size: 12.5px; color: #57534E; white-space: nowrap; }
+    .cg-reapply-tax { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid #BFDBFE; font-size: 12.5px; line-height: 1.6; color: #1E3A8A; word-break: keep-all; }
+    .cg-reapply-tax strong { font-weight: 800; color: #1E40AF; }
+    .cg-reapply-note { margin: 0; font-size: 12.5px; line-height: 1.6; color: #57534E; word-break: keep-all; }
+    .cg-reapply-note strong { font-weight: 800; color: #1E40AF; }
+    @media (max-width: 360px) {
+      .cg-reapply-list li { font-size: 13.5px; padding: 7px 9px; }
+      .cg-reapply-off small { font-size: 12px; }
+    }
+
+    /* ── ⑥ 결제: 🧾 세금계산서 · 현금영수증 발급 안내 박스 (v24.4 · 2027-01-02) ── */
+    .cg-tax-box { margin-top: 10px; padding: 11px 12px 10px; border-radius: 12px; background: #F8FAFC; border: 1px solid #DBEAFE; }
+    .cg-tax-title { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; color: #1E3A8A; line-height: 1.4; }
+    .cg-tax-line { margin: 0; font-size: 13px; line-height: 1.6; color: #334155; word-break: keep-all; }
+    .cg-tax-line + .cg-tax-line { margin-top: 2px; }
+    .cg-tax-line strong { color: #1E40AF; font-weight: 800; }
   </style>
   <!-- Google Analytics 4 — 카고수 홈페이지 방문자 통계 (2027-01-02) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7L3G4SKWLP"></script>
@@ -5916,6 +5948,21 @@
           <li><b>추천해 준 분</b><span><strong>메가커피 아메리카노 모바일 쿠폰 1매</strong> <small>(지인 입금·발송 확인 후 지급)</small></span></li>
         </ul>
         <p class="cg-referral-note">※ 영업소·카마스터 추천 제외 · 지인 입금·발송 확인 후 지급 · 추천인 확인 시 적용. <strong>⑥ 신청·계약·결제</strong>의 <strong>추천인 (선택)</strong> 1칸에 기존 고객의 접수번호 또는 성함 + 휴대폰 뒷 4자리를 입력해 주세요.</p>
+      </div>
+
+      <!-- ── 🔁 재신청 할인 + 🧾 세금계산서 발행 안내 (v24.4 · 2027-01-02) ── -->
+      <div class="cg-reapply-card sy-anchor" id="cgReapplyCard" aria-label="재신청 할인 · 세금계산서 발행 안내">
+        <div class="cg-reapply-head">
+          <h3 class="cg-reapply-title">🔁 재신청 할인</h3>
+          <span class="cg-reapply-tag">기존 신청 고객 한정</span>
+        </div>
+        <p class="cg-reapply-lead">카고수 신차 종합 보고서를 다시 신청하시면</p>
+        <ul class="cg-reapply-list">
+          <li><span class="cg-reapply-period">6개월 이내 재신청</span><span class="cg-reapply-off"><strong>50% 할인</strong> → <span class="cg-reapply-price">50,000원</span> <small>(VAT 포함)</small></span></li>
+          <li><span class="cg-reapply-period">1년 이내 재신청</span><span class="cg-reapply-off"><strong>30% 할인</strong> → <span class="cg-reapply-price">70,000원</span> <small>(VAT 포함)</small></span></li>
+        </ul>
+        <p class="cg-reapply-tax">🧾 <strong>세금계산서 발행 가능</strong> — 에스와이(SY)글로벌 일반과세자 <strong>664-50-01040</strong> · 무통장 입금 확인 후 요청 시 발급</p>
+        <p class="cg-reapply-note">※ <strong>동일 고객(본인) 1회 한정</strong> · 기존 이용 내역 확인 후 적용 · 타 할인과의 중복 여부는 상담 시 안내해 드립니다.</p>
       </div>
 
       <nav class="cg-tabnav" aria-label="⑤ 가격과 서비스 하단 이동">
@@ -6734,6 +6781,12 @@
             <div class="cg-est-acct-note" id="cgCardAcctNote">※ 기본가 단독 신청은 위 버튼으로 페이앱 결제창에서 바로 결제하실 수 있고, 추가 시간·조합·종이 인쇄본·장거리 실비가 더해지면 접수 후 맞춤 금액 결제 링크로 안내해 드립니다. 무통장 입금을 선택하시면 카카오뱅크 계좌로 바로 입금하실 수 있습니다.</div>
           </div>
           <div class="cg-est-assure">무통장 입금(카카오뱅크 3333-38-8980215) 기본 · 카드·간편결제·실시간 계좌이체(페이앱)는 기본가 바로 결제 · 그 외 금액은 접수 후 맞춤 링크 안내 · 전액 일시불 · 착수 전 3영업일 100% 환불</div>
+          <!-- ── 🧾 세금계산서 · 현금영수증 발급 안내 (v24.4 · 2027-01-02) ── -->
+          <div class="cg-tax-box" id="cgTaxInvoiceNote" aria-label="세금계산서 · 현금영수증 발급 안내">
+            <div class="cg-tax-title">🧾 세금계산서 · 현금영수증 발급 안내</div>
+            <p class="cg-tax-line">· <strong>세금계산서</strong>(일반과세자 664-50-01040): 무통장 입금 확인 후 발급을 요청하시면 <strong>사업자등록증 사본과 수신 이메일</strong>을 보내 주세요. 홈택스 전자세금계산서로 이메일 자동 발송됩니다.</p>
+            <p class="cg-tax-line">· 개인 고객은 <strong>현금영수증 발급 가능</strong> / 카드결제는 <strong>카드 전표로 증빙 대체</strong></p>
+          </div>
         </div>
 
         <div class="cg-hours" id="cgHoursNote">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
