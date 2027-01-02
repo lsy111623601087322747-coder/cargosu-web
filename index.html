@@ -4966,6 +4966,45 @@
       .cg-cover-touch-txt, .cg-cover-chev { animation: none; }
     }
 
+    /* ── 2027-01-02 카고수 ① 소개 헤더 '17초 CF 보기' 버튼 · 영상 모달 ── */
+    .cg-intro-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .cg-intro-title-row .cg-sec-title { margin: 0; min-width: 0; white-space: nowrap; }
+    .cg-cf-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+      min-height: 32px; padding: 0 11px 0 9px; border-radius: 999px;
+      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
+      color: #FFFFFF; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; white-space: nowrap;
+      text-decoration: none; border: 1px solid #F59E0B;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.22);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cg-cf-btn:active { transform: scale(0.97); }
+    .cg-cf-btn:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+    .cg-cf-btn .cg-cf-play { font-size: 10px; color: #FDE68A; line-height: 1; }
+    @media (max-width: 400px) {
+      .cg-intro-title-row { gap: 6px; }
+      .cg-cf-btn { min-height: 30px; padding: 0 9px 0 8px; font-size: 11.5px; letter-spacing: -0.03em; }
+    }
+    @media (max-width: 340px) {
+      .cg-cf-btn { padding: 0 8px; font-size: 11px; }
+    }
+    html.cg-cf-open, html.cg-cf-open body { overflow: hidden; }
+    .cg-cf-modal { position: fixed; inset: 0; z-index: 90000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px)); background: rgba(7,18,36,0.88); }
+    .cg-cf-modal[hidden] { display: none !important; }
+    .cg-cf-card { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 420px; }
+    .cg-cf-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+    .cg-cf-title { margin: 0; color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+    .cg-cf-title em { font-style: normal; color: #FDE68A; }
+    .cg-cf-close { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer; }
+    .cg-cf-close:focus-visible { outline: 2px solid #FDE68A; outline-offset: 2px; }
+    .cg-cf-frame { width: auto; height: min(70vh, 607px); aspect-ratio: 9 / 16; max-width: calc(100vw - 24px); border-radius: 14px; overflow: hidden; background: #000000; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+    .cg-cf-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .cg-cf-link { color: #BFDBFE; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    @media (max-width: 400px) {
+      .cg-cf-frame { height: min(66vh, 560px); }
+    }
+
     /* 인쇄(@media print) 방어 — 본문 숨기고 경고 문구만 중앙 표시 */
     @media print {
       body * { visibility: hidden !important; }
@@ -5084,7 +5123,10 @@
     <!-- ============ 01. 카고수 소개 ============ -->
     <section class="cg-sec cg-sec-intro sy-anchor cg-tab-panel is-active" id="cargosuIntro" data-cg-tab="intro" aria-label="카고수 소개">
       <div class="cg-sec-head">
-        <h2 class="cg-sec-title" data-num="01">카고수 소개</h2>
+        <div class="cg-intro-title-row">
+          <h2 class="cg-sec-title" data-num="01">카고수 소개</h2>
+          <a class="cg-cf-btn" id="cgCfBtn" href="https://youtube.com/shorts/2cohJjZUHx4" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="cgCfModal"><span class="cg-cf-play" aria-hidden="true">▶</span><span>17초 CF 보기</span></a>
+        </div>
         <p>제조사·금융사 소속이 아닌 독립 신차 구매 자문 카고수 — 계약 전에 꼭 따져야 할 8가지부터 확인하세요.</p>
       </div>
 
@@ -11723,6 +11765,61 @@ const CG_BODY_TYPES = ["경차", "승용(5인승 이하)", "승용(7인승)", "�
         new MutationObserver(watchApplyTab).observe(document.documentElement, { attributes: true, attributeFilter: ["data-cg-active-tab"] });
       }
       watchApplyTab();
+    })();
+  </script>
+  <!-- 카고수 17초 홍보 CF 모달 (2027-01-02) — 버튼을 눌렀을 때만 iframe을 만들어 첫 로딩 속도에 영향이 없습니다. 닫기 버튼·배경 터치·Esc로 닫으며 닫으면 재생을 멈춥니다. -->
+  <div class="cg-cf-modal" id="cgCfModal" role="dialog" aria-modal="true" aria-label="카고수 17초 홍보 CF" hidden>
+    <div class="cg-cf-card">
+      <div class="cg-cf-bar">
+        <p class="cg-cf-title">카고수 <em>17초 홍보 CF</em></p>
+        <button type="button" class="cg-cf-close" id="cgCfClose" aria-label="영상 닫기">✕</button>
+      </div>
+      <div class="cg-cf-frame" id="cgCfFrame"></div>
+      <a class="cg-cf-link" href="https://youtube.com/shorts/2cohJjZUHx4" target="_blank" rel="noopener">유튜브에서 크게 보기 ↗</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("cgCfBtn");
+      var modal = document.getElementById("cgCfModal");
+      var frame = document.getElementById("cgCfFrame");
+      var closeBtn = document.getElementById("cgCfClose");
+      if (!btn || !modal || !frame || !closeBtn) return;
+      var VIDEO_ID = "2cohJjZUHx4";
+      var EMBED = "https://www.youtube-nocookie.com/embed/" + VIDEO_ID + "?autoplay=1&playsinline=1&rel=0";
+      var lastFocus = null;
+      function openModal(ev) {
+        if (ev) ev.preventDefault();
+        lastFocus = document.activeElement;
+        frame.innerHTML = "";
+        var ifr = document.createElement("iframe");
+        ifr.src = EMBED;
+        ifr.title = "카고수 17초 홍보 CF";
+        ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        ifr.setAttribute("allowfullscreen", "");
+        ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        frame.appendChild(ifr);
+        modal.hidden = false;
+        document.documentElement.classList.add("cg-cf-open");
+        if (typeof window.gtag === "function") window.gtag("event", "cf_modal_open", { video_id: VIDEO_ID });
+        try { closeBtn.focus(); } catch (e) {}
+      }
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        frame.innerHTML = "";
+        document.documentElement.classList.remove("cg-cf-open");
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      }
+      btn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (ev) { if (ev.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (ev) {
+        if (modal.hidden) return;
+        if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); closeModal(); }
+      });
+      window.cgOpenCf = openModal;
+      window.cgCloseCf = closeModal;
     })();
   </script>
 </body>
